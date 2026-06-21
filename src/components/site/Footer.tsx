@@ -1,25 +1,27 @@
 import { Dumbbell, Instagram, Twitter, Youtube } from "lucide-react";
-
-const cols = [
-  {
-    title: "Product",
-    links: ["Programs", "AI Coach", "Exercise library", "Analytics", "Mobile app"],
-  },
-  {
-    title: "Company",
-    links: ["About", "Coaches", "Careers", "Press", "Contact"],
-  },
-  {
-    title: "Resources",
-    links: ["Blog", "Help center", "Community", "Affiliate program"],
-  },
-  {
-    title: "Legal",
-    links: ["Privacy", "Terms", "Cookies", "Disclaimers"],
-  },
-];
+import { useI18n } from "@/i18n/i18n";
 
 export function Footer() {
+  const { t } = useI18n();
+  const cols = [
+    {
+      title: t("footer.col.product"),
+      links: [t("nav.programs"), t("features.ai.t"), t("nav.exercises"), t("features.an.t"), "Mobile"],
+    },
+    {
+      title: t("footer.col.company"),
+      links: ["About", "Coaches", "Careers", "Press", "Contact"],
+    },
+    {
+      title: t("footer.col.resources"),
+      links: ["Blog", "Help", "Community", "Affiliate"],
+    },
+    {
+      title: t("footer.col.legal"),
+      links: ["Privacy", "Terms", "Cookies", "Disclaimers"],
+    },
+  ];
+
   return (
     <footer className="relative border-t border-border pt-20 pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -37,8 +39,7 @@ export function Footer() {
               </div>
             </div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              The elite training platform for athletes who build strength on bars.
-              Train smarter. Pull higher. Hold longer.
+              {t("footer.tagline")}
             </p>
             <div className="mt-6 flex items-center gap-3">
               {[Instagram, Twitter, Youtube].map((Icon, i) => (
@@ -79,11 +80,9 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 sm:flex-row sm:items-center">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Calisthenics Pro. Built for athletes.
+            {t("footer.copyright", { year: new Date().getFullYear() })}
           </p>
-          <p className="text-xs text-muted-foreground">
-            Crafted with intent. Trained with discipline.
-          </p>
+          <p className="text-xs text-muted-foreground">{t("footer.craft")}</p>
         </div>
       </div>
     </footer>

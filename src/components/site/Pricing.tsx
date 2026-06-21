@@ -1,68 +1,68 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-
-const plans = [
-  {
-    name: "Starter",
-    price: "Free",
-    period: "forever",
-    desc: "Get on the bar. Forever free essentials.",
-    features: [
-      "Foundation program",
-      "Basic workout tracker",
-      "Exercise library (30+)",
-      "Weekly progress recap",
-    ],
-    cta: "Start free",
-    highlight: false,
-  },
-  {
-    name: "Pro",
-    price: "$12",
-    period: "/ month",
-    desc: "The full athlete experience.",
-    features: [
-      "All training programs",
-      "AI Coach (adaptive)",
-      "Full exercise library (200+)",
-      "Advanced analytics & PRs",
-      "Training calendar & streaks",
-      "Global leaderboards",
-    ],
-    cta: "Start 14-day trial",
-    highlight: true,
-  },
-  {
-    name: "Elite",
-    price: "$29",
-    period: "/ month",
-    desc: "1:1 coaching, built around you.",
-    features: [
-      "Everything in Pro",
-      "Monthly video form review",
-      "Personalized periodization",
-      "Direct chat with a coach",
-      "Recovery & nutrition guidance",
-    ],
-    cta: "Apply for Elite",
-    highlight: false,
-  },
-];
+import { useI18n } from "@/i18n/i18n";
 
 export function Pricing() {
+  const { t } = useI18n();
+  const plans = [
+    {
+      name: t("price.starter"),
+      price: t("price.free"),
+      period: t("price.forever"),
+      desc: t("price.starter.d"),
+      features: [
+        t("price.f.starter.1"),
+        t("price.f.starter.2"),
+        t("price.f.starter.3"),
+        t("price.f.starter.4"),
+      ],
+      cta: t("price.cta.starter"),
+      highlight: false,
+    },
+    {
+      name: t("price.pro"),
+      price: "$12",
+      period: t("price.month"),
+      desc: t("price.pro.d"),
+      features: [
+        t("price.f.pro.1"),
+        t("price.f.pro.2"),
+        t("price.f.pro.3"),
+        t("price.f.pro.4"),
+        t("price.f.pro.5"),
+        t("price.f.pro.6"),
+      ],
+      cta: t("price.cta.pro"),
+      highlight: true,
+    },
+    {
+      name: t("price.elite"),
+      price: "$29",
+      period: t("price.month"),
+      desc: t("price.elite.d"),
+      features: [
+        t("price.f.elite.1"),
+        t("price.f.elite.2"),
+        t("price.f.elite.3"),
+        t("price.f.elite.4"),
+        t("price.f.elite.5"),
+      ],
+      cta: t("price.cta.elite"),
+      highlight: false,
+    },
+  ];
+
   return (
     <section id="pricing" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
-            Pricing
+            {t("price.eyebrow")}
           </p>
           <h2 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-            <span className="text-gradient">One plan per ambition.</span>
+            <span className="text-gradient">{t("price.title")}</span>
           </h2>
-          <p className="mt-5 text-base text-muted-foreground">
-            Start free. Upgrade when you're ready to be coached.
-          </p>
+          <p className="mt-5 text-base text-muted-foreground">{t("price.lead")}</p>
         </div>
 
         <div className="mt-16 grid gap-6 lg:grid-cols-3 lg:items-stretch">
@@ -81,7 +81,7 @@ export function Pricing() {
             >
               {plan.highlight && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-accent-foreground">
-                  Most popular
+                  {t("price.popular")}
                 </div>
               )}
 

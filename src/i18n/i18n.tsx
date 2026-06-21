@@ -1,0 +1,399 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+
+export type Lang = "en" | "ru";
+
+type Dict = Record<string, string>;
+type Dictionaries = Record<Lang, Dict>;
+
+const dictionaries: Dictionaries = {
+  en: {
+    // Navbar
+    "nav.programs": "Programs",
+    "nav.exercises": "Exercises",
+    "nav.dashboard": "Dashboard",
+    "nav.pricing": "Pricing",
+    "nav.signin": "Sign in",
+    "nav.cta": "Start training",
+    "nav.lang": "RU",
+
+    // Hero
+    "hero.badge": "New: AI Coach v2 — adaptive programming",
+    "hero.title1": "Train the body",
+    "hero.title2": "you were built for.",
+    "hero.subtitle":
+      "The elite calisthenics platform for pull-up bars and parallel bars. Programs from your first pull-up to the front lever, tracked rep by rep, guided by AI.",
+    "hero.cta1": "Start free 14-day trial",
+    "hero.cta2": "Watch the method",
+    "hero.stat1": "Athletes training",
+    "hero.stat2": "App Store rating",
+    "hero.stat3": "Reps logged weekly",
+    "hero.stat4": "Reach their first pull-up",
+    "hero.live": "Live session",
+    "hero.liveSet": "Pull-ups · Set 3 of 5",
+    "hero.weekly": "Weekly volume",
+
+    // Programs section
+    "programs.eyebrow": "Training Programs",
+    "programs.title1": "From your first rep",
+    "programs.title2": "to the front lever.",
+    "programs.subtitle":
+      "Structured progressions designed by elite calisthenics coaches. Pick your level — we'll adapt the program to your weekly performance.",
+    "programs.weeks.beg": "6–8 weeks",
+    "programs.weeks.int": "10–12 weeks",
+    "programs.weeks.adv": "12–24 weeks",
+    "programs.level.beg": "Beginner",
+    "programs.level.int": "Intermediate",
+    "programs.level.adv": "Advanced",
+    "programs.explore": "Explore programs",
+    "programs.beg.1": "First Pull-up",
+    "programs.beg.2": "First Dip",
+    "programs.beg.3": "Strength Foundation",
+    "programs.int.1": "10 Pull-ups",
+    "programs.int.2": "20 Dips",
+    "programs.int.3": "Muscle Growth",
+    "programs.adv.1": "Muscle-Up",
+    "programs.adv.2": "Front Lever",
+    "programs.adv.3": "One Arm Pull-Up",
+
+    // Features
+    "features.eyebrow": "The Platform",
+    "features.title1": "Everything you need",
+    "features.title2": "on the bar and off it.",
+    "features.lead":
+      "Six pillars, one product. Built with athletes who train at the highest level of bodyweight strength.",
+    "features.ai.t": "AI Coach",
+    "features.ai.d":
+      "Adaptive programming that reads your performance and recovery — and reprograms tomorrow's session in seconds.",
+    "features.an.t": "Deep analytics",
+    "features.an.d":
+      "Volume, intensity, streaks and personal records — visualized weekly so progress is impossible to ignore.",
+    "features.tr.t": "Rep-by-rep tracker",
+    "features.tr.d":
+      "Log sets, reps, rest and tempo in under five seconds. Built one-handed, designed for the bar.",
+    "features.cal.t": "Training calendar",
+    "features.cal.d":
+      "Plan, schedule and protect your streak with a calendar built around recovery, not guilt.",
+    "features.xp.t": "Achievements & XP",
+    "features.xp.d":
+      "Level up through every milestone — from your first clean pull-up to a strict muscle-up.",
+    "features.lb.t": "Global leaderboards",
+    "features.lb.d":
+      "Compete in weekly challenges and climb the global ranks. Train with the best in the world.",
+
+    // Pricing
+    "price.eyebrow": "Pricing",
+    "price.title": "One plan per ambition.",
+    "price.lead": "Start free. Upgrade when you're ready to be coached.",
+    "price.popular": "Most popular",
+    "price.starter": "Starter",
+    "price.pro": "Pro",
+    "price.elite": "Elite",
+    "price.free": "Free",
+    "price.forever": "forever",
+    "price.month": "/ month",
+    "price.starter.d": "Get on the bar. Forever free essentials.",
+    "price.pro.d": "The full athlete experience.",
+    "price.elite.d": "1:1 coaching, built around you.",
+    "price.cta.starter": "Start free",
+    "price.cta.pro": "Start 14-day trial",
+    "price.cta.elite": "Apply for Elite",
+    "price.f.starter.1": "Foundation program",
+    "price.f.starter.2": "Basic workout tracker",
+    "price.f.starter.3": "Exercise library (30+)",
+    "price.f.starter.4": "Weekly progress recap",
+    "price.f.pro.1": "All training programs",
+    "price.f.pro.2": "AI Coach (adaptive)",
+    "price.f.pro.3": "Full exercise library (200+)",
+    "price.f.pro.4": "Advanced analytics & PRs",
+    "price.f.pro.5": "Training calendar & streaks",
+    "price.f.pro.6": "Global leaderboards",
+    "price.f.elite.1": "Everything in Pro",
+    "price.f.elite.2": "Monthly video form review",
+    "price.f.elite.3": "Personalized periodization",
+    "price.f.elite.4": "Direct chat with a coach",
+    "price.f.elite.5": "Recovery & nutrition guidance",
+
+    // FAQ
+    "faq.eyebrow": "FAQ",
+    "faq.title": "Questions, answered.",
+    "faq.q1": "Do I need a gym to use Calisthenics Pro?",
+    "faq.a1":
+      "No. A pull-up bar and a set of parallel bars are enough for every program — from your first pull-up to the front lever. Outdoor parks work perfectly.",
+    "faq.q2": "I can't do a single pull-up yet. Is this for me?",
+    "faq.a2":
+      "Yes. Our First Pull-up program takes 96% of athletes from zero to their first clean rep within 8 weeks. The AI Coach adjusts intensity to your weekly performance.",
+    "faq.q3": "How is this different from a generic fitness app?",
+    "faq.a3":
+      "Calisthenics Pro is built specifically for bodyweight strength on bars. Every program, exercise and progression is designed by elite calisthenics coaches — not repurposed gym content.",
+    "faq.q4": "Can I cancel anytime?",
+    "faq.a4":
+      "Yes, with one tap. Your trial is 14 days, no card required up front, and there are no hidden fees if you decide to pause or cancel later.",
+    "faq.q5": "Does it work offline?",
+    "faq.a5":
+      "Workouts cache locally so you can train without signal. Everything syncs to your dashboard the moment you're back online.",
+
+    // CTA
+    "cta.title1": "Your first pull-up is",
+    "cta.title2": "14 days away.",
+    "cta.lead":
+      "Join 120,000+ athletes training smarter on the bar. Free for 14 days, cancel anytime.",
+    "cta.btn1": "Start free trial",
+    "cta.btn2": "See pricing",
+
+    // Footer
+    "footer.tagline":
+      "The elite training platform for athletes who build strength on bars. Train smarter. Pull higher. Hold longer.",
+    "footer.col.product": "Product",
+    "footer.col.company": "Company",
+    "footer.col.resources": "Resources",
+    "footer.col.legal": "Legal",
+    "footer.copyright": "© {year} Calisthenics Pro. Built for athletes.",
+    "footer.craft": "Crafted with intent. Trained with discipline.",
+  },
+  ru: {
+    // Navbar
+    "nav.programs": "Программы",
+    "nav.exercises": "Упражнения",
+    "nav.dashboard": "Дашборд",
+    "nav.pricing": "Тарифы",
+    "nav.signin": "Войти",
+    "nav.cta": "Начать тренировки",
+    "nav.lang": "EN",
+
+    // Hero
+    "hero.badge": "Новинка: AI-тренер v2 — адаптивная программа",
+    "hero.title1": "Тренируй тело,",
+    "hero.title2": "для которого ты создан.",
+    "hero.subtitle":
+      "Элитная платформа калистеники для турника и брусьев. Программы от первого подтягивания до фронт-левера, учёт каждого повторения и AI-тренер.",
+    "hero.cta1": "Начать бесплатно 14 дней",
+    "hero.cta2": "Смотреть метод",
+    "hero.stat1": "Атлетов в системе",
+    "hero.stat2": "Рейтинг App Store",
+    "hero.stat3": "Повторений в неделю",
+    "hero.stat4": "Доходят до 1-го подтягивания",
+    "hero.live": "Идёт тренировка",
+    "hero.liveSet": "Подтягивания · Подход 3 из 5",
+    "hero.weekly": "Объём за неделю",
+
+    // Programs
+    "programs.eyebrow": "Программы тренировок",
+    "programs.title1": "От первого повторения",
+    "programs.title2": "до фронт-левера.",
+    "programs.subtitle":
+      "Структурированные прогрессии от элитных тренеров калистеники. Выбери уровень — мы адаптируем программу под твою неделю.",
+    "programs.weeks.beg": "6–8 недель",
+    "programs.weeks.int": "10–12 недель",
+    "programs.weeks.adv": "12–24 недели",
+    "programs.level.beg": "Начинающий",
+    "programs.level.int": "Средний",
+    "programs.level.adv": "Продвинутый",
+    "programs.explore": "Открыть программы",
+    "programs.beg.1": "Первое подтягивание",
+    "programs.beg.2": "Первое отжимание на брусьях",
+    "programs.beg.3": "База силы",
+    "programs.int.1": "10 подтягиваний",
+    "programs.int.2": "20 отжиманий на брусьях",
+    "programs.int.3": "Набор массы",
+    "programs.adv.1": "Выход силой",
+    "programs.adv.2": "Фронт-левер",
+    "programs.adv.3": "Подтягивание на одной руке",
+
+    // Features
+    "features.eyebrow": "Платформа",
+    "features.title1": "Всё, что нужно",
+    "features.title2": "на турнике и вне его.",
+    "features.lead":
+      "Шесть направлений, один продукт. Сделано с атлетами высочайшего уровня калистеники.",
+    "features.ai.t": "AI-тренер",
+    "features.ai.d":
+      "Адаптивная программа: читает твою форму и восстановление и за секунды перестраивает следующую тренировку.",
+    "features.an.t": "Глубокая аналитика",
+    "features.an.d":
+      "Объём, интенсивность, серии и личные рекорды — недельные графики, мимо которых не пройти.",
+    "features.tr.t": "Учёт повторений",
+    "features.tr.d":
+      "Подходы, повторения, отдых и темп за 5 секунд. Сделано под одну руку и под турник.",
+    "features.cal.t": "Календарь тренировок",
+    "features.cal.d":
+      "Планируй и защищай свою серию календарём, построенным вокруг восстановления, а не вины.",
+    "features.xp.t": "Достижения и XP",
+    "features.xp.d":
+      "Прокачивайся через каждый рубеж — от первого чистого подтягивания до строгого выхода силой.",
+    "features.lb.t": "Мировой рейтинг",
+    "features.lb.d":
+      "Участвуй в недельных челленджах и поднимайся в глобальном рейтинге. Тренируйся с лучшими.",
+
+    // Pricing
+    "price.eyebrow": "Тарифы",
+    "price.title": "По одному плану под каждую амбицию.",
+    "price.lead": "Начни бесплатно. Перейди выше, когда захочешь тренера.",
+    "price.popular": "Популярный",
+    "price.starter": "Старт",
+    "price.pro": "Pro",
+    "price.elite": "Elite",
+    "price.free": "Бесплатно",
+    "price.forever": "навсегда",
+    "price.month": "/ мес",
+    "price.starter.d": "Выходи на турник. Базовое — навсегда бесплатно.",
+    "price.pro.d": "Полный опыт атлета.",
+    "price.elite.d": "Индивидуальный тренер 1 на 1.",
+    "price.cta.starter": "Начать бесплатно",
+    "price.cta.pro": "14 дней пробного",
+    "price.cta.elite": "Подать заявку",
+    "price.f.starter.1": "Базовая программа",
+    "price.f.starter.2": "Простой трекер тренировок",
+    "price.f.starter.3": "Библиотека упражнений (30+)",
+    "price.f.starter.4": "Недельный отчёт прогресса",
+    "price.f.pro.1": "Все программы тренировок",
+    "price.f.pro.2": "AI-тренер (адаптивный)",
+    "price.f.pro.3": "Полная библиотека (200+)",
+    "price.f.pro.4": "Продвинутая аналитика и PR",
+    "price.f.pro.5": "Календарь и серии",
+    "price.f.pro.6": "Мировые рейтинги",
+    "price.f.elite.1": "Всё из Pro",
+    "price.f.elite.2": "Ежемесячный разбор техники по видео",
+    "price.f.elite.3": "Персональная периодизация",
+    "price.f.elite.4": "Прямой чат с тренером",
+    "price.f.elite.5": "Восстановление и питание",
+
+    // FAQ
+    "faq.eyebrow": "FAQ",
+    "faq.title": "Ответы на вопросы.",
+    "faq.q1": "Нужен ли спортзал для Calisthenics Pro?",
+    "faq.a1":
+      "Нет. Турника и брусьев хватит для любой программы — от первого подтягивания до фронт-левера. Уличные площадки подходят идеально.",
+    "faq.q2": "Я не могу подтянуться ни разу. Подойдёт ли мне?",
+    "faq.a2":
+      "Да. Программа «Первое подтягивание» доводит 96% атлетов от нуля до первого чистого повторения за 8 недель. AI-тренер подстраивает интенсивность.",
+    "faq.q3": "Чем это отличается от обычного фитнес-приложения?",
+    "faq.a3":
+      "Calisthenics Pro сделан именно под силу собственного тела на турнике. Каждая программа — от элитных тренеров калистеники, а не переделанный контент из зала.",
+    "faq.q4": "Можно отменить в любой момент?",
+    "faq.a4":
+      "Да, в одно касание. Пробный период 14 дней, без карты на старте, без скрытых платежей.",
+    "faq.q5": "Работает ли офлайн?",
+    "faq.a5":
+      "Тренировки кэшируются на устройстве — можно тренироваться без сети. Всё синхронизируется, как только появится интернет.",
+
+    // CTA
+    "cta.title1": "Твоё первое подтягивание —",
+    "cta.title2": "через 14 дней.",
+    "cta.lead":
+      "Присоединяйся к 120 000+ атлетов, которые тренируются умнее. 14 дней бесплатно, отмена в любой момент.",
+    "cta.btn1": "Начать пробный период",
+    "cta.btn2": "Смотреть тарифы",
+
+    // Footer
+    "footer.tagline":
+      "Элитная платформа для атлетов, которые строят силу на турнике. Тренируйся умнее. Подтягивайся выше. Держи дольше.",
+    "footer.col.product": "Продукт",
+    "footer.col.company": "Компания",
+    "footer.col.resources": "Ресурсы",
+    "footer.col.legal": "Юридическое",
+    "footer.copyright": "© {year} Calisthenics Pro. Сделано для атлетов.",
+    "footer.craft": "Создано с замыслом. Тренировано с дисциплиной.",
+  },
+};
+
+type Ctx = {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  toggle: () => void;
+  t: (key: string, vars?: Record<string, string | number>) => string;
+};
+
+const LanguageContext = createContext<Ctx | null>(null);
+
+const STORAGE_KEY = "cali.lang";
+
+function getInitial(): Lang {
+  if (typeof window === "undefined") return "en";
+  const stored = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
+  if (stored === "en" || stored === "ru") return stored;
+  const nav = window.navigator?.language?.toLowerCase() ?? "";
+  return nav.startsWith("ru") ? "ru" : "en";
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>("en");
+
+  useEffect(() => {
+    setLangState(getInitial());
+  }, []);
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
+    }
+  }, [lang]);
+
+  const setLang = useCallback((l: Lang) => {
+    setLangState(l);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem(STORAGE_KEY, l);
+    }
+  }, []);
+
+  const toggle = useCallback(() => {
+    setLang(lang === "en" ? "ru" : "en");
+  }, [lang, setLang]);
+
+  const t = useCallback(
+    (key: string, vars?: Record<string, string | number>) => {
+      const dict = dictionaries[lang] ?? dictionaries.en;
+      let v = dict[key] ?? dictionaries.en[key] ?? key;
+      if (vars) {
+        for (const [k, val] of Object.entries(vars)) {
+          v = v.replace(`{${k}}`, String(val));
+        }
+      }
+      return v;
+    },
+    [lang],
+  );
+
+  const value = useMemo(() => ({ lang, setLang, toggle, t }), [lang, setLang, toggle, t]);
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+}
+
+export function useI18n() {
+  const ctx = useContext(LanguageContext);
+  if (!ctx) {
+    // Fallback so non-wrapped trees don't crash; returns english.
+    return {
+      lang: "en" as Lang,
+      setLang: () => {},
+      toggle: () => {},
+      t: (k: string) => dictionaries.en[k] ?? k,
+    };
+  }
+  return ctx;
+}
+
+export function LanguageToggle({ className = "" }: { className?: string }) {
+  const { lang, toggle } = useI18n();
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={lang === "en" ? "Переключить на русский" : "Switch to English"}
+      className={
+        "inline-flex h-9 items-center gap-1 rounded-full border border-border px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:border-accent hover:text-accent " +
+        className
+      }
+    >
+      <span aria-hidden>🌐</span>
+      <span>{lang === "en" ? "RU" : "EN"}</span>
+    </button>
+  );
+}

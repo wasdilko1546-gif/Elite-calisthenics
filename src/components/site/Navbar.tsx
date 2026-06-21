@@ -2,17 +2,19 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Menu, X, Dumbbell } from "lucide-react";
-
-const links = [
-  { to: "/programs", label: "Programs" },
-  { to: "/exercises", label: "Exercises" },
-  { to: "/dashboard", label: "Dashboard" },
-  { to: "/#pricing", label: "Pricing" },
-] as const;
+import { LanguageToggle, useI18n } from "@/i18n/i18n";
 
 export function Navbar() {
+  const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  const links = [
+    { to: "/programs", label: t("nav.programs") },
+    { to: "/exercises", label: t("nav.exercises") },
+    { to: "/dashboard", label: t("nav.dashboard") },
+    { to: "/#pricing", label: t("nav.pricing") },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -59,29 +61,33 @@ export function Navbar() {
           </div>
 
           <div className="hidden items-center gap-3 md:flex">
+            <LanguageToggle />
             <a
               href="#login"
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              Sign in
+              {t("nav.signin")}
             </a>
             <a
               href="#pricing"
               className="group relative inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-all hover:scale-[1.02] hover:bg-accent"
             >
-              Start training
+              {t("nav.cta")}
               <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
             </a>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
-            className="grid h-10 w-10 place-items-center rounded-lg border border-border md:hidden"
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <LanguageToggle />
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-label="Toggle menu"
+              className="grid h-10 w-10 place-items-center rounded-lg border border-border"
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </nav>
 
         {open && (
@@ -106,7 +112,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="mt-2 rounded-lg bg-foreground px-3 py-3 text-center text-sm font-semibold text-background"
               >
-                Start training
+                {t("nav.cta")}
               </a>
             </div>
           </motion.div>
