@@ -5,31 +5,18 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-
-const faqs = [
-  {
-    q: "Do I need a gym to use Calisthenics Pro?",
-    a: "No. A pull-up bar and a set of parallel bars are enough for every program — from your first pull-up to the front lever. Outdoor parks work perfectly.",
-  },
-  {
-    q: "I can't do a single pull-up yet. Is this for me?",
-    a: "Yes. Our First Pull-up program takes 96% of athletes from zero to their first clean rep within 8 weeks. The AI Coach adjusts intensity to your weekly performance.",
-  },
-  {
-    q: "How is this different from a generic fitness app?",
-    a: "Calisthenics Pro is built specifically for bodyweight strength on bars. Every program, exercise and progression is designed by elite calisthenics coaches — not repurposed gym content.",
-  },
-  {
-    q: "Can I cancel anytime?",
-    a: "Yes, with one tap. Your trial is 14 days, no card required up front, and there are no hidden fees if you decide to pause or cancel later.",
-  },
-  {
-    q: "Does it work offline?",
-    a: "Workouts cache locally so you can train without signal. Everything syncs to your dashboard the moment you're back online.",
-  },
-];
+import { useI18n } from "@/i18n/i18n";
 
 export function Faq() {
+  const { t } = useI18n();
+  const faqs = [
+    { q: t("faq.q1"), a: t("faq.a1") },
+    { q: t("faq.q2"), a: t("faq.a2") },
+    { q: t("faq.q3"), a: t("faq.a3") },
+    { q: t("faq.q4"), a: t("faq.a4") },
+    { q: t("faq.q5"), a: t("faq.a5") },
+  ];
+
   return (
     <section id="faq" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -41,10 +28,10 @@ export function Faq() {
           className="text-center"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
-            FAQ
+            {t("faq.eyebrow")}
           </p>
           <h2 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-            <span className="text-gradient">Questions, answered.</span>
+            <span className="text-gradient">{t("faq.title")}</span>
           </h2>
         </motion.div>
 

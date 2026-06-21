@@ -1,24 +1,24 @@
 import { motion } from "framer-motion";
 import { ArrowRight, PlayCircle, Sparkles } from "lucide-react";
 import heroImage from "@/assets/hero-athlete.jpg";
-
-const stats = [
-  { value: "120K+", label: "Athletes training" },
-  { value: "4.9", label: "App Store rating" },
-  { value: "2.4M", label: "Reps logged weekly" },
-  { value: "96%", label: "Reach their first pull-up" },
-];
+import { useI18n } from "@/i18n/i18n";
 
 export function Hero() {
+  const { t } = useI18n();
+  const stats = [
+    { value: "120K+", label: t("hero.stat1") },
+    { value: "4.9", label: t("hero.stat2") },
+    { value: "2.4M", label: t("hero.stat3") },
+    { value: "96%", label: t("hero.stat4") },
+  ];
+
   return (
     <section className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
-      {/* background gradient */}
       <div
         aria-hidden
         className="absolute inset-0 -z-10"
         style={{ background: "var(--gradient-hero)" }}
       />
-      {/* subtle grid */}
       <div
         aria-hidden
         className="absolute inset-0 -z-10 opacity-[0.04]"
@@ -32,7 +32,6 @@ export function Hero() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-          {/* Copy */}
           <div>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -41,7 +40,7 @@ export function Hero() {
               className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-muted-foreground"
             >
               <Sparkles className="h-3.5 w-3.5 text-accent" />
-              New: AI Coach v2 — adaptive programming
+              {t("hero.badge")}
             </motion.div>
 
             <motion.h1
@@ -50,9 +49,9 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
               className="mt-6 text-5xl font-bold tracking-[-0.04em] sm:text-6xl lg:text-7xl"
             >
-              <span className="text-gradient">Train the body</span>
+              <span className="text-gradient">{t("hero.title1")}</span>
               <br />
-              <span className="text-gradient-primary">you were built for.</span>
+              <span className="text-gradient-primary">{t("hero.title2")}</span>
             </motion.h1>
 
             <motion.p
@@ -61,9 +60,7 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.15 }}
               className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
             >
-              The elite calisthenics platform for pull-up bars and parallel bars.
-              Programs from your first pull-up to the front lever, tracked rep by rep,
-              guided by AI.
+              {t("hero.subtitle")}
             </motion.p>
 
             <motion.div
@@ -76,7 +73,7 @@ export function Hero() {
                 href="#pricing"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--gradient-primary)] px-7 py-4 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow-primary)] transition-transform hover:scale-[1.02]"
               >
-                Start free 14-day trial
+                {t("hero.cta1")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
@@ -84,7 +81,7 @@ export function Hero() {
                 className="group inline-flex items-center justify-center gap-2 rounded-full border border-border-strong px-6 py-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
               >
                 <PlayCircle className="h-4 w-4 text-accent" />
-                Watch the method
+                {t("hero.cta2")}
               </a>
             </motion.div>
 
@@ -107,7 +104,6 @@ export function Hero() {
             </motion.dl>
           </div>
 
-          {/* Visual */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -117,12 +113,11 @@ export function Hero() {
             <div className="grain relative overflow-hidden rounded-[2rem] border border-border-strong shadow-[var(--shadow-elevated)]">
               <img
                 src={heroImage}
-                alt="Athlete performing a pull-up at night, lit in electric blue and neon green"
+                alt={t("hero.title1")}
                 width={1536}
                 height={1536}
                 className="aspect-[4/5] w-full object-cover"
               />
-              {/* gradient overlay */}
               <div
                 aria-hidden
                 className="absolute inset-0"
@@ -132,7 +127,6 @@ export function Hero() {
                 }}
               />
 
-              {/* Floating cards */}
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -142,9 +136,9 @@ export function Hero() {
                   <div className="h-2 w-2 animate-pulse-glow rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
                   <div>
                     <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                      Live session
+                      {t("hero.live")}
                     </p>
-                    <p className="text-sm font-semibold">Pull-ups · Set 3 of 5</p>
+                    <p className="text-sm font-semibold">{t("hero.liveSet")}</p>
                   </div>
                 </div>
               </motion.div>
@@ -155,7 +149,7 @@ export function Hero() {
                 className="glass-strong absolute right-5 bottom-5 rounded-xl p-4"
               >
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                  Weekly volume
+                  {t("hero.weekly")}
                 </p>
                 <p className="mt-1 text-2xl font-bold tracking-tight">
                   <span className="text-gradient-primary">+24%</span>
@@ -172,7 +166,6 @@ export function Hero() {
               </motion.div>
             </div>
 
-            {/* blur orbs */}
             <div
               aria-hidden
               className="absolute -left-10 -top-10 -z-10 h-40 w-40 rounded-full opacity-50 blur-3xl"

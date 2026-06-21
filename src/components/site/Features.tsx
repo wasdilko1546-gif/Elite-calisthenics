@@ -1,50 +1,20 @@
 import { motion } from "framer-motion";
-import {
-  Activity,
-  Brain,
-  Calendar,
-  LineChart,
-  Trophy,
-  Users,
-} from "lucide-react";
-
-const features = [
-  {
-    icon: Brain,
-    title: "AI Coach",
-    text: "Adaptive programming that reads your performance and recovery — and reprograms tomorrow's session in seconds.",
-  },
-  {
-    icon: LineChart,
-    title: "Deep analytics",
-    text: "Volume, intensity, streaks and personal records — visualized weekly so progress is impossible to ignore.",
-  },
-  {
-    icon: Activity,
-    title: "Rep-by-rep tracker",
-    text: "Log sets, reps, rest and tempo in under five seconds. Built one-handed, designed for the bar.",
-  },
-  {
-    icon: Calendar,
-    title: "Training calendar",
-    text: "Plan, schedule and protect your streak with a calendar built around recovery, not guilt.",
-  },
-  {
-    icon: Trophy,
-    title: "Achievements & XP",
-    text: "Level up through every milestone — from your first clean pull-up to a strict muscle-up.",
-  },
-  {
-    icon: Users,
-    title: "Global leaderboards",
-    text: "Compete in weekly challenges and climb the global ranks. Train with the best in the world.",
-  },
-];
+import { Activity, Brain, Calendar, LineChart, Trophy, Users } from "lucide-react";
+import { useI18n } from "@/i18n/i18n";
 
 export function Features() {
+  const { t } = useI18n();
+  const features = [
+    { icon: Brain, title: t("features.ai.t"), text: t("features.ai.d") },
+    { icon: LineChart, title: t("features.an.t"), text: t("features.an.d") },
+    { icon: Activity, title: t("features.tr.t"), text: t("features.tr.d") },
+    { icon: Calendar, title: t("features.cal.t"), text: t("features.cal.d") },
+    { icon: Trophy, title: t("features.xp.t"), text: t("features.xp.d") },
+    { icon: Users, title: t("features.lb.t"), text: t("features.lb.d") },
+  ];
+
   return (
     <section id="features" className="relative py-24 sm:py-32">
-      {/* divider line */}
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 mx-auto h-px max-w-7xl"
@@ -58,17 +28,16 @@ export function Features() {
         <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
-              The Platform
+              {t("features.eyebrow")}
             </p>
             <h2 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-              <span className="text-gradient">Everything you need</span>
+              <span className="text-gradient">{t("features.title1")}</span>
               <br />
-              <span className="text-gradient-primary">on the bar and off it.</span>
+              <span className="text-gradient-primary">{t("features.title2")}</span>
             </h2>
           </div>
           <p className="max-w-sm text-base text-muted-foreground lg:text-right">
-            Six pillars, one product. Built with athletes who train at the highest
-            level of bodyweight strength.
+            {t("features.lead")}
           </p>
         </div>
 
@@ -86,9 +55,7 @@ export function Features() {
                 <f.icon className="h-5 w-5" strokeWidth={2} />
               </div>
               <h3 className="mt-6 text-lg font-semibold tracking-tight">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {f.text}
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
             </motion.div>
           ))}
         </div>

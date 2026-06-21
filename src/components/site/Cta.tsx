@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { useI18n } from "@/i18n/i18n";
 
 export function Cta() {
+  const { t } = useI18n();
   return (
     <section className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -26,27 +28,26 @@ export function Cta() {
 
           <div className="relative mx-auto max-w-3xl text-center">
             <h2 className="text-4xl font-bold tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-              <span className="text-gradient">Your first pull-up is</span>
+              <span className="text-gradient">{t("cta.title1")}</span>
               <br />
-              <span className="text-gradient-primary">14 days away.</span>
+              <span className="text-gradient-primary">{t("cta.title2")}</span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-base text-muted-foreground sm:text-lg">
-              Join 120,000+ athletes training smarter on the bar. Free for 14 days,
-              cancel anytime.
+              {t("cta.lead")}
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href="#"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background transition-transform hover:scale-[1.02]"
               >
-                Start free trial
+                {t("cta.btn1")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
                 href="#pricing"
                 className="inline-flex items-center justify-center rounded-full border border-border-strong px-6 py-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
               >
-                See pricing
+                {t("cta.btn2")}
               </a>
             </div>
           </div>

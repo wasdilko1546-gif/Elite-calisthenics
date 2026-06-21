@@ -1,47 +1,46 @@
 import { motion } from "framer-motion";
 import { Flame, Mountain, Trophy } from "lucide-react";
-
-const tiers = [
-  {
-    icon: Flame,
-    level: "Beginner",
-    color: "from-sky-400 to-cyan-300",
-    programs: ["First Pull-up", "First Dip", "Strength Foundation"],
-    weeks: "6–8 weeks",
-  },
-  {
-    icon: Mountain,
-    level: "Intermediate",
-    color: "from-blue-400 to-indigo-300",
-    programs: ["10 Pull-ups", "20 Dips", "Muscle Growth"],
-    weeks: "10–12 weeks",
-  },
-  {
-    icon: Trophy,
-    level: "Advanced",
-    color: "from-emerald-300 to-lime-300",
-    programs: ["Muscle-Up", "Front Lever", "One Arm Pull-Up"],
-    weeks: "12–24 weeks",
-  },
-];
+import { useI18n } from "@/i18n/i18n";
 
 export function Programs() {
+  const { t } = useI18n();
+  const tiers = [
+    {
+      icon: Flame,
+      level: t("programs.level.beg"),
+      color: "from-sky-400 to-cyan-300",
+      programs: [t("programs.beg.1"), t("programs.beg.2"), t("programs.beg.3")],
+      weeks: t("programs.weeks.beg"),
+    },
+    {
+      icon: Mountain,
+      level: t("programs.level.int"),
+      color: "from-blue-400 to-indigo-300",
+      programs: [t("programs.int.1"), t("programs.int.2"), t("programs.int.3")],
+      weeks: t("programs.weeks.int"),
+    },
+    {
+      icon: Trophy,
+      level: t("programs.level.adv"),
+      color: "from-emerald-300 to-lime-300",
+      programs: [t("programs.adv.1"), t("programs.adv.2"), t("programs.adv.3")],
+      weeks: t("programs.weeks.adv"),
+    },
+  ];
+
   return (
     <section id="programs" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
-            Training Programs
+            {t("programs.eyebrow")}
           </p>
           <h2 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-            <span className="text-gradient">From your first rep</span>
+            <span className="text-gradient">{t("programs.title1")}</span>
             <br />
-            <span className="text-gradient-primary">to the front lever.</span>
+            <span className="text-gradient-primary">{t("programs.title2")}</span>
           </h2>
-          <p className="mt-5 text-base text-muted-foreground">
-            Structured progressions designed by elite calisthenics coaches. Pick your
-            level — we'll adapt the program to your weekly performance.
-          </p>
+          <p className="mt-5 text-base text-muted-foreground">{t("programs.subtitle")}</p>
         </div>
 
         <div className="mt-16 grid gap-6 lg:grid-cols-3">
@@ -91,7 +90,7 @@ export function Programs() {
                 href="#pricing"
                 className="mt-8 inline-flex w-full items-center justify-center rounded-full border border-border-strong py-3 text-sm font-semibold transition-colors hover:bg-secondary"
               >
-                Explore programs
+                {t("programs.explore")}
               </a>
             </motion.article>
           ))}
