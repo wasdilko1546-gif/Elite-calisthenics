@@ -4,11 +4,11 @@ import { motion } from "framer-motion";
 import { Menu, X, Dumbbell } from "lucide-react";
 
 const links = [
-  { href: "#programs", label: "Programs" },
-  { href: "#features", label: "Features" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-];
+  { to: "/programs", label: "Programs" },
+  { to: "/exercises", label: "Exercises" },
+  { to: "/dashboard", label: "Dashboard" },
+  { to: "/#pricing", label: "Pricing" },
+] as const;
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
