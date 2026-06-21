@@ -49,8 +49,8 @@ export function Navbar() {
           <div className="hidden items-center gap-8 md:flex">
             {links.map((l) => (
               <a
-                key={l.href}
-                href={l.href}
+                key={l.to}
+                href={l.to}
                 className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 {l.label}
@@ -93,8 +93,8 @@ export function Navbar() {
             <div className="flex flex-col gap-1">
               {links.map((l) => (
                 <a
-                  key={l.href}
-                  href={l.href}
+                  key={l.to}
+                  href={l.to}
                   onClick={() => setOpen(false)}
                   className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-secondary"
                 >
