@@ -114,7 +114,7 @@ export function Pricing() {
               </ul>
 
               <a
-                href="#"
+                href="/auth"
                 className={`mt-8 inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:scale-[1.02] ${
                   plan.highlight
                     ? "bg-[var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-glow-primary)]"
