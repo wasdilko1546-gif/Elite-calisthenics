@@ -12,7 +12,7 @@ export function Navbar() {
   const links = [
     { to: "/programs", label: t("nav.programs") },
     { to: "/exercises", label: t("nav.exercises") },
-    { to: "/dashboard", label: t("nav.dashboard") },
+    { to: "/app", label: t("nav.dashboard") },
     { to: "/#pricing", label: t("nav.pricing") },
   ];
 
@@ -63,13 +63,13 @@ export function Navbar() {
           <div className="hidden items-center gap-3 md:flex">
             <LanguageToggle />
             <a
-              href="#login"
+              href="/auth"
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {t("nav.signin")}
             </a>
             <a
-              href="#pricing"
+              href="/auth"
               className="group relative inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-all hover:scale-[1.02] hover:bg-accent"
             >
               {t("nav.cta")}
@@ -108,7 +108,7 @@ export function Navbar() {
                 </a>
               ))}
               <a
-                href="#pricing"
+                href="/auth"
                 onClick={() => setOpen(false)}
                 className="mt-2 rounded-lg bg-foreground px-3 py-3 text-center text-sm font-semibold text-background"
               >
