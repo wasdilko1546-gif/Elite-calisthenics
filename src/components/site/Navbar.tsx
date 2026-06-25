@@ -81,20 +81,43 @@ export function Navbar() {
 
           <div className="hidden items-center gap-3 md:flex">
             <LanguageToggle />
-            <a
-              href="/auth"
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {t("nav.signin")}
-            </a>
-            <a
-              href="/auth"
-              className="group relative inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-all hover:scale-[1.02] hover:bg-accent"
-            >
-              {t("nav.cta")}
-              <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-            </a>
+            {userEmail ? (
+              <>
+                <a
+                  href="/app"
+                  className="max-w-[160px] truncate text-sm font-medium text-foreground hover:text-accent"
+                  title={userEmail}
+                >
+                  {userEmail}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border-strong px-4 py-2 text-sm font-semibold text-foreground transition-all hover:bg-secondary"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  {t("nav.signout") ?? "Sign out"}
+                </button>
+              </>
+            ) : (
+              <>
+                <a
+                  href="/auth"
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {t("nav.signin")}
+                </a>
+                <a
+                  href="/auth"
+                  className="group relative inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-all hover:scale-[1.02] hover:bg-accent"
+                >
+                  {t("nav.cta")}
+                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+                </a>
+              </>
+            )}
           </div>
+
 
           <div className="flex items-center gap-2 md:hidden">
             <LanguageToggle />
