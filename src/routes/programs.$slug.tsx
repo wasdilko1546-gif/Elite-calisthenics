@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+
 import { useEffect, useState } from "react";
 import { ArrowLeft, Calendar as CalendarIcon, Clock, Lock, Check, Play } from "lucide-react";
 import { SiteLayout, PageHeader, difficultyBadge } from "@/components/site/SiteLayout";
