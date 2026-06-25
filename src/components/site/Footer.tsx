@@ -2,23 +2,42 @@ import { Dumbbell, Instagram, Twitter, Youtube } from "lucide-react";
 import { useI18n } from "@/i18n/i18n";
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
+
   const cols = [
     {
       title: t("footer.col.product"),
-      links: [t("nav.programs"), t("features.ai.t"), t("nav.exercises"), t("features.an.t"), "Mobile"],
+      links: [
+        { label: t("nav.programs"), href: "/programs" },
+        { label: t("nav.exercises"), href: "/exercises" },
+        { label: t("nav.dashboard"), href: "/app" },
+        { label: t("nav.pricing"), href: "/#pricing" },
+      ],
     },
     {
       title: t("footer.col.company"),
-      links: ["About", "Coaches", "Careers", "Press", "Contact"],
+      links: [
+        { label: L("About", "О нас"), href: "/#features" },
+        { label: L("Coaches", "Тренеры"), href: "/#features" },
+        { label: L("Contact", "Контакты"), href: "mailto:hello@calisthenicspro.app" },
+      ],
     },
     {
       title: t("footer.col.resources"),
-      links: ["Blog", "Help", "Community", "Affiliate"],
+      links: [
+        { label: L("FAQ", "FAQ"), href: "/#faq" },
+        { label: L("Community", "Сообщество"), href: "/#faq" },
+        { label: L("Help", "Помощь"), href: "mailto:support@calisthenicspro.app" },
+      ],
     },
     {
       title: t("footer.col.legal"),
-      links: ["Privacy", "Terms", "Cookies", "Disclaimers"],
+      links: [
+        { label: L("Privacy", "Конфиденциальность"), href: "/#faq" },
+        { label: L("Terms", "Условия"), href: "/#faq" },
+        { label: L("Cookies", "Cookies"), href: "/#faq" },
+      ],
     },
   ];
 
@@ -33,9 +52,7 @@ export function Footer() {
               </div>
               <div className="flex flex-col leading-none">
                 <span className="text-sm font-bold tracking-tight">CALISTHENICS</span>
-                <span className="text-[10px] font-semibold tracking-[0.3em] text-accent">
-                  PRO
-                </span>
+                <span className="text-[10px] font-semibold tracking-[0.3em] text-accent">PRO</span>
               </div>
             </div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -63,12 +80,12 @@ export function Footer() {
                 </p>
                 <ul className="mt-4 space-y-3">
                   {c.links.map((l) => (
-                    <li key={l}>
+                    <li key={l.label}>
                       <a
-                        href="#"
+                        href={l.href}
                         className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                       >
-                        {l}
+                        {l.label}
                       </a>
                     </li>
                   ))}
