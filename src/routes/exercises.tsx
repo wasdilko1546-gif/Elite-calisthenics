@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Search, X, Lock, Play, AlertTriangle, Check } from "lucide-react";
 import { SiteLayout, PageHeader, difficultyBadge } from "@/components/site/SiteLayout";
@@ -37,7 +37,7 @@ const rank = { starter: 0, pro: 1, elite: 2 } as const;
 
 function ExercisesPage() {
   const { lang } = useI18n();
-  const navigate = useNavigate();
+  
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<ExerciseCategory | "All">("All");
