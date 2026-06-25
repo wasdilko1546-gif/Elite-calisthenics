@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Menu, X, Dumbbell } from "lucide-react";
+import { Menu, X, Dumbbell, LogOut } from "lucide-react";
 import { LanguageToggle, useI18n } from "@/i18n/i18n";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 export function Navbar() {
   const { t } = useI18n();
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
 
   const links = [
     { to: "/programs", label: t("nav.programs") },
@@ -22,6 +26,21 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setUserEmail(data.user?.email ?? null));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
+      setUserEmail(session?.user?.email ?? null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    toast.success("Signed out");
+    navigate({ to: "/" });
+  };
+
 
   return (
     <motion.header
@@ -62,20 +81,43 @@ export function Navbar() {
 
           <div className="hidden items-center gap-3 md:flex">
             <LanguageToggle />
-            <a
-              href="/auth"
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {t("nav.signin")}
-            </a>
-            <a
-              href="/auth"
-              className="group relative inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-all hover:scale-[1.02] hover:bg-accent"
-            >
-              {t("nav.cta")}
-              <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-            </a>
+            {userEmail ? (
+              <>
+                <a
+                  href="/app"
+                  className="max-w-[160px] truncate text-sm font-medium text-foreground hover:text-accent"
+                  title={userEmail}
+                >
+                  {userEmail}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border-strong px-4 py-2 text-sm font-semibold text-foreground transition-all hover:bg-secondary"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  {t("nav.signout") ?? "Sign out"}
+                </button>
+              </>
+            ) : (
+              <>
+                <a
+                  href="/auth"
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {t("nav.signin")}
+                </a>
+                <a
+                  href="/auth"
+                  className="group relative inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-all hover:scale-[1.02] hover:bg-accent"
+                >
+                  {t("nav.cta")}
+                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+                </a>
+              </>
+            )}
           </div>
+
 
           <div className="flex items-center gap-2 md:hidden">
             <LanguageToggle />
@@ -107,13 +149,24 @@ export function Navbar() {
                   {l.label}
                 </a>
               ))}
-              <a
-                href="/auth"
-                onClick={() => setOpen(false)}
-                className="mt-2 rounded-lg bg-foreground px-3 py-3 text-center text-sm font-semibold text-background"
-              >
-                {t("nav.cta")}
-              </a>
+              {userEmail ? (
+                <button
+                  type="button"
+                  onClick={() => { setOpen(false); handleLogout(); }}
+                  className="mt-2 rounded-lg border border-border-strong px-3 py-3 text-center text-sm font-semibold text-foreground"
+                >
+                  {t("nav.signout") ?? "Sign out"} · {userEmail}
+                </button>
+              ) : (
+                <a
+                  href="/auth"
+                  onClick={() => setOpen(false)}
+                  className="mt-2 rounded-lg bg-foreground px-3 py-3 text-center text-sm font-semibold text-background"
+                >
+                  {t("nav.cta")}
+                </a>
+              )}
+
             </div>
           </motion.div>
         )}

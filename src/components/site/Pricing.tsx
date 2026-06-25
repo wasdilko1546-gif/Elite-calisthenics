@@ -6,6 +6,7 @@ export function Pricing() {
   const { t } = useI18n();
   const plans = [
     {
+      slug: "starter",
       name: t("price.starter"),
       price: t("price.free"),
       period: t("price.forever"),
@@ -20,6 +21,7 @@ export function Pricing() {
       highlight: false,
     },
     {
+      slug: "pro",
       name: t("price.pro"),
       price: "$12",
       period: t("price.month"),
@@ -36,6 +38,7 @@ export function Pricing() {
       highlight: true,
     },
     {
+      slug: "elite",
       name: t("price.elite"),
       price: "$29",
       period: t("price.month"),
@@ -51,6 +54,7 @@ export function Pricing() {
       highlight: false,
     },
   ];
+
 
   return (
     <section id="pricing" className="relative py-24 sm:py-32">
@@ -114,7 +118,7 @@ export function Pricing() {
               </ul>
 
               <a
-                href="/auth"
+                href={`/auth?plan=${plan.slug}`}
                 className={`mt-8 inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:scale-[1.02] ${
                   plan.highlight
                     ? "bg-[var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-glow-primary)]"
@@ -123,6 +127,7 @@ export function Pricing() {
               >
                 {plan.cta}
               </a>
+
             </motion.div>
           ))}
         </div>
