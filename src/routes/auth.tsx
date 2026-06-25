@@ -124,6 +124,16 @@ function AuthPage() {
               : L("50 Calists waiting — get started.", "50 Calists в подарок при регистрации.")}
           </p>
 
+          {selectedPlan && selectedPlan !== "starter" && (
+            <div className="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-xs text-foreground">
+              {L(
+                `Selected plan: ${selectedPlan.toUpperCase()}. It will be activated after sign-in.`,
+                `Выбранный тариф: ${selectedPlan.toUpperCase()}. Он активируется после входа.`
+              )}
+            </div>
+          )}
+
+
           <button
             type="button"
             onClick={google}
