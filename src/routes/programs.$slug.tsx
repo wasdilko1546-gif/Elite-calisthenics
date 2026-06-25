@@ -66,7 +66,7 @@ function ProgramDetail() {
       return;
     }
     if (locked) {
-      navigate({ to: "/auth", search: { plan: req } as any });
+      (window.location.href = `/auth?plan=${req}`);
       return;
     }
     const { data, error } = await supabase
