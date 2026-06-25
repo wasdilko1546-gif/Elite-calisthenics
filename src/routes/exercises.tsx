@@ -1,13 +1,23 @@
-import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Search, X } from "lucide-react";
+import { Search, X, Lock, Play, AlertTriangle, Check } from "lucide-react";
 import { SiteLayout, PageHeader, difficultyBadge } from "@/components/site/SiteLayout";
 import {
   exercises,
   exerciseCategories,
   type ExerciseCategory,
+  type Exercise,
 } from "@/data/training";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { supabase } from "@/integrations/supabase/client";
+import { useI18n } from "@/i18n/i18n";
 
 export const Route = createFileRoute("/exercises")({
   head: () => ({
@@ -15,7 +25,7 @@ export const Route = createFileRoute("/exercises")({
       { title: "Exercise Library — Calisthenics Pro" },
       { name: "description", content: "Searchable library of bodyweight exercises for bars: pull-ups, dips, core, grip, mobility and more." },
       { property: "og:title", content: "Exercise Library — Calisthenics Pro" },
-      { property: "og:description", content: "Every bodyweight movement you need, documented with form cues." },
+      { property: "og:description", content: "Every bodyweight movement you need, documented with form cues and common mistakes." },
       { property: "og:url", content: "/exercises" },
     ],
     links: [{ rel: "canonical", href: "/exercises" }],
@@ -23,9 +33,25 @@ export const Route = createFileRoute("/exercises")({
   component: ExercisesPage,
 });
 
+const rank = { starter: 0, pro: 1, elite: 2 } as const;
+
 function ExercisesPage() {
+  const { lang } = useI18n();
+  const navigate = useNavigate();
+  const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<ExerciseCategory | "All">("All");
+  const [selected, setSelected] = useState<Exercise | null>(null);
+  const [userPlan, setUserPlan] = useState<string>("starter");
+
+  useEffect(() => {
+    supabase.auth.getUser().then(async ({ data }) => {
+      if (data.user) {
+        const { data: p } = await supabase.from("profiles").select("plan").eq("user_id", data.user.id).maybeSingle();
+        if (p?.plan) setUserPlan(p.plan);
+      }
+    });
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -43,100 +69,162 @@ function ExercisesPage() {
   return (
     <SiteLayout>
       <PageHeader
-        eyebrow="Exercise Library"
-        title="Every movement, mastered."
-        subtitle="Search by name, muscle or category. Each entry includes form cues and the most common mistakes."
+        eyebrow={L("Exercise Library", "Библиотека упражнений")}
+        title={L("Every movement, mastered.", "Каждое движение — в деталях.")}
+        subtitle={L(
+          "Search by name, muscle or category. Each entry includes form cues, common mistakes and a demo video.",
+          "Ищите по названию, мышце или категории. К каждому — техника, ошибки и видео."
+        )}
       />
 
       <section className="pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Search */}
           <div className="relative max-w-xl">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search exercises, muscles, cues…"
+              placeholder={L("Search exercises, muscles, cues…", "Поиск: упражнения, мышцы, техника…")}
               aria-label="Search exercises"
               className="w-full rounded-full border border-border bg-surface py-3.5 pl-11 pr-11 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
             {query && (
-              <button
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:bg-secondary hover:text-foreground"
-              >
+              <button onClick={() => setQuery("")} aria-label="Clear" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:bg-secondary hover:text-foreground">
                 <X className="h-4 w-4" />
               </button>
             )}
           </div>
 
-          {/* Filters */}
           <div className="mt-5 flex flex-wrap gap-2">
             {(["All", ...exerciseCategories] as const).map((cat) => {
               const isActive = active === cat;
+              const label = cat === "All" ? L("All", "Все") : cat;
               return (
                 <button
                   key={cat}
                   onClick={() => setActive(cat)}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    isActive
-                      ? "border-primary bg-primary/15 text-primary"
-                      : "border-border text-muted-foreground hover:border-border-strong hover:text-foreground"
+                    isActive ? "border-primary bg-primary/15 text-primary" : "border-border text-muted-foreground hover:border-border-strong hover:text-foreground"
                   }`}
                 >
-                  {cat}
+                  {label}
                 </button>
               );
             })}
           </div>
 
-          {/* Results */}
           <p className="mt-6 text-xs uppercase tracking-wider text-muted-foreground">
-            {filtered.length} {filtered.length === 1 ? "exercise" : "exercises"}
+            {filtered.length} {filtered.length === 1 ? L("exercise", "упражнение") : L("exercises", "упражнений")}
           </p>
 
           <div className="mt-4 grid gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((ex, i) => (
-              <motion.article
-                key={ex.slug}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3, delay: Math.min(i * 0.02, 0.3) }}
-                className="group flex flex-col bg-card p-6 transition-colors hover:bg-surface-elevated"
-              >
-                <div className="flex items-center justify-between">
-                  <span className={difficultyBadge(ex.difficulty)}>{ex.difficulty}</span>
-                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    {ex.category}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-base font-semibold tracking-tight">{ex.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {ex.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {ex.muscles.map((m) => (
-                    <span
-                      key={m}
-                      className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground"
-                    >
-                      {m}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
-            ))}
+            {filtered.map((ex, i) => {
+              const req = ex.requiredPlan ?? "starter";
+              const locked = rank[userPlan as keyof typeof rank] < rank[req];
+              return (
+                <motion.button
+                  key={ex.slug}
+                  onClick={() => setSelected(ex)}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.3, delay: Math.min(i * 0.02, 0.3) }}
+                  className="group flex flex-col items-start bg-card p-6 text-left transition-colors hover:bg-surface-elevated"
+                >
+                  <div className="flex w-full items-center justify-between">
+                    <span className={difficultyBadge(ex.difficulty)}>{ex.difficulty}</span>
+                    <div className="flex items-center gap-1.5">
+                      {req !== "starter" && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-accent">
+                          {locked && <Lock className="h-2.5 w-2.5" />} {req.toUpperCase()}
+                        </span>
+                      )}
+                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{ex.category}</span>
+                    </div>
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold tracking-tight">{ex.name}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{ex.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {ex.muscles.map((m) => (
+                      <span key={m} className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">{m}</span>
+                    ))}
+                  </div>
+                </motion.button>
+              );
+            })}
             {filtered.length === 0 && (
               <div className="col-span-full bg-card p-16 text-center">
-                <p className="text-sm text-muted-foreground">
-                  No exercises match your search. Try a different term or category.
-                </p>
+                <p className="text-sm text-muted-foreground">{L("No exercises match your search.", "Ничего не найдено.")}</p>
               </div>
             )}
           </div>
         </div>
       </section>
+
+      <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
+        <DialogContent className="max-w-2xl border-border bg-card">
+          {selected && (() => {
+            const req = selected.requiredPlan ?? "starter";
+            const locked = rank[userPlan as keyof typeof rank] < rank[req];
+            return (
+              <>
+                <DialogHeader>
+                  <div className="flex items-center gap-2">
+                    <span className={difficultyBadge(selected.difficulty)}>{selected.difficulty}</span>
+                    <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{selected.category}</span>
+                    {req !== "starter" && (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
+                        {locked && <Lock className="h-2.5 w-2.5" />} {req.toUpperCase()}
+                      </span>
+                    )}
+                  </div>
+                  <DialogTitle className="text-2xl">{selected.name}</DialogTitle>
+                  <DialogDescription>{selected.description}</DialogDescription>
+                </DialogHeader>
+
+                {selected.videoUrl && !locked && (
+                  <div className="aspect-video overflow-hidden rounded-xl border border-border bg-black">
+                    <iframe src={selected.videoUrl} title={selected.name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="h-full w-full" />
+                  </div>
+                )}
+                {locked && (
+                  <div className="rounded-xl border border-accent/40 bg-accent/5 p-5 text-center">
+                    <Lock className="mx-auto h-6 w-6 text-accent" />
+                    <p className="mt-2 text-sm font-semibold">{L(`Unlock with ${req.toUpperCase()}`, `Открой с ${req.toUpperCase()}`)}</p>
+                    <button onClick={() => navigate({ to: "/auth", search: { plan: req } as any })} className="mt-3 rounded-full bg-[var(--gradient-primary)] px-5 py-2 text-xs font-bold text-primary-foreground">
+                      {L("Upgrade plan", "Повысить тариф")}
+                    </button>
+                  </div>
+                )}
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
+                      <Play className="h-3 w-3" /> {L("Form cues", "Техника")}
+                    </h4>
+                    <ul className="mt-2 space-y-1.5 text-sm">
+                      {selected.cues.map((c) => <li key={c} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />{c}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-destructive">
+                      <AlertTriangle className="h-3 w-3" /> {L("Avoid", "Ошибки")}
+                    </h4>
+                    <ul className="mt-2 space-y-1.5 text-sm">
+                      {selected.mistakes.map((m) => <li key={m} className="flex items-start gap-2"><X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-destructive" />{m}</li>)}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 border-t border-border pt-4">
+                  {selected.muscles.map((m) => (
+                    <span key={m} className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">{m}</span>
+                  ))}
+                </div>
+              </>
+            );
+          })()}
+        </DialogContent>
+      </Dialog>
     </SiteLayout>
   );
 }
