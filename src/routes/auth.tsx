@@ -26,14 +26,29 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
 
   useEffect(() => {
+    // Read ?plan= from URL
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get("plan");
+    if (plan && ["starter", "pro", "elite"].includes(plan)) {
+      setSelectedPlan(plan);
+      if (plan !== "starter") setMode("signup");
+    }
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) navigate({ to: "/app" });
     });
   }, [navigate]);
 
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
+
+  const applySelectedPlan = async () => {
+    if (!selectedPlan || selectedPlan === "starter") return;
+    const { data: u } = await supabase.auth.getUser();
+    if (!u.user) return;
+    await supabase.from("profiles").update({ plan: selectedPlan }).eq("user_id", u.user.id);
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,11 +64,13 @@ function AuthPage() {
           },
         });
         if (error) throw error;
+        await applySelectedPlan();
         toast.success(L("Account created!", "Аккаунт создан!"));
         navigate({ to: "/app" });
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        await applySelectedPlan();
         navigate({ to: "/app" });
       }
     } catch (err) {
@@ -65,14 +82,19 @@ function AuthPage() {
 
   const google = async () => {
     setLoading(true);
+    if (selectedPlan) sessionStorage.setItem("pending_plan", selectedPlan);
     const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/app" });
     if (r.error) {
       toast.error(r.error.message || "Google sign-in failed");
       setLoading(false);
       return;
     }
-    if (!r.redirected) navigate({ to: "/app" });
+    if (!r.redirected) {
+      await applySelectedPlan();
+      navigate({ to: "/app" });
+    }
   };
+
 
   return (
     <div className="relative min-h-screen bg-background">
