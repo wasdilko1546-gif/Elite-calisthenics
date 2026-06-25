@@ -149,13 +149,24 @@ export function Navbar() {
                   {l.label}
                 </a>
               ))}
-              <a
-                href="/auth"
-                onClick={() => setOpen(false)}
-                className="mt-2 rounded-lg bg-foreground px-3 py-3 text-center text-sm font-semibold text-background"
-              >
-                {t("nav.cta")}
-              </a>
+              {userEmail ? (
+                <button
+                  type="button"
+                  onClick={() => { setOpen(false); handleLogout(); }}
+                  className="mt-2 rounded-lg border border-border-strong px-3 py-3 text-center text-sm font-semibold text-foreground"
+                >
+                  {t("nav.signout") ?? "Sign out"} · {userEmail}
+                </button>
+              ) : (
+                <a
+                  href="/auth"
+                  onClick={() => setOpen(false)}
+                  className="mt-2 rounded-lg bg-foreground px-3 py-3 text-center text-sm font-semibold text-background"
+                >
+                  {t("nav.cta")}
+                </a>
+              )}
+
             </div>
           </motion.div>
         )}
