@@ -10,6 +10,8 @@ export interface Program {
   category: "Pull" | "Push" | "Skill" | "Strength";
   description: string;
   schedule: { day: string; focus: string }[];
+  /** "starter" → free, "pro" → requires Pro, "elite" → requires Elite */
+  requiredPlan?: "starter" | "pro" | "elite";
 }
 
 export const programs: Program[] = [
@@ -28,6 +30,7 @@ export const programs: Program[] = [
       { day: "Wed", focus: "Band-assisted pulls" },
       { day: "Fri", focus: "Hold work + accessory pulls" },
     ],
+    requiredPlan: "starter",
   },
   {
     slug: "first-dip",
@@ -44,6 +47,7 @@ export const programs: Program[] = [
       { day: "Wed", focus: "Band-assisted dips" },
       { day: "Fri", focus: "Push-up progressions" },
     ],
+    requiredPlan: "starter",
   },
   {
     slug: "strength-foundation",
@@ -61,6 +65,7 @@ export const programs: Program[] = [
       { day: "Thu", focus: "Upper pull" },
       { day: "Sat", focus: "Lower + grip" },
     ],
+    requiredPlan: "starter",
   },
   {
     slug: "ten-pull-ups",
@@ -78,6 +83,7 @@ export const programs: Program[] = [
       { day: "Fri", focus: "Pyramid sets" },
       { day: "Sun", focus: "Active recovery + grip" },
     ],
+    requiredPlan: "pro",
   },
   {
     slug: "twenty-dips",
@@ -95,6 +101,7 @@ export const programs: Program[] = [
       { day: "Fri", focus: "Volume sets" },
       { day: "Sun", focus: "Triceps accessory" },
     ],
+    requiredPlan: "pro",
   },
   {
     slug: "muscle-growth",
@@ -113,6 +120,7 @@ export const programs: Program[] = [
       { day: "Fri", focus: "Push intensity" },
       { day: "Sat", focus: "Legs + core" },
     ],
+    requiredPlan: "pro",
   },
   {
     slug: "muscle-up",
@@ -130,6 +138,7 @@ export const programs: Program[] = [
       { day: "Fri", focus: "Straight bar dips" },
       { day: "Sun", focus: "Skill practice" },
     ],
+    requiredPlan: "elite",
   },
   {
     slug: "front-lever",
@@ -147,6 +156,7 @@ export const programs: Program[] = [
       { day: "Fri", focus: "Negatives" },
       { day: "Sun", focus: "Core + scapula" },
     ],
+    requiredPlan: "elite",
   },
   {
     slug: "one-arm-pull-up",
@@ -163,6 +173,7 @@ export const programs: Program[] = [
       { day: "Wed", focus: "Archer + assisted OAPU" },
       { day: "Fri", focus: "Negatives + holds" },
     ],
+    requiredPlan: "elite",
   },
 ];
 
@@ -182,6 +193,10 @@ export interface Exercise {
   difficulty: Difficulty;
   description: string;
   muscles: string[];
+  cues: string[];
+  mistakes: string[];
+  videoUrl?: string;
+  requiredPlan?: "starter" | "pro" | "elite";
 }
 
 export const exerciseCategories: ExerciseCategory[] = [
@@ -194,29 +209,31 @@ export const exerciseCategories: ExerciseCategory[] = [
   "Mobility",
 ];
 
+const yt = (id: string) => `https://www.youtube.com/embed/${id}`;
+
 export const exercises: Exercise[] = [
-  { slug: "dead-hang", name: "Dead Hang", category: "Grip", difficulty: "Beginner", description: "Passive hang from the bar. Builds grip endurance and decompresses the spine.", muscles: ["Grip", "Forearms", "Shoulders"] },
-  { slug: "scapular-pull", name: "Scapular Pull", category: "Pull-ups", difficulty: "Beginner", description: "From a dead hang, retract and depress the scapula without bending the elbows.", muscles: ["Lats", "Lower traps"] },
-  { slug: "negative-pull-up", name: "Negative Pull-Up", category: "Pull-ups", difficulty: "Beginner", description: "Jump to the top position and lower yourself slowly under control.", muscles: ["Lats", "Biceps"] },
-  { slug: "band-pull-up", name: "Band-Assisted Pull-Up", category: "Pull-ups", difficulty: "Beginner", description: "Pull-up with a resistance band looped under your knees for assistance.", muscles: ["Lats", "Biceps"] },
-  { slug: "strict-pull-up", name: "Strict Pull-Up", category: "Pull-ups", difficulty: "Intermediate", description: "Full range, dead hang to chin-over-bar, no kipping.", muscles: ["Lats", "Biceps", "Forearms"] },
-  { slug: "archer-pull-up", name: "Archer Pull-Up", category: "Pull-ups", difficulty: "Advanced", description: "Pull mostly with one arm while the other extends out along the bar.", muscles: ["Lats", "Biceps", "Core"] },
-  { slug: "muscle-up", name: "Muscle-Up", category: "Pull-ups", difficulty: "Advanced", description: "Explosive pull through to a transition above the bar, ending in a dip position.", muscles: ["Lats", "Chest", "Triceps"] },
-  { slug: "support-hold", name: "Support Hold", category: "Dips", difficulty: "Beginner", description: "Stable hold at the top of the dip position with locked-out arms.", muscles: ["Triceps", "Chest", "Shoulders"] },
-  { slug: "strict-dip", name: "Strict Dip", category: "Dips", difficulty: "Intermediate", description: "Full ROM parallel bar dip — shoulders below elbows at the bottom.", muscles: ["Triceps", "Chest", "Shoulders"] },
-  { slug: "weighted-dip", name: "Weighted Dip", category: "Dips", difficulty: "Advanced", description: "Strict dip with added weight via belt for maximum pressing strength.", muscles: ["Triceps", "Chest"] },
-  { slug: "hollow-body-hold", name: "Hollow Body Hold", category: "Core", difficulty: "Beginner", description: "Lower back pinned, legs and shoulders off the floor. The foundation of every skill.", muscles: ["Core", "Hip flexors"] },
-  { slug: "l-sit", name: "L-Sit", category: "Core", difficulty: "Intermediate", description: "Support hold with legs extended straight out parallel to the floor.", muscles: ["Core", "Triceps", "Hip flexors"] },
-  { slug: "front-lever-tuck", name: "Tuck Front Lever", category: "Core", difficulty: "Intermediate", description: "Hanging straight-arm hold with knees tucked toward the chest, body horizontal.", muscles: ["Lats", "Core"] },
-  { slug: "front-lever", name: "Front Lever", category: "Core", difficulty: "Advanced", description: "Hanging hold with body fully horizontal, parallel to the ground.", muscles: ["Lats", "Core", "Shoulders"] },
-  { slug: "pistol-squat", name: "Pistol Squat", category: "Legs", difficulty: "Advanced", description: "Single-leg full-depth squat with the free leg extended forward.", muscles: ["Quads", "Glutes", "Core"] },
-  { slug: "shrimp-squat", name: "Shrimp Squat", category: "Legs", difficulty: "Advanced", description: "Single-leg squat with the trailing knee touching down behind you.", muscles: ["Quads", "Glutes"] },
-  { slug: "bulgarian-split", name: "Bulgarian Split Squat", category: "Legs", difficulty: "Intermediate", description: "Rear-foot elevated split squat for unilateral lower-body strength.", muscles: ["Quads", "Glutes"] },
-  { slug: "fingertip-hang", name: "Fingertip Hang", category: "Grip", difficulty: "Advanced", description: "Hang from the bar using only the fingertips for elite grip strength.", muscles: ["Forearms", "Grip"] },
-  { slug: "shoulder-dislocates", name: "Shoulder Dislocates", category: "Mobility", difficulty: "Beginner", description: "Pass-throughs with a band or stick to open the shoulder girdle.", muscles: ["Shoulders", "Thoracic spine"] },
-  { slug: "german-hang", name: "German Hang", category: "Mobility", difficulty: "Intermediate", description: "Skin-the-cat hold for shoulder mobility and stability.", muscles: ["Shoulders", "Lats"] },
-  { slug: "push-up", name: "Push-Up", category: "Strength", difficulty: "Beginner", description: "The foundational pressing movement — control, full ROM, tight core.", muscles: ["Chest", "Triceps", "Core"] },
-  { slug: "pseudo-planche-pushup", name: "Pseudo Planche Push-Up", category: "Strength", difficulty: "Intermediate", description: "Push-up with hands at waist level and shoulders leaned forward.", muscles: ["Chest", "Shoulders", "Core"] },
-  { slug: "planche-lean", name: "Planche Lean", category: "Strength", difficulty: "Advanced", description: "Lean forward in plank to load the shoulders for planche progressions.", muscles: ["Shoulders", "Core"] },
-  { slug: "handstand-hold", name: "Handstand Hold", category: "Strength", difficulty: "Intermediate", description: "Free-standing or wall handstand for shoulder strength and balance.", muscles: ["Shoulders", "Core"] },
+  { slug: "dead-hang", name: "Dead Hang", category: "Grip", difficulty: "Beginner", description: "Passive hang from the bar. Builds grip endurance and decompresses the spine.", muscles: ["Grip", "Forearms", "Shoulders"], cues: ["Full grip, thumb wrapped", "Shoulders engaged, ears away", "Breathe slow"], mistakes: ["Shrugging into the trapezius", "Holding breath"], videoUrl: yt("3HhP_OBlPRk"), requiredPlan: "starter" },
+  { slug: "scapular-pull", name: "Scapular Pull", category: "Pull-ups", difficulty: "Beginner", description: "From a dead hang, retract and depress the scapula without bending the elbows.", muscles: ["Lats", "Lower traps"], cues: ["Arms locked", "Pull shoulder blades down + back", "Chest lifts ~5 cm"], mistakes: ["Bending the elbows", "Using momentum"], videoUrl: yt("FgYoc4O-cio"), requiredPlan: "starter" },
+  { slug: "negative-pull-up", name: "Negative Pull-Up", category: "Pull-ups", difficulty: "Beginner", description: "Jump to the top position and lower yourself slowly under control.", muscles: ["Lats", "Biceps"], cues: ["3–5 s descent", "Chin starts above bar", "Finish full hang"], mistakes: ["Dropping fast at the bottom", "Loose core"], videoUrl: yt("V3Wc6Y3z3lY"), requiredPlan: "starter" },
+  { slug: "band-pull-up", name: "Band-Assisted Pull-Up", category: "Pull-ups", difficulty: "Beginner", description: "Pull-up with a resistance band looped under your knees for assistance.", muscles: ["Lats", "Biceps"], cues: ["Tighten core before pulling", "Lead with elbows down"], mistakes: ["Letting the band do all the work", "Half-range reps"], requiredPlan: "starter" },
+  { slug: "strict-pull-up", name: "Strict Pull-Up", category: "Pull-ups", difficulty: "Intermediate", description: "Full range, dead hang to chin-over-bar, no kipping.", muscles: ["Lats", "Biceps", "Forearms"], cues: ["Dead hang at bottom", "Chin clears bar", "Controlled descent"], mistakes: ["Kipping with hips", "Partial ROM"], videoUrl: yt("eGo4IYlbE5g"), requiredPlan: "pro" },
+  { slug: "archer-pull-up", name: "Archer Pull-Up", category: "Pull-ups", difficulty: "Advanced", description: "Pull mostly with one arm while the other extends out along the bar.", muscles: ["Lats", "Biceps", "Core"], cues: ["Pull to one shoulder", "Keep the extended arm straight"], mistakes: ["Twisting torso", "Not finishing the rep"], requiredPlan: "elite" },
+  { slug: "muscle-up", name: "Muscle-Up", category: "Pull-ups", difficulty: "Advanced", description: "Explosive pull through to a transition above the bar, ending in a dip position.", muscles: ["Lats", "Chest", "Triceps"], cues: ["Pull to lower chest", "Aggressive turnover", "Press to lockout"], mistakes: ["No false grip", "Chicken-wing transition"], videoUrl: yt("yuXdvHjOYS4"), requiredPlan: "elite" },
+  { slug: "support-hold", name: "Support Hold", category: "Dips", difficulty: "Beginner", description: "Stable hold at the top of the dip position with locked-out arms.", muscles: ["Triceps", "Chest", "Shoulders"], cues: ["Arms locked", "Shoulders depressed", "Tight ribs"], mistakes: ["Shoulders up to ears", "Flared elbows"], requiredPlan: "starter" },
+  { slug: "strict-dip", name: "Strict Dip", category: "Dips", difficulty: "Intermediate", description: "Full ROM parallel bar dip — shoulders below elbows at the bottom.", muscles: ["Triceps", "Chest", "Shoulders"], cues: ["Lean slightly forward for chest", "Vertical for triceps", "Lock out top"], mistakes: ["Half range", "Bouncing out of bottom"], videoUrl: yt("2z8JmcrW-As"), requiredPlan: "pro" },
+  { slug: "weighted-dip", name: "Weighted Dip", category: "Dips", difficulty: "Advanced", description: "Strict dip with added weight via belt for maximum pressing strength.", muscles: ["Triceps", "Chest"], cues: ["Brace before descent", "Pause briefly at bottom"], mistakes: ["Loading too early", "Losing depth under weight"], requiredPlan: "elite" },
+  { slug: "hollow-body-hold", name: "Hollow Body Hold", category: "Core", difficulty: "Beginner", description: "Lower back pinned, legs and shoulders off the floor. The foundation of every skill.", muscles: ["Core", "Hip flexors"], cues: ["Lumbar glued to floor", "Arms by ears", "Posterior tilt"], mistakes: ["Arching lower back", "Holding breath"], videoUrl: yt("LlDNef_Ztsc"), requiredPlan: "starter" },
+  { slug: "l-sit", name: "L-Sit", category: "Core", difficulty: "Intermediate", description: "Support hold with legs extended straight out parallel to the floor.", muscles: ["Core", "Triceps", "Hip flexors"], cues: ["Depress shoulders", "Knees + toes locked", "Hips above hands"], mistakes: ["Bent knees", "Hips dropping"], requiredPlan: "pro" },
+  { slug: "front-lever-tuck", name: "Tuck Front Lever", category: "Core", difficulty: "Intermediate", description: "Hanging straight-arm hold with knees tucked toward the chest, body horizontal.", muscles: ["Lats", "Core"], cues: ["Arms straight, lats engaged", "Back horizontal", "Posterior tilt"], mistakes: ["Bending elbows", "Vertical torso"], requiredPlan: "pro" },
+  { slug: "front-lever", name: "Front Lever", category: "Core", difficulty: "Advanced", description: "Hanging hold with body fully horizontal, parallel to the ground.", muscles: ["Lats", "Core", "Shoulders"], cues: ["Full body line", "Lats pull body up", "Toes pointed"], mistakes: ["Sagging hips", "Bent arms"], videoUrl: yt("CJVwhxLs6kw"), requiredPlan: "elite" },
+  { slug: "pistol-squat", name: "Pistol Squat", category: "Legs", difficulty: "Advanced", description: "Single-leg full-depth squat with the free leg extended forward.", muscles: ["Quads", "Glutes", "Core"], cues: ["Heel stays down", "Free leg straight", "Drive through midfoot"], mistakes: ["Knee caving in", "Falling backward"], videoUrl: yt("vq5-vdgJc0I"), requiredPlan: "pro" },
+  { slug: "shrimp-squat", name: "Shrimp Squat", category: "Legs", difficulty: "Advanced", description: "Single-leg squat with the trailing knee touching down behind you.", muscles: ["Quads", "Glutes"], cues: ["Hold rear foot", "Vertical torso", "Light tap"], mistakes: ["Crashing down", "Losing balance forward"], requiredPlan: "elite" },
+  { slug: "bulgarian-split", name: "Bulgarian Split Squat", category: "Legs", difficulty: "Intermediate", description: "Rear-foot elevated split squat for unilateral lower-body strength.", muscles: ["Quads", "Glutes"], cues: ["Front knee tracks toe", "Torso tall", "Drive through front heel"], mistakes: ["Front foot too close", "Knee collapsing"], requiredPlan: "pro" },
+  { slug: "fingertip-hang", name: "Fingertip Hang", category: "Grip", difficulty: "Advanced", description: "Hang from the bar using only the fingertips for elite grip strength.", muscles: ["Forearms", "Grip"], cues: ["Even pressure across fingers", "Engage shoulders"], mistakes: ["Open hand collapsing", "Skin tearing — build up slowly"], requiredPlan: "elite" },
+  { slug: "shoulder-dislocates", name: "Shoulder Dislocates", category: "Mobility", difficulty: "Beginner", description: "Pass-throughs with a band or stick to open the shoulder girdle.", muscles: ["Shoulders", "Thoracic spine"], cues: ["Slow + controlled", "Widen grip if tight"], mistakes: ["Forcing range", "Bent elbows"], requiredPlan: "starter" },
+  { slug: "german-hang", name: "German Hang", category: "Mobility", difficulty: "Intermediate", description: "Skin-the-cat hold for shoulder mobility and stability.", muscles: ["Shoulders", "Lats"], cues: ["Tuck in slowly", "Breathe in the hold"], mistakes: ["Crashing through", "Not warming up shoulders"], requiredPlan: "pro" },
+  { slug: "push-up", name: "Push-Up", category: "Strength", difficulty: "Beginner", description: "The foundational pressing movement — control, full ROM, tight core.", muscles: ["Chest", "Triceps", "Core"], cues: ["Body straight head to heel", "Elbows ~45°", "Full lockout"], mistakes: ["Sagging hips", "Flared elbows"], videoUrl: yt("IODxDxX7oi4"), requiredPlan: "starter" },
+  { slug: "pseudo-planche-pushup", name: "Pseudo Planche Push-Up", category: "Strength", difficulty: "Intermediate", description: "Push-up with hands at waist level and shoulders leaned forward.", muscles: ["Chest", "Shoulders", "Core"], cues: ["Fingers point back", "Lean shoulders past hands"], mistakes: ["Hands too high", "Losing the lean"], requiredPlan: "pro" },
+  { slug: "planche-lean", name: "Planche Lean", category: "Strength", difficulty: "Advanced", description: "Lean forward in plank to load the shoulders for planche progressions.", muscles: ["Shoulders", "Core"], cues: ["Protract shoulders", "Hollow body", "Lean until shoulders past wrists"], mistakes: ["Bending arms", "Anterior tilt"], requiredPlan: "elite" },
+  { slug: "handstand-hold", name: "Handstand Hold", category: "Strength", difficulty: "Intermediate", description: "Free-standing or wall handstand for shoulder strength and balance.", muscles: ["Shoulders", "Core"], cues: ["Hands shoulder-width", "Push the floor away", "Stack hips over hands"], mistakes: ["Bananaback", "Looking at the floor"], videoUrl: yt("3Ed1gNV7p6w"), requiredPlan: "pro" },
 ];

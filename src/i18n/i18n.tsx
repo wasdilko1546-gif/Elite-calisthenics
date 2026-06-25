@@ -139,6 +139,16 @@ const dictionaries: Dictionaries = {
     "faq.q5": "Does it work offline?",
     "faq.a5":
       "Workouts cache locally so you can train without signal. Everything syncs to your dashboard the moment you're back online.",
+    "faq.q6": "What are Calists?",
+    "faq.a6":
+      "Calists are our in-app currency. You earn them every workout (1 rep = 1 Calist, minimum 10 per session) and from season rewards. Spend them to unlock Pro or Elite — 1000 Calists = 30 days of Pro, 3000 = 30 days of Elite.",
+    "faq.q7": "How do Seasons work?",
+    "faq.a7":
+      "Seasons are time-limited challenges. Every rep you log adds 1 point to your season progress. Hit the goal before the season ends and claim bonus Calists. New seasons drop every quarter.",
+    "faq.q8": "What does recovery tracking do?",
+    "faq.a8":
+      "Log your sleep, nutrition, wellbeing and muscle fatigue daily. The AI Coach uses these signals to dial intensity up or down — so you train hard when you're recovered and back off when you're not.",
+
 
     // CTA
     "cta.title1": "Your first pull-up is",
@@ -283,6 +293,16 @@ const dictionaries: Dictionaries = {
     "faq.q5": "Работает ли офлайн?",
     "faq.a5":
       "Тренировки кэшируются на устройстве — можно тренироваться без сети. Всё синхронизируется, как только появится интернет.",
+    "faq.q6": "Что такое Calists?",
+    "faq.a6":
+      "Calists — это внутренняя валюта. Получаешь за каждую тренировку (1 повт = 1 Calist, минимум 10 за сессию) и за награды сезонов. Тратишь на тарифы: 1000 Calists = 30 дней Pro, 3000 = 30 дней Elite.",
+    "faq.q7": "Как работают Сезоны?",
+    "faq.a7":
+      "Сезоны — это вызовы с ограничением по времени. Каждое повторение даёт 1 очко прогресса. Достиг цели — забирай бонусные Calists. Новый сезон каждый квартал.",
+    "faq.q8": "Зачем нужно восстановление?",
+    "faq.a8":
+      "Ежедневно отмечай сон, питание, самочувствие и усталость мышц. AI-тренер использует эти данные, чтобы повышать или снижать нагрузку — тренируешься жёстко, когда восстановлен, и мягче, когда нет.",
+
 
     // CTA
     "cta.title1": "Твоё первое подтягивание —",

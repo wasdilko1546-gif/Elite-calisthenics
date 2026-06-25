@@ -303,11 +303,31 @@ function RecoveryTab() {
     </div>
   );
 
+  const score = Math.round(
+    ((sleep / 9) * 25 + (nutrition / 5) * 25 + (wellbeing / 5) * 25 + ((6 - fatigue) / 5) * 25)
+  );
+  const scoreLabel = score >= 80 ? L("Excellent", "Отлично") : score >= 60 ? L("Good", "Хорошо") : score >= 40 ? L("Fair", "Средне") : L("Recover", "Восстанавливайся");
+
+  const tips = [
+    L("Aim for 7–9 hours of sleep — recovery happens at night.", "Цель: 7–9 ч сна — восстановление идёт ночью."),
+    L("Protein at every meal: 1.6–2 g per kg of bodyweight per day.", "Белок в каждый приём: 1.6–2 г на кг веса в день."),
+    L("Active rest beats lying still — walk, stretch, mobilize.", "Активный отдых лучше лежания — ходьба, растяжка, мобильность."),
+    L("If fatigue ≥ 4 two days in a row, swap a session for mobility.", "Если усталость ≥ 4 два дня подряд — замени тренировку на мобильность."),
+  ];
+
   return (
     <div className="space-y-6">
       <div className="rounded-3xl border border-border bg-card p-6">
-        <h2 className="text-lg font-bold">{L("Today's recovery", "Восстановление сегодня")}</h2>
-        <p className="mt-1 text-xs text-muted-foreground">{today}</p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-bold">{L("Today's recovery", "Восстановление сегодня")}</h2>
+            <p className="mt-1 text-xs text-muted-foreground">{today}</p>
+          </div>
+          <div className="text-right">
+            <div className="text-3xl font-bold text-accent">{score}</div>
+            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{scoreLabel}</div>
+          </div>
+        </div>
         <div className="mt-6 space-y-5">
           <Slider icon={Bed} label={L("Sleep", "Сон")} value={sleep} set={setSleep} min={0} max={12} step={0.5} suffix="h" />
           <Slider icon={Apple} label={L("Nutrition", "Питание")} value={nutrition} set={setNutrition} suffix="/5" />
@@ -318,6 +338,15 @@ function RecoveryTab() {
         <button onClick={save} className="mt-5 w-full rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-semibold text-primary-foreground">
           {L("Save log", "Сохранить")}
         </button>
+      </div>
+
+      <div className="rounded-2xl border border-accent/30 bg-card p-5">
+        <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
+          <Heart className="h-3.5 w-3.5" /> {L("Recovery tips", "Советы")}
+        </h3>
+        <ul className="mt-3 space-y-2 text-sm text-foreground/90">
+          {tips.map((t) => <li key={t} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />{t}</li>)}
+        </ul>
       </div>
 
       {recent.length > 0 && (
@@ -336,6 +365,7 @@ function RecoveryTab() {
     </div>
   );
 }
+
 
 /* ---------- SEASONS ---------- */
 
