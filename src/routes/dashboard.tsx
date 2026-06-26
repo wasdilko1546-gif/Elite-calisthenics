@@ -1,301 +1,298 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  Activity,
-  Award,
-  Calendar,
-  Dumbbell,
-  Flame,
-  TrendingUp,
-  Trophy,
+  Activity, Calendar, Dumbbell, Flame, TrendingUp, Trophy, Coins, Sparkles, ArrowRight,
 } from "lucide-react";
 import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
+  Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
-import {
-  dashboardStats,
-  heatmap,
-  personalRecords,
-  recentActivity,
-  weeklyVolume,
-} from "@/data/dashboard";
+import { supabase } from "@/integrations/supabase/client";
+import { useI18n } from "@/i18n/i18n";
+import { achievementIcons, type Achievement } from "@/lib/achievements";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
       { title: "Dashboard — Calisthenics Pro" },
-      { name: "description", content: "Your training stats, personal records and recent activity at a glance." },
-      { property: "og:title", content: "Dashboard — Calisthenics Pro" },
-      { property: "og:description", content: "Track volume, streaks and PRs across every bar session." },
-      { property: "og:url", content: "/dashboard" },
       { name: "robots", content: "noindex" },
     ],
-    links: [{ rel: "canonical", href: "/dashboard" }],
   }),
   component: DashboardPage,
 });
 
-const statCards = [
-  { label: "Weekly Pull-ups", value: dashboardStats.weeklyPullUps, icon: Dumbbell, accent: "text-accent" },
-  { label: "Monthly Workouts", value: dashboardStats.monthlyWorkouts, icon: Calendar, accent: "text-primary" },
-  { label: "Total Volume", value: dashboardStats.totalVolume, icon: TrendingUp, accent: "text-accent" },
-  { label: "Current Streak", value: `${dashboardStats.currentStreak} days`, icon: Flame, accent: "text-primary" },
-];
+type Profile = {
+  display_name: string | null;
+  calists_balance: number;
+  plan: string;
+};
 
-function HeatmapCell({ level }: { level: number }) {
-  const opacity = 0.15 + level * 0.21;
-  return (
-    <div
-      className="h-7 w-7 rounded-md border border-border"
-      style={{
-        background:
-          level === 0
-            ? "transparent"
-            : `color-mix(in oklab, var(--accent) ${Math.round(opacity * 100)}%, transparent)`,
-      }}
-    />
-  );
+function startOfWeek(d = new Date()) {
+  const x = new Date(d);
+  const day = (x.getDay() + 6) % 7; // Monday=0
+  x.setHours(0, 0, 0, 0);
+  x.setDate(x.getDate() - day);
+  return x;
+}
+function startOfMonth(d = new Date()) {
+  const x = new Date(d);
+  x.setHours(0, 0, 0, 0);
+  x.setDate(1);
+  return x;
 }
 
 function DashboardPage() {
+  const { lang } = useI18n();
+  const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
+
+  const [authed, setAuthed] = useState<boolean | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [totalWorkouts, setTotalWorkouts] = useState(0);
+  const [weekWorkouts, setWeekWorkouts] = useState(0);
+  const [monthWorkouts, setMonthWorkouts] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [chart, setChart] = useState<{ day: string; reps: number }[]>([]);
+  const [seasonProgress, setSeasonProgress] = useState<{ points: number; goal: number; name: string } | null>(null);
+  const [recent, setRecent] = useState<{ id: string; name: string | null; date: string; reps: number }[]>([]);
+  const [recentBadges, setRecentBadges] = useState<{ id: string; def: Achievement | null; at: string }[]>([]);
+
+  const load = async () => {
+    const { data: u } = await supabase.auth.getUser();
+    if (!u.user) { setAuthed(false); return; }
+    setAuthed(true);
+    const uid = u.user.id;
+
+    // Profile
+    const { data: prof } = await supabase.from("profiles").select("display_name,calists_balance,plan").eq("user_id", uid).maybeSingle();
+    if (prof) setProfile(prof as Profile);
+
+    // Completed workouts
+    const { data: wos } = await supabase.from("workouts").select("id,name,started_at,ended_at").eq("user_id", uid).not("ended_at", "is", null).order("started_at", { ascending: false });
+    const workouts = (wos ?? []) as any[];
+    setTotalWorkouts(workouts.length);
+    const weekStart = startOfWeek().getTime();
+    const monthStart = startOfMonth().getTime();
+    setWeekWorkouts(workouts.filter((w) => new Date(w.started_at).getTime() >= weekStart).length);
+    setMonthWorkouts(workouts.filter((w) => new Date(w.started_at).getTime() >= monthStart).length);
+
+    // Streak — consecutive days back from today
+    const days = new Set(workouts.map((w) => new Date(w.started_at).toISOString().slice(0, 10)));
+    let s = 0;
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    for (let i = 0; i < 365; i++) {
+      const d = new Date(today); d.setDate(d.getDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      if (days.has(key)) s++;
+      else if (i > 0) break;
+    }
+    setStreak(s);
+
+    // Chart — reps per day, last 14 days
+    const { data: sets } = await supabase.from("workout_sets").select("reps,created_at").eq("user_id", uid).gte("created_at", new Date(Date.now() - 14 * 86400000).toISOString());
+    const byDay = new Map<string, number>();
+    ((sets ?? []) as any[]).forEach((s) => {
+      const key = new Date(s.created_at).toISOString().slice(5, 10);
+      byDay.set(key, (byDay.get(key) ?? 0) + s.reps);
+    });
+    const c: { day: string; reps: number }[] = [];
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(); d.setDate(d.getDate() - i);
+      const k = d.toISOString().slice(5, 10);
+      c.push({ day: k, reps: byDay.get(k) ?? 0 });
+    }
+    setChart(c);
+
+    // Recent workouts list (top 4) with rep totals
+    const top4 = workouts.slice(0, 4);
+    if (top4.length > 0) {
+      const ids = top4.map((w) => w.id);
+      const { data: rs } = await supabase.from("workout_sets").select("workout_id,reps").in("workout_id", ids);
+      const reps: Record<string, number> = {};
+      ((rs ?? []) as any[]).forEach((r) => { reps[r.workout_id] = (reps[r.workout_id] ?? 0) + r.reps; });
+      setRecent(top4.map((w) => ({
+        id: w.id,
+        name: w.name,
+        date: new Date(w.started_at).toLocaleDateString(),
+        reps: reps[w.id] ?? 0,
+      })));
+    }
+
+    // Active season progress
+    const { data: szn } = await supabase.from("seasons").select("*").lte("starts_at", new Date().toISOString()).gte("ends_at", new Date().toISOString()).order("starts_at", { ascending: false }).limit(1).maybeSingle();
+    if (szn) {
+      const { data: sp } = await supabase.from("season_progress").select("points").eq("user_id", uid).eq("season_id", (szn as any).id).maybeSingle();
+      setSeasonProgress({ name: (szn as any).name, points: (sp as any)?.points ?? 0, goal: (szn as any).point_goal });
+    }
+
+    // Recent achievements
+    const { data: my } = await supabase.from("user_achievements" as any).select("achievement_id,unlocked_at").eq("user_id", uid).order("unlocked_at", { ascending: false }).limit(4);
+    const list = ((my ?? []) as any[]);
+    if (list.length > 0) {
+      const { data: defs } = await supabase.from("achievements" as any).select("*").in("id", list.map((m) => m.achievement_id));
+      const defMap: Record<string, Achievement> = {};
+      ((defs ?? []) as any[]).forEach((d) => (defMap[d.id] = d));
+      setRecentBadges(list.map((m) => ({ id: m.achievement_id, def: defMap[m.achievement_id] ?? null, at: m.unlocked_at })));
+    }
+  };
+
+  useEffect(() => { load(); }, []);
+
+  if (authed === false) {
+    return (
+      <SiteLayout>
+        <section className="flex min-h-[70vh] items-center px-4 pt-32 text-center">
+          <div className="mx-auto max-w-md">
+            <Dumbbell className="mx-auto h-10 w-10 text-accent" />
+            <h1 className="mt-4 text-2xl font-bold">{L("Sign in to see your dashboard", "Войди, чтобы увидеть дашборд")}</h1>
+            <Link to="/auth" className="mt-6 inline-flex rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background">
+              {L("Sign in", "Войти")}
+            </Link>
+          </div>
+        </section>
+      </SiteLayout>
+    );
+  }
+
+  const stats = [
+    { label: L("Total workouts", "Всего тренировок"), value: totalWorkouts, icon: Dumbbell },
+    { label: L("This week", "За неделю"), value: weekWorkouts, icon: Calendar },
+    { label: L("This month", "За месяц"), value: monthWorkouts, icon: TrendingUp },
+    { label: L("Current streak", "Серия"), value: `${streak} ${L("d", "дн")}`, icon: Flame },
+  ];
+
   return (
     <SiteLayout>
       <PageHeader
-        eyebrow="Dashboard"
-        title="Welcome back, Athlete."
-        subtitle="Eight weeks deep into Intermediate · Front Lever. You're trending up — keep the pressure on."
+        eyebrow={L("Live stats", "Живая статистика")}
+        title={`${L("Welcome back", "С возвращением")}, ${profile?.display_name ?? L("Athlete", "Атлет")}.`}
+        subtitle={L("Real numbers from your sessions — updated the moment you finish a workout.", "Реальные числа из твоих сессий — обновляются сразу после тренировки.")}
       />
-
       <section className="pb-24">
         <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+          {/* Plan + Calists strip */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/30 bg-card p-4">
+            <div className="flex items-center gap-3">
+              <Sparkles className="h-5 w-5 text-accent" />
+              <div>
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{L("Your plan", "Тариф")}</p>
+                <p className="text-lg font-bold">{(profile?.plan ?? "starter").toUpperCase()}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-bold text-accent">
+              <Coins className="h-4 w-4" />
+              {profile?.calists_balance ?? 0} <span className="opacity-70">Calists</span>
+            </div>
+          </div>
+
           {/* Stat cards */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {statCards.map((s, i) => (
-              <motion.div
-                key={s.label}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="relative overflow-hidden rounded-2xl border border-border bg-card p-5"
-              >
+            {stats.map((s, i) => (
+              <motion.div key={s.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: i * 0.05 }} className="rounded-2xl border border-border bg-card p-5">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground">
-                    {s.label}
-                  </p>
-                  <s.icon className={`h-4 w-4 ${s.accent}`} />
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground">{s.label}</p>
+                  <s.icon className="h-4 w-4 text-accent" />
                 </div>
-                <p className="mt-3 text-3xl font-bold tracking-tight">
-                  <span className="text-gradient-primary">{s.value}</span>
-                </p>
+                <p className="mt-3 text-3xl font-bold"><span className="text-gradient-primary">{s.value}</span></p>
               </motion.div>
             ))}
           </div>
 
-          {/* Charts */}
           <div className="grid gap-6 lg:grid-cols-3">
-            {/* Volume area chart */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="rounded-2xl border border-border bg-card p-6 lg:col-span-2"
-            >
-              <div className="flex items-baseline justify-between">
-                <div>
-                  <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                    Weekly Volume
-                  </h2>
-                  <p className="mt-1 text-lg font-bold">
-                    Total reps · last 8 weeks
-                  </p>
-                </div>
-                <span className="text-xs font-semibold text-accent">+76% vs start</span>
-              </div>
+            {/* Chart */}
+            <div className="rounded-2xl border border-border bg-card p-6 lg:col-span-2">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{L("Reps · last 14 days", "Повторения · 14 дней")}</h2>
               <div className="mt-6 h-64">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={weeklyVolume} margin={{ left: -20, right: 8, top: 8 }}>
-                    <defs>
-                      <linearGradient id="volGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="oklch(0.68 0.21 250)" stopOpacity={0.5} />
-                        <stop offset="100%" stopColor="oklch(0.68 0.21 250)" stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
+                  <BarChart data={chart} margin={{ left: -20, right: 8 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="oklch(1 0 0 / 0.06)" />
-                    <XAxis dataKey="week" stroke="oklch(1 0 0 / 0.4)" fontSize={11} tickLine={false} axisLine={false} />
+                    <XAxis dataKey="day" stroke="oklch(1 0 0 / 0.4)" fontSize={10} tickLine={false} axisLine={false} />
                     <YAxis stroke="oklch(1 0 0 / 0.4)" fontSize={11} tickLine={false} axisLine={false} />
-                    <Tooltip
-                      contentStyle={{
-                        background: "oklch(0.19 0.02 253)",
-                        border: "1px solid oklch(1 0 0 / 0.16)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                      labelStyle={{ color: "oklch(0.98 0.005 250)" }}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="totalReps"
-                      stroke="oklch(0.78 0.22 245)"
-                      strokeWidth={2}
-                      fill="url(#volGrad)"
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </motion.div>
-
-            {/* Heatmap */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="rounded-2xl border border-border bg-card p-6"
-            >
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                This Week
-              </h2>
-              <p className="mt-1 text-lg font-bold">Training intensity</p>
-              <div className="mt-6 flex items-center justify-between">
-                {heatmap.map((d) => (
-                  <div key={d.day} className="flex flex-col items-center gap-2">
-                    <HeatmapCell level={d.level} />
-                    <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                      {d.day}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-6 flex items-center gap-2 text-[10px] uppercase tracking-wider text-muted-foreground">
-                Less
-                {[0, 1, 2, 3, 4].map((l) => (
-                  <HeatmapCell key={l} level={l} />
-                ))}
-                More
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Pulls vs dips + PRs */}
-          <div className="grid gap-6 lg:grid-cols-3">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="rounded-2xl border border-border bg-card p-6 lg:col-span-2"
-            >
-              <div className="flex items-baseline justify-between">
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                  Pull-ups vs Dips
-                </h2>
-                <span className="text-xs text-muted-foreground">Last 8 weeks</span>
-              </div>
-              <div className="mt-6 h-56">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={weeklyVolume} margin={{ left: -20, right: 8 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="oklch(1 0 0 / 0.06)" />
-                    <XAxis dataKey="week" stroke="oklch(1 0 0 / 0.4)" fontSize={11} tickLine={false} axisLine={false} />
-                    <YAxis stroke="oklch(1 0 0 / 0.4)" fontSize={11} tickLine={false} axisLine={false} />
-                    <Tooltip
-                      contentStyle={{
-                        background: "oklch(0.19 0.02 253)",
-                        border: "1px solid oklch(1 0 0 / 0.16)",
-                        borderRadius: 12,
-                        fontSize: 12,
-                      }}
-                    />
-                    <Bar dataKey="pullUps" fill="oklch(0.68 0.21 250)" radius={[6, 6, 0, 0]} />
-                    <Bar dataKey="dips" fill="oklch(0.88 0.25 145)" radius={[6, 6, 0, 0]} />
+                    <Tooltip contentStyle={{ background: "oklch(0.19 0.02 253)", border: "1px solid oklch(1 0 0 / 0.16)", borderRadius: 12, fontSize: 12 }} />
+                    <Bar dataKey="reps" fill="oklch(0.78 0.22 245)" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <div className="mt-3 flex items-center gap-5 text-xs text-muted-foreground">
-                <span className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: "oklch(0.68 0.21 250)" }} />
-                  Pull-ups
-                </span>
-                <span className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: "oklch(0.88 0.25 145)" }} />
-                  Dips
-                </span>
-              </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="rounded-2xl border border-border bg-card p-6"
-            >
-              <div className="flex items-center gap-2">
-                <Trophy className="h-4 w-4 text-accent" />
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                  Personal Records
-                </h2>
-              </div>
-              <ul className="mt-5 space-y-4">
-                {personalRecords.map((pr) => (
-                  <li key={pr.exercise} className="border-t border-border pt-4 first:border-none first:pt-0">
-                    <div className="flex items-baseline justify-between">
-                      <p className="text-sm font-medium">{pr.exercise}</p>
-                      <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent">
-                        {pr.delta}
-                      </span>
+            {/* Season + Recent badges */}
+            <div className="space-y-6">
+              <div className="rounded-2xl border border-border bg-card p-5">
+                <div className="flex items-center gap-2">
+                  <Trophy className="h-4 w-4 text-accent" />
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{L("Active season", "Активный сезон")}</h2>
+                </div>
+                {seasonProgress ? (
+                  <>
+                    <p className="mt-3 text-base font-bold">{seasonProgress.name}</p>
+                    <div className="mt-3 mb-1 flex justify-between text-xs">
+                      <span>{seasonProgress.points} / {seasonProgress.goal}</span>
+                      <span className="text-muted-foreground">{Math.min(100, Math.round((seasonProgress.points / seasonProgress.goal) * 100))}%</span>
                     </div>
-                    <p className="mt-1 text-lg font-bold tracking-tight">
-                      <span className="text-gradient-primary">{pr.value}</span>
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground">{pr.date}</p>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+                    <div className="h-2 overflow-hidden rounded-full bg-secondary">
+                      <div className="h-full bg-[var(--gradient-primary)]" style={{ width: `${Math.min(100, (seasonProgress.points / seasonProgress.goal) * 100)}%` }} />
+                    </div>
+                  </>
+                ) : (
+                  <p className="mt-3 text-sm text-muted-foreground">{L("No active season.", "Сейчас нет активного сезона.")}</p>
+                )}
+                <Link to="/app" className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent">
+                  {L("Open seasons", "Открыть сезоны")} <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
+
+              <div className="rounded-2xl border border-border bg-card p-5">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-accent" />
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{L("Recent badges", "Последние награды")}</h2>
+                </div>
+                {recentBadges.length === 0 ? (
+                  <p className="mt-3 text-sm text-muted-foreground">{L("Train to unlock your first badge.", "Тренируйся, чтобы открыть первый значок.")}</p>
+                ) : (
+                  <ul className="mt-3 space-y-2">
+                    {recentBadges.map((b) => {
+                      const Icon = b.def ? (achievementIcons[b.def.icon] ?? Trophy) : Trophy;
+                      const name = b.def ? (lang === "ru" ? b.def.name_ru : b.def.name_en) : b.id;
+                      return (
+                        <li key={b.id} className="flex items-center gap-3 text-sm">
+                          <div className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--gradient-primary)] text-primary-foreground">
+                            <Icon className="h-3.5 w-3.5" />
+                          </div>
+                          <span className="font-medium">{name}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+                <Link to="/achievements" className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent">
+                  {L("All achievements", "Все достижения")} <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Recent activity */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.35 }}
-            className="rounded-2xl border border-border bg-card p-6"
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                Recent Activity
-              </h2>
-              <button className="text-xs font-semibold text-primary hover:text-primary-glow">
-                View all →
-              </button>
-            </div>
-            <ul className="mt-4 divide-y divide-border">
-              {recentActivity.map((a) => {
-                const Icon =
-                  a.kind === "pr" ? Award : a.kind === "achievement" ? Trophy : Activity;
-                return (
-                  <li key={a.id} className="flex items-start gap-4 py-4">
-                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border-strong bg-surface text-accent">
-                      <Icon className="h-4 w-4" />
+          <div className="rounded-2xl border border-border bg-card p-6">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{L("Recent workouts", "Последние тренировки")}</h2>
+            {recent.length === 0 ? (
+              <p className="mt-4 text-sm text-muted-foreground">{L("No workouts yet. Start one from the Train tab.", "Тренировок пока нет. Начни во вкладке «Тренировка».")}</p>
+            ) : (
+              <ul className="mt-4 divide-y divide-border">
+                {recent.map((r) => (
+                  <li key={r.id} className="flex items-center gap-3 py-3">
+                    <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-border bg-background text-accent">
+                      <Activity className="h-4 w-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <p className="truncate text-sm font-semibold">{a.title}</p>
-                        <span className="shrink-0 text-[11px] text-muted-foreground">{a.time}</span>
-                      </div>
-                      <p className="mt-0.5 text-sm text-muted-foreground">{a.detail}</p>
+                      <p className="truncate text-sm font-semibold">{r.name ?? L("Workout", "Тренировка")}</p>
+                      <p className="text-xs text-muted-foreground">{r.date}</p>
                     </div>
+                    <span className="text-sm font-bold text-accent">{r.reps} {L("reps", "повт")}</span>
                   </li>
-                );
-              })}
-            </ul>
-          </motion.div>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       </section>
     </SiteLayout>
