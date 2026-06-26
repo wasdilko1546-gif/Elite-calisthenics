@@ -1,14 +1,15 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  Dumbbell, Heart, Trophy, Sparkles, Plus, Check, LogOut, Coins, Flame, Bed, Apple, Activity, Battery,
+  Dumbbell, Heart, Trophy, Sparkles, Plus, Check, Coins, Flame, Bed, Apple, Activity, Battery,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { useI18n, LanguageToggle } from "@/i18n/i18n";
+import { useI18n } from "@/i18n/i18n";
 import { CALISTS_PLANS, type PlanTier } from "@/lib/plans";
 import { exercises } from "@/data/training";
 import { toast } from "sonner";
+import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => ({
@@ -32,7 +33,6 @@ type Profile = {
 
 function AppPage() {
   const { lang } = useI18n();
-  const navigate = useNavigate();
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const [tab, setTab] = useState<Tab>("train");
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -46,11 +46,6 @@ function AppPage() {
 
   useEffect(() => { loadProfile(); }, []);
 
-  const signOut = async () => {
-    await supabase.auth.signOut();
-    navigate({ to: "/auth" });
-  };
-
   const tabs: { id: Tab; icon: any; label: string }[] = [
     { id: "train", icon: Dumbbell, label: L("Train", "Тренировка") },
     { id: "recovery", icon: Heart, label: L("Recovery", "Восстановление") },
@@ -59,40 +54,40 @@ function AppPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Top bar */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-2">
-            <div className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--gradient-primary)]">
-              <Dumbbell className="h-4 w-4 text-primary-foreground" strokeWidth={2.5} />
-            </div>
-            <div className="text-xs">
-              <div className="font-bold">{profile?.display_name ?? L("Athlete", "Атлет")}</div>
-              <div className="text-[10px] uppercase tracking-wider text-accent">
-                {profile?.plan?.toUpperCase() ?? "STARTER"}
-              </div>
-            </div>
+    <SiteLayout>
+      <PageHeader
+        eyebrow={L("Your dashboard", "Твой кабинет")}
+        title={profile?.display_name ?? L("Athlete", "Атлет")}
+        subtitle={L("Train, recover, climb the season ladder.", "Тренируйся, восстанавливайся, поднимайся в сезоне.")}
+      />
+
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* Status strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4">
+          <div className="flex items-center gap-2 text-xs">
+            <span className="rounded-full bg-accent/15 px-3 py-1 font-bold uppercase tracking-wider text-accent">
+              {profile?.plan?.toUpperCase() ?? "STARTER"}
+            </span>
+            {profile?.plan_expires_at && (
+              <span className="text-muted-foreground">
+                {L("until", "до")} {new Date(profile.plan_expires_at).toLocaleDateString()}
+              </span>
+            )}
           </div>
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-bold text-accent">
-              <Coins className="h-3.5 w-3.5" />
-              {profile?.calists_balance ?? 0}
-              <span className="text-[10px] font-medium opacity-70">Calists</span>
-            </div>
-            <LanguageToggle />
-            <button onClick={signOut} className="grid h-9 w-9 place-items-center rounded-lg border border-border hover:bg-secondary" aria-label="Sign out">
-              <LogOut className="h-4 w-4" />
-            </button>
+          <div className="flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-bold text-accent">
+            <Coins className="h-3.5 w-3.5" />
+            {profile?.calists_balance ?? 0}
+            <span className="text-[10px] font-medium opacity-70">Calists</span>
           </div>
         </div>
-        {/* Tabs */}
-        <div className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-4 pb-2">
+
+        {/* Sub-tabs */}
+        <div className="sticky top-20 z-30 mt-4 flex gap-1 overflow-x-auto rounded-full border border-border bg-background/80 p-1 backdrop-blur-md">
           {tabs.map((t) => (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition ${
                 tab === t.id
                   ? "bg-foreground text-background"
                   : "text-muted-foreground hover:text-foreground"
@@ -103,15 +98,15 @@ function AppPage() {
             </button>
           ))}
         </div>
-      </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-6">
-        {tab === "train" && <TrainTab onChange={loadProfile} />}
-        {tab === "recovery" && <RecoveryTab />}
-        {tab === "seasons" && <SeasonsTab />}
-        {tab === "plan" && <PlanTab profile={profile} onChange={loadProfile} />}
-      </main>
-    </div>
+        <main className="py-8">
+          {tab === "train" && <TrainTab onChange={loadProfile} />}
+          {tab === "recovery" && <RecoveryTab />}
+          {tab === "seasons" && <SeasonsTab />}
+          {tab === "plan" && <PlanTab profile={profile} onChange={loadProfile} />}
+        </main>
+      </div>
+    </SiteLayout>
   );
 }
 
