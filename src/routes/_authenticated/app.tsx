@@ -168,6 +168,9 @@ function TrainTab({ onChange }: { onChange: () => void }) {
     setWorkout(null); setSets([]);
     onChange();
     loadActive();
+    // Unlock any achievements the user now qualifies for
+    const { runAchievementCheck } = await import("@/lib/achievements");
+    runAchievementCheck(L("en", "ru") as "en" | "ru");
   };
 
   const totalReps = sets.reduce((a, s) => a + s.reps, 0);

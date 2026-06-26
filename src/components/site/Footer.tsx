@@ -11,15 +11,17 @@ export function Footer() {
       links: [
         { label: t("nav.programs"), href: "/programs" },
         { label: t("nav.exercises"), href: "/exercises" },
-        { label: t("nav.dashboard"), href: "/app" },
+        { label: t("nav.dashboard"), href: "/dashboard" },
+        { label: L("App", "Приложение"), href: "/app" },
         { label: t("nav.pricing"), href: "/#pricing" },
       ],
     },
     {
       title: t("footer.col.company"),
       links: [
-        { label: L("About", "О нас"), href: "/#features" },
-        { label: L("Coaches", "Тренеры"), href: "/#features" },
+        { label: L("Leaderboard", "Лидерборд"), href: "/leaderboard" },
+        { label: L("Achievements", "Достижения"), href: "/achievements" },
+        { label: L("Recovery guide", "Восстановление"), href: "/recovery" },
         { label: L("Contact", "Контакты"), href: "mailto:hello@calisthenicspro.app" },
       ],
     },
@@ -27,16 +29,16 @@ export function Footer() {
       title: t("footer.col.resources"),
       links: [
         { label: L("FAQ", "FAQ"), href: "/#faq" },
-        { label: L("Community", "Сообщество"), href: "/#faq" },
+        { label: L("Features", "Возможности"), href: "/#features" },
         { label: L("Help", "Помощь"), href: "mailto:support@calisthenicspro.app" },
       ],
     },
     {
       title: t("footer.col.legal"),
       links: [
-        { label: L("Privacy", "Конфиденциальность"), href: "/#faq" },
-        { label: L("Terms", "Условия"), href: "/#faq" },
-        { label: L("Cookies", "Cookies"), href: "/#faq" },
+        { label: L("Privacy", "Конфиденциальность"), href: "/coming-soon" },
+        { label: L("Terms", "Условия"), href: "/coming-soon" },
+        { label: L("Cookies", "Cookies"), href: "/coming-soon" },
       ],
     },
   ];
