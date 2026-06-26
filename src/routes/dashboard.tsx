@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -145,9 +145,9 @@ function DashboardPage() {
           <div className="mx-auto max-w-md">
             <Dumbbell className="mx-auto h-10 w-10 text-accent" />
             <h1 className="mt-4 text-2xl font-bold">{L("Sign in to see your dashboard", "Войди, чтобы увидеть дашборд")}</h1>
-            <Link to="/auth" className="mt-6 inline-flex rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background">
+            <a href="/auth" className="mt-6 inline-flex rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background">
               {L("Sign in", "Войти")}
-            </Link>
+            </a>
           </div>
         </section>
       </SiteLayout>
@@ -236,9 +236,9 @@ function DashboardPage() {
                 ) : (
                   <p className="mt-3 text-sm text-muted-foreground">{L("No active season.", "Сейчас нет активного сезона.")}</p>
                 )}
-                <Link to="/app" className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent">
+                <a href="/app" className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent">
                   {L("Open seasons", "Открыть сезоны")} <ArrowRight className="h-3 w-3" />
-                </Link>
+                </a>
               </div>
 
               <div className="rounded-2xl border border-border bg-card p-5">
@@ -264,9 +264,9 @@ function DashboardPage() {
                     })}
                   </ul>
                 )}
-                <Link to="/achievements" className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent">
+                <a href="/achievements" className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent">
                   {L("All achievements", "Все достижения")} <ArrowRight className="h-3 w-3" />
-                </Link>
+                </a>
               </div>
             </div>
           </div>
