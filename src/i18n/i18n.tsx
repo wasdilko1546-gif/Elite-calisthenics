@@ -19,9 +19,12 @@ const dictionaries: Dictionaries = {
     "nav.programs": "Programs",
     "nav.exercises": "Exercises",
     "nav.dashboard": "Dashboard",
+    "nav.leaderboard": "Leaderboard",
+    "nav.recovery": "Recovery",
     "nav.pricing": "Pricing",
     "nav.signin": "Sign in",
     "nav.cta": "Start training",
+    "nav.signout": "Sign out",
     "nav.lang": "RU",
 
     // Hero
@@ -173,9 +176,12 @@ const dictionaries: Dictionaries = {
     "nav.programs": "Программы",
     "nav.exercises": "Упражнения",
     "nav.dashboard": "Дашборд",
+    "nav.leaderboard": "Лидерборд",
+    "nav.recovery": "Восстановление",
     "nav.pricing": "Тарифы",
     "nav.signin": "Войти",
     "nav.cta": "Начать тренировки",
+    "nav.signout": "Выйти",
     "nav.lang": "EN",
 
     // Hero

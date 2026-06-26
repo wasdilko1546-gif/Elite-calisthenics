@@ -1,16 +1,31 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, PlayCircle, Sparkles } from "lucide-react";
 import heroImage from "@/assets/hero-athlete.jpg";
 import { useI18n } from "@/i18n/i18n";
+import { supabase } from "@/integrations/supabase/client";
 
 export function Hero() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const [authed, setAuthed] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setAuthed(!!data.user));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setAuthed(!!s?.user));
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
   const stats = [
     { value: "120K+", label: t("hero.stat1") },
     { value: "4.9", label: t("hero.stat2") },
     { value: "2.4M", label: t("hero.stat3") },
     { value: "96%", label: t("hero.stat4") },
   ];
+
+  const primaryHref = authed ? "/dashboard" : "/auth";
+  const primaryLabel = authed
+    ? lang === "ru" ? "Открыть дашборд" : "Go to dashboard"
+    : t("hero.cta1");
 
   return (
     <section className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
@@ -70,10 +85,10 @@ export function Hero() {
               className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
             >
               <a
-                href="#pricing"
+                href={primaryHref}
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--gradient-primary)] px-7 py-4 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow-primary)] transition-transform hover:scale-[1.02]"
               >
-                {t("hero.cta1")}
+                {primaryLabel}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a

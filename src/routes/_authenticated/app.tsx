@@ -168,6 +168,9 @@ function TrainTab({ onChange }: { onChange: () => void }) {
     setWorkout(null); setSets([]);
     onChange();
     loadActive();
+    // Unlock any achievements the user now qualifies for
+    const { runAchievementCheck } = await import("@/lib/achievements");
+    runAchievementCheck(L("en", "ru") as "en" | "ru");
   };
 
   const totalReps = sets.reduce((a, s) => a + s.reps, 0);
@@ -459,6 +462,8 @@ function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () 
     if (error) return toast.error(error.message);
     toast.success(L(`Upgraded to ${plan.toUpperCase()}!`, `Тариф ${plan.toUpperCase()} активирован!`));
     onChange();
+    const { runAchievementCheck } = await import("@/lib/achievements");
+    runAchievementCheck(lang);
   };
 
   const plans: { id: PlanTier; name: string; desc: string; perks: string[] }[] = [

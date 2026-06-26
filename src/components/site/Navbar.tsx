@@ -16,7 +16,9 @@ export function Navbar() {
   const links = [
     { to: "/programs", label: t("nav.programs") },
     { to: "/exercises", label: t("nav.exercises") },
-    { to: "/app", label: t("nav.dashboard") },
+    { to: "/dashboard", label: t("nav.dashboard") },
+    { to: "/leaderboard", label: t("nav.leaderboard") },
+    { to: "/recovery", label: t("nav.recovery") },
     { to: "/#pricing", label: t("nav.pricing") },
   ];
 

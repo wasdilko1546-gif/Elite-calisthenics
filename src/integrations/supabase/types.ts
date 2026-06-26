@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      achievements: {
+        Row: {
+          calists_reward: number
+          condition_type: string
+          condition_value: number
+          created_at: string
+          description_en: string
+          description_ru: string
+          icon: string
+          id: string
+          name_en: string
+          name_ru: string
+        }
+        Insert: {
+          calists_reward?: number
+          condition_type: string
+          condition_value?: number
+          created_at?: string
+          description_en: string
+          description_ru: string
+          icon: string
+          id: string
+          name_en: string
+          name_ru: string
+        }
+        Update: {
+          calists_reward?: number
+          condition_type?: string
+          condition_value?: number
+          created_at?: string
+          description_en?: string
+          description_ru?: string
+          icon?: string
+          id?: string
+          name_en?: string
+          name_ru?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           calists_balance: number
@@ -148,6 +187,35 @@ export type Database = {
         }
         Relationships: []
       }
+      user_achievements: {
+        Row: {
+          achievement_id: string
+          id: string
+          unlocked_at: string
+          user_id: string
+        }
+        Insert: {
+          achievement_id: string
+          id?: string
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          achievement_id?: string
+          id?: string
+          unlocked_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_achievements_achievement_id_fkey"
+            columns: ["achievement_id"]
+            isOneToOne: false
+            referencedRelation: "achievements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -248,6 +316,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      check_and_unlock_achievements: {
+        Args: never
+        Returns: {
+          achievement_id: string
+          calists_awarded: number
+        }[]
+      }
       complete_workout: { Args: { _workout_id: string }; Returns: number }
       has_role: {
         Args: {
