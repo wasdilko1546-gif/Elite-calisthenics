@@ -58,6 +58,9 @@ export type Database = {
           calists_balance: number
           created_at: string
           display_name: string | null
+          goal: string | null
+          level: string | null
+          onboarded: boolean
           plan: string
           plan_expires_at: string | null
           updated_at: string
@@ -67,6 +70,9 @@ export type Database = {
           calists_balance?: number
           created_at?: string
           display_name?: string | null
+          goal?: string | null
+          level?: string | null
+          onboarded?: boolean
           plan?: string
           plan_expires_at?: string | null
           updated_at?: string
@@ -76,6 +82,9 @@ export type Database = {
           calists_balance?: number
           created_at?: string
           display_name?: string | null
+          goal?: string | null
+          level?: string | null
+          onboarded?: boolean
           plan?: string
           plan_expires_at?: string | null
           updated_at?: string
@@ -337,6 +346,9 @@ export type Database = {
           calists_balance: number
           created_at: string
           display_name: string | null
+          goal: string | null
+          level: string | null
+          onboarded: boolean
           plan: string
           plan_expires_at: string | null
           updated_at: string
