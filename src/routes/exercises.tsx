@@ -140,6 +140,9 @@ function ExercisesPage() {
                   transition={{ duration: 0.3, delay: Math.min(i * 0.02, 0.3) }}
                   className="group flex flex-col items-start bg-card p-6 text-left transition-colors hover:bg-surface-elevated"
                 >
+                  <div className={`mb-4 grid h-20 w-full place-items-center rounded-xl bg-gradient-to-br ${categoryVisual[ex.category]?.gradient ?? "from-primary to-accent"} text-3xl`}>
+                    <span>{categoryVisual[ex.category]?.emoji ?? "🏋️"}</span>
+                  </div>
                   <div className="flex w-full items-center justify-between">
                     <span className={difficultyBadge(ex.difficulty)}>{ex.difficulty}</span>
                     <div className="flex items-center gap-1.5">
