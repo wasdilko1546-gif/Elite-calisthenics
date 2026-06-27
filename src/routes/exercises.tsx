@@ -209,15 +209,6 @@ function ExercisesPage() {
                     </button>
                   </div>
                 )}
-                {locked && (
-                  <div className="rounded-xl border border-accent/40 bg-accent/5 p-5 text-center">
-                    <Lock className="mx-auto h-6 w-6 text-accent" />
-                    <p className="mt-2 text-sm font-semibold">{L(`Unlock with ${req.toUpperCase()}`, `Открой с ${req.toUpperCase()}`)}</p>
-                    <button onClick={() => (window.location.href = `/auth?plan=${req}`)} className="mt-3 rounded-full bg-[var(--gradient-primary)] px-5 py-2 text-xs font-bold text-primary-foreground">
-                      {L("Upgrade plan", "Повысить тариф")}
-                    </button>
-                  </div>
-                )}
 
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
