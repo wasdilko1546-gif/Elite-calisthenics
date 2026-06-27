@@ -35,6 +35,16 @@ export const Route = createFileRoute("/exercises")({
 
 const rank = { starter: 0, pro: 1, elite: 2 } as const;
 
+const categoryVisual: Record<string, { gradient: string; emoji: string }> = {
+  "Pull-ups": { gradient: "from-sky-500 to-cyan-400", emoji: "🆙" },
+  "Dips": { gradient: "from-violet-500 to-fuchsia-400", emoji: "💪" },
+  "Core": { gradient: "from-amber-500 to-orange-400", emoji: "🔥" },
+  "Legs": { gradient: "from-emerald-500 to-lime-400", emoji: "🦵" },
+  "Grip": { gradient: "from-rose-500 to-pink-400", emoji: "✊" },
+  "Strength": { gradient: "from-indigo-500 to-blue-400", emoji: "⚡" },
+  "Mobility": { gradient: "from-teal-500 to-cyan-400", emoji: "🧘" },
+};
+
 function ExercisesPage() {
   const { lang } = useI18n();
   
@@ -181,9 +191,22 @@ function ExercisesPage() {
                   <DialogDescription>{selected.description}</DialogDescription>
                 </DialogHeader>
 
-                {selected.videoUrl && !locked && (
+                {selected.videoUrl && !locked ? (
                   <div className="aspect-video overflow-hidden rounded-xl border border-border bg-black">
                     <iframe src={selected.videoUrl} title={selected.name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="h-full w-full" />
+                  </div>
+                ) : !locked ? (
+                  <div className={`grid aspect-video place-items-center overflow-hidden rounded-xl bg-gradient-to-br ${categoryVisual[selected.category]?.gradient ?? "from-primary to-accent"} text-7xl`}>
+                    <span>{categoryVisual[selected.category]?.emoji ?? "🏋️"}</span>
+                  </div>
+                ) : null}
+                {locked && (
+                  <div className="rounded-xl border border-accent/40 bg-accent/5 p-5 text-center">
+                    <Lock className="mx-auto h-6 w-6 text-accent" />
+                    <p className="mt-2 text-sm font-semibold">{L(`Unlock with ${req.toUpperCase()}`, `Открой с ${req.toUpperCase()}`)}</p>
+                    <button onClick={() => (window.location.href = `/auth?plan=${req}`)} className="mt-3 rounded-full bg-[var(--gradient-primary)] px-5 py-2 text-xs font-bold text-primary-foreground">
+                      {L("Upgrade plan", "Повысить тариф")}
+                    </button>
                   </div>
                 )}
                 {locked && (
