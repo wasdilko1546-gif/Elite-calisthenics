@@ -3,7 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Calendar as CalendarIcon, Clock, Lock, Check, Play } from "lucide-react";
 import { SiteLayout, PageHeader, difficultyBadge } from "@/components/site/SiteLayout";
-import { programs } from "@/data/training";
+import { programs, buildWeeks } from "@/data/training";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
 import { toast } from "sonner";
