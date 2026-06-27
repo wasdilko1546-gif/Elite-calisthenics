@@ -3,7 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Calendar as CalendarIcon, Clock, Lock, Check, Play } from "lucide-react";
 import { SiteLayout, PageHeader, difficultyBadge } from "@/components/site/SiteLayout";
-import { programs } from "@/data/training";
+import { programs, buildWeeks } from "@/data/training";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
 import { toast } from "sonner";
@@ -108,15 +108,29 @@ function ProgramDetail() {
           <div>
             <p className="text-base leading-relaxed text-foreground/90">{program.description}</p>
 
-            <h2 className="mt-10 text-xl font-bold">{L("Weekly schedule", "Недельный график")}</h2>
-            <ul className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
-              {program.schedule.map((s) => (
-                <li key={s.day} className="flex items-center justify-between px-5 py-3.5">
-                  <span className="text-sm font-semibold uppercase tracking-wider text-accent">{s.day}</span>
-                  <span className="text-sm text-foreground/90">{s.focus}</span>
-                </li>
+            <h2 className="mt-10 text-xl font-bold">{L("Week-by-week plan", "План по неделям")}</h2>
+            <div className="mt-4 space-y-3">
+              {buildWeeks(program).map((w) => (
+                <details key={w.week} className="group rounded-2xl border border-border bg-card open:border-border-strong" open={w.week <= 2}>
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5">
+                    <div className="flex items-center gap-3">
+                      <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">{L("Week", "Неделя")} {w.week}</span>
+                      <span className="text-sm font-semibold">{w.phase}</span>
+                    </div>
+                    <span className="text-xs text-muted-foreground transition group-open:rotate-180">▾</span>
+                  </summary>
+                  <ul className="divide-y divide-border border-t border-border">
+                    {w.days.map((d) => (
+                      <li key={d.day} className="grid grid-cols-[60px_1fr_auto] items-center gap-3 px-5 py-3 text-sm">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-accent">{d.day}</span>
+                        <span className="text-foreground/90">{d.focus}</span>
+                        <span className="text-xs font-mono text-muted-foreground">{d.sets}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               ))}
-            </ul>
+            </div>
 
             <h2 className="mt-10 text-xl font-bold">{L("What you'll earn", "Что вы получите")}</h2>
             <ul className="mt-4 space-y-2 text-sm text-foreground/90">

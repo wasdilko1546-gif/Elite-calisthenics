@@ -10,6 +10,7 @@ import { CALISTS_PLANS, type PlanTier } from "@/lib/plans";
 import { exercises } from "@/data/training";
 import { toast } from "sonner";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
+import { OnboardingDialog } from "@/components/onboarding/OnboardingDialog";
 
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => ({
@@ -55,6 +56,7 @@ function AppPage() {
 
   return (
     <SiteLayout>
+      <OnboardingDialog onDone={loadProfile} />
       <PageHeader
         eyebrow={L("Your dashboard", "Твой кабинет")}
         title={profile?.display_name ?? L("Athlete", "Атлет")}
