@@ -177,6 +177,23 @@ export const programs: Program[] = [
   },
 ];
 
+/** Build week-by-week breakdown from a program's schedule, with simple progression notes. */
+export function buildWeeks(program: Program): { week: number; phase: string; days: { day: string; focus: string; sets: string }[] }[] {
+  const phases = ["Foundation", "Volume", "Intensity", "Peak", "Deload", "Test"];
+  return Array.from({ length: program.weeks }).map((_, idx) => {
+    const w = idx + 1;
+    const ratio = w / program.weeks;
+    const phase = ratio < 0.33 ? phases[0] : ratio < 0.66 ? phases[1] : ratio < 0.83 ? phases[2] : ratio < 0.95 ? phases[3] : w === program.weeks ? phases[5] : phases[4];
+    const baseSets = 3 + Math.floor(ratio * 3); // 3 → 6 sets
+    const reps = ratio < 0.33 ? "5–8 reps" : ratio < 0.66 ? "6–10 reps" : "8–12 reps";
+    return {
+      week: w,
+      phase,
+      days: program.schedule.map((d) => ({ day: d.day, focus: d.focus, sets: `${baseSets} × ${reps}` })),
+    };
+  });
+}
+
 export type ExerciseCategory =
   | "Pull-ups"
   | "Dips"
