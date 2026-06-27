@@ -1,0 +1,150 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { LogOut, Save, User as UserIcon, Coins, Trophy, Dumbbell } from "lucide-react";
+import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
+import { supabase } from "@/integrations/supabase/client";
+import { useI18n } from "@/i18n/i18n";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/_authenticated/profile")({
+  head: () => ({
+    meta: [
+      { title: "Profile — Calisthenics Pro" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: ProfilePage,
+});
+
+function ProfilePage() {
+  const { lang } = useI18n();
+  const navigate = useNavigate();
+  const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
+  const [email, setEmail] = useState<string>("");
+  const [name, setName] = useState("");
+  const [level, setLevel] = useState("");
+  const [goal, setGoal] = useState("");
+  const [plan, setPlan] = useState("starter");
+  const [balance, setBalance] = useState(0);
+  const [stats, setStats] = useState({ workouts: 0, reps: 0, achievements: 0 });
+  const [saving, setSaving] = useState(false);
+
+  const load = async () => {
+    const { data: u } = await supabase.auth.getUser();
+    if (!u.user) return;
+    setEmail(u.user.email ?? "");
+    const { data: p } = await supabase.from("profiles").select("*").eq("user_id", u.user.id).maybeSingle();
+    if (p) {
+      setName(p.display_name ?? "");
+      setLevel((p as any).level ?? "");
+      setGoal((p as any).goal ?? "");
+      setPlan(p.plan ?? "starter");
+      setBalance(p.calists_balance ?? 0);
+    }
+    const [w, s, a] = await Promise.all([
+      supabase.from("workouts").select("id", { count: "exact", head: true }).eq("user_id", u.user.id).not("ended_at", "is", null),
+      supabase.from("workout_sets").select("reps").eq("user_id", u.user.id),
+      supabase.from("user_achievements").select("id", { count: "exact", head: true }).eq("user_id", u.user.id),
+    ]);
+    setStats({
+      workouts: w.count ?? 0,
+      reps: (s.data ?? []).reduce((acc: number, row: any) => acc + (row.reps ?? 0), 0),
+      achievements: a.count ?? 0,
+    });
+  };
+
+  useEffect(() => { load(); }, []);
+
+  const save = async () => {
+    setSaving(true);
+    const { data: u } = await supabase.auth.getUser();
+    if (!u.user) return;
+    const { error } = await supabase.from("profiles").update({
+      display_name: name, level, goal, onboarded: true,
+    }).eq("user_id", u.user.id);
+    setSaving(false);
+    if (error) return toast.error(error.message);
+    toast.success(L("Profile saved", "Профиль сохранён"));
+  };
+
+  const logout = async () => {
+    await supabase.auth.signOut();
+    navigate({ to: "/" });
+  };
+
+  const levels = [
+    { v: "beginner", l: L("Beginner — 0 pull-ups", "Начинающий — 0 подтягиваний") },
+    { v: "intermediate", l: L("Intermediate — 5+ pull-ups", "Средний — 5+ подтягиваний") },
+    { v: "advanced", l: L("Advanced — 10+ + skills", "Продвинутый — 10+ и элементы") },
+  ];
+  const goals = [
+    { v: "first-pullup", l: L("First pull-up", "Первое подтягивание") },
+    { v: "strength", l: L("Build strength", "Набрать силу") },
+    { v: "muscle", l: L("Gain muscle", "Набрать массу") },
+    { v: "skills", l: L("Master skills (lever, muscle-up)", "Освоить элементы (левер, выход)") },
+  ];
+
+  return (
+    <SiteLayout>
+      <PageHeader eyebrow={L("Account", "Аккаунт")} title={L("Your profile", "Ваш профиль")} />
+      <div className="mx-auto max-w-3xl space-y-6 px-4 pb-24 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-3 gap-3">
+          {[
+            { icon: Dumbbell, label: L("Workouts", "Тренировок"), value: stats.workouts },
+            { icon: Coins, label: "Calists", value: balance },
+            { icon: Trophy, label: L("Badges", "Награды"), value: stats.achievements },
+          ].map((s) => (
+            <div key={s.label} className="rounded-2xl border border-border bg-card p-4 text-center">
+              <s.icon className="mx-auto h-4 w-4 text-accent" />
+              <div className="mt-2 text-xl font-bold">{s.value}</div>
+              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{s.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="rounded-3xl border border-border bg-card p-6">
+          <div className="flex items-center gap-3">
+            <div className="grid h-12 w-12 place-items-center rounded-full bg-[var(--gradient-primary)]">
+              <UserIcon className="h-6 w-6 text-primary-foreground" />
+            </div>
+            <div>
+              <div className="font-bold">{name || L("Athlete", "Атлет")}</div>
+              <div className="text-xs text-muted-foreground">{email}</div>
+              <div className="mt-1 inline-flex rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold uppercase text-accent">{plan}</div>
+            </div>
+          </div>
+
+          <div className="mt-6 space-y-4">
+            <div>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">{L("Display name", "Имя")}</label>
+              <input value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">{L("Experience level", "Уровень")}</label>
+              <select value={level} onChange={(e) => setLevel(e.target.value)} className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm">
+                <option value="">—</option>
+                {levels.map((l) => <option key={l.v} value={l.v}>{l.l}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">{L("Primary goal", "Главная цель")}</label>
+              <select value={goal} onChange={(e) => setGoal(e.target.value)} className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm">
+                <option value="">—</option>
+                {goals.map((g) => <option key={g.v} value={g.v}>{g.l}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div className="mt-6 flex gap-3">
+            <button onClick={save} disabled={saving} className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50">
+              <Save className="h-4 w-4" /> {saving ? L("Saving…", "Сохраняем…") : L("Save", "Сохранить")}
+            </button>
+            <button onClick={logout} className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-semibold hover:bg-secondary">
+              <LogOut className="h-4 w-4" /> {L("Sign out", "Выйти")}
+            </button>
+          </div>
+        </div>
+      </div>
+    </SiteLayout>
+  );
+}
