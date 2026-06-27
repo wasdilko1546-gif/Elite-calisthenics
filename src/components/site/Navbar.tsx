@@ -85,20 +85,15 @@ export function Navbar() {
             <LanguageToggle />
             {userEmail ? (
               <>
-                <a
-                  href="/app"
-                  className="max-w-[160px] truncate text-sm font-medium text-foreground hover:text-accent"
-                  title={userEmail}
-                >
+                <a href="/profile" className="max-w-[140px] truncate text-sm font-medium text-foreground hover:text-accent" title={userEmail}>
                   {userEmail}
                 </a>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border-strong px-4 py-2 text-sm font-semibold text-foreground transition-all hover:bg-secondary"
-                >
+                <a href="/app" className="rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background hover:bg-accent">
+                  {t("nav.dashboard") ?? "Dashboard"}
+                </a>
+                <button type="button" onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border-strong px-3 py-2 text-sm font-semibold text-foreground transition-all hover:bg-secondary">
                   <LogOut className="h-3.5 w-3.5" />
-                  {t("nav.signout") ?? "Sign out"}
                 </button>
               </>
             ) : (

@@ -21,11 +21,23 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const { t, lang } = useI18n();
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const sendReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/reset-password",
+    });
+    setLoading(false);
+    if (error) return toast.error(error.message);
+    toast.success(lang === "ru" ? "Письмо отправлено — проверьте почту" : "Reset link sent — check your email");
+    setMode("signin");
+  };
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
 
   useEffect(() => {
@@ -152,56 +164,66 @@ function AuthPage() {
             <div className="h-px flex-1 bg-border" />
           </div>
 
-          <form onSubmit={submit} className="space-y-3">
-            {mode === "signup" && (
+          {mode === "forgot" ? (
+            <form onSubmit={sendReset} className="space-y-3">
               <input
-                type="text"
-                placeholder={L("Display name", "Имя")}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
+                type="email" required placeholder="you@email.com" value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary"
               />
-            )}
-            <input
-              type="email"
-              required
-              placeholder="you@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary"
-            />
-            <input
-              type="password"
-              required
-              minLength={6}
-              placeholder={L("Password (6+ chars)", "Пароль (6+ символов)")}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary"
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow-primary)] transition hover:scale-[1.01] disabled:opacity-50"
-            >
-              {loading
-                ? L("Please wait…", "Подождите…")
-                : mode === "signin"
-                  ? L("Sign in", "Войти")
-                  : L("Create account", "Создать аккаунт")}
-            </button>
-          </form>
+              <button type="submit" disabled={loading}
+                className="w-full rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50">
+                {loading ? L("Sending…", "Отправляем…") : L("Send reset link", "Отправить ссылку")}
+              </button>
+              <button type="button" onClick={() => setMode("signin")} className="block w-full text-center text-xs text-muted-foreground hover:text-foreground">
+                ← {L("Back to sign in", "Назад ко входу")}
+              </button>
+            </form>
+          ) : (
+            <>
+              <form onSubmit={submit} className="space-y-3">
+                {mode === "signup" && (
+                  <input
+                    type="text" placeholder={L("Display name", "Имя")} value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary"
+                  />
+                )}
+                <input
+                  type="email" required placeholder="you@email.com" value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary"
+                />
+                <input
+                  type="password" required minLength={6}
+                  placeholder={L("Password (6+ chars)", "Пароль (6+ символов)")}
+                  value={password} onChange={(e) => setPassword(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary"
+                />
+                <button type="submit" disabled={loading}
+                  className="w-full rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow-primary)] transition hover:scale-[1.01] disabled:opacity-50">
+                  {loading
+                    ? L("Please wait…", "Подождите…")
+                    : mode === "signin" ? L("Sign in", "Войти") : L("Create account", "Создать аккаунт")}
+                </button>
+                {mode === "signin" && (
+                  <button type="button" onClick={() => setMode("forgot")}
+                    className="block w-full text-center text-xs text-muted-foreground hover:text-accent">
+                    {L("Forgot password?", "Забыли пароль?")}
+                  </button>
+                )}
+              </form>
 
-          <p className="mt-5 text-center text-xs text-muted-foreground">
-            {mode === "signin" ? L("No account yet?", "Нет аккаунта?") : L("Already have one?", "Уже есть аккаунт?")}{" "}
-            <button
-              type="button"
-              onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-              className="font-semibold text-primary hover:text-primary-glow"
-            >
-              {mode === "signin" ? L("Create one", "Создать") : L("Sign in", "Войти")}
-            </button>
-          </p>
+              <p className="mt-5 text-center text-xs text-muted-foreground">
+                {mode === "signin" ? L("No account yet?", "Нет аккаунта?") : L("Already have one?", "Уже есть аккаунт?")}{" "}
+                <button type="button"
+                  onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+                  className="font-semibold text-primary hover:text-primary-glow">
+                  {mode === "signin" ? L("Create one", "Создать") : L("Sign in", "Войти")}
+                </button>
+              </p>
+            </>
+          )}
         </motion.div>
       </div>
     </div>
