@@ -128,6 +128,33 @@ export type Database = {
         }
         Relationships: []
       }
+      reviews: {
+        Row: {
+          content: string
+          created_at: string
+          display_name: string
+          id: string
+          rating: number
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          display_name: string
+          id?: string
+          rating: number
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          rating?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       season_progress: {
         Row: {
           id: string
@@ -193,6 +220,24 @@ export type Database = {
           point_goal?: number
           reward_calists?: number
           starts_at?: string
+        }
+        Relationships: []
+      }
+      share_rewards: {
+        Row: {
+          awarded_at: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          awarded_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          awarded_at?: string
+          id?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -332,6 +377,13 @@ export type Database = {
           calists_awarded: number
         }[]
       }
+      claim_share_reward: {
+        Args: never
+        Returns: {
+          awarded: number
+          new_balance: number
+        }[]
+      }
       complete_workout: { Args: { _workout_id: string }; Returns: number }
       has_role: {
         Args: {
@@ -340,6 +392,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      reset_achievements_cycle: { Args: never; Returns: number }
       upgrade_plan_with_calists: {
         Args: { _cost: number; _days: number; _plan: string }
         Returns: {
