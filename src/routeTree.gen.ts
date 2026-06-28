@@ -9,12 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RecoveryRouteImport } from './routes/recovery'
 import { Route as ProgramsRouteImport } from './routes/programs'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ExercisesRouteImport } from './routes/exercises'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as ComingSoonRouteImport } from './routes/coming-soon'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
@@ -25,6 +28,11 @@ import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
 
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -45,6 +53,11 @@ const ProgramsRoute = ProgramsRouteImport.update({
   path: '/programs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExercisesRoute = ExercisesRouteImport.update({
   id: '/exercises',
   path: '/exercises',
@@ -53,6 +66,11 @@ const ExercisesRoute = ExercisesRouteImport.update({
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComingSoonRoute = ComingSoonRouteImport.update({
@@ -106,12 +124,15 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/coming-soon': typeof ComingSoonRoute
+  '/cookies': typeof CookiesRoute
   '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/programs': typeof ProgramsRouteWithChildren
   '/recovery': typeof RecoveryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/app': typeof AuthenticatedAppRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
@@ -122,12 +143,15 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/coming-soon': typeof ComingSoonRoute
+  '/cookies': typeof CookiesRoute
   '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/programs': typeof ProgramsRouteWithChildren
   '/recovery': typeof RecoveryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/app': typeof AuthenticatedAppRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
@@ -140,12 +164,15 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/coming-soon': typeof ComingSoonRoute
+  '/cookies': typeof CookiesRoute
   '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/programs': typeof ProgramsRouteWithChildren
   '/recovery': typeof RecoveryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
   '/_authenticated/app': typeof AuthenticatedAppRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
@@ -158,12 +185,15 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/coming-soon'
+    | '/cookies'
     | '/dashboard'
     | '/exercises'
+    | '/privacy-policy'
     | '/programs'
     | '/recovery'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/terms'
     | '/achievements'
     | '/app'
     | '/leaderboard'
@@ -174,12 +204,15 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/coming-soon'
+    | '/cookies'
     | '/dashboard'
     | '/exercises'
+    | '/privacy-policy'
     | '/programs'
     | '/recovery'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/terms'
     | '/achievements'
     | '/app'
     | '/leaderboard'
@@ -191,12 +224,15 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/coming-soon'
+    | '/cookies'
     | '/dashboard'
     | '/exercises'
+    | '/privacy-policy'
     | '/programs'
     | '/recovery'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/terms'
     | '/_authenticated/achievements'
     | '/_authenticated/app'
     | '/_authenticated/leaderboard'
@@ -209,16 +245,26 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ComingSoonRoute: typeof ComingSoonRoute
+  CookiesRoute: typeof CookiesRoute
   DashboardRoute: typeof DashboardRoute
   ExercisesRoute: typeof ExercisesRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProgramsRoute: typeof ProgramsRouteWithChildren
   RecoveryRoute: typeof RecoveryRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -247,6 +293,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/exercises': {
       id: '/exercises'
       path: '/exercises'
@@ -259,6 +312,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/coming-soon': {
@@ -361,12 +421,15 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ComingSoonRoute: ComingSoonRoute,
+  CookiesRoute: CookiesRoute,
   DashboardRoute: DashboardRoute,
   ExercisesRoute: ExercisesRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProgramsRoute: ProgramsRouteWithChildren,
   RecoveryRoute: RecoveryRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

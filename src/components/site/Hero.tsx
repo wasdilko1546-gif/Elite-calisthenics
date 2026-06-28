@@ -8,18 +8,24 @@ import { supabase } from "@/integrations/supabase/client";
 export function Hero() {
   const { t, lang } = useI18n();
   const [authed, setAuthed] = useState(false);
+  const [athleteCount, setAthleteCount] = useState<number | null>(null);
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setAuthed(!!data.user));
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setAuthed(!!s?.user));
+    supabase
+      .from("profiles")
+      .select("id", { count: "exact", head: true })
+      .then(({ count }) => setAthleteCount(count ?? 0));
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  const fmt = (n: number | null) => (n == null ? "—" : n < 1000 ? String(n) : `${(n / 1000).toFixed(1)}K`);
   const stats = [
-    { value: "120K+", label: t("hero.stat1") },
-    { value: "4.9", label: t("hero.stat2") },
-    { value: "2.4M", label: t("hero.stat3") },
-    { value: "96%", label: t("hero.stat4") },
+    { value: fmt(athleteCount), label: t("hero.stat1") },
+    { value: lang === "ru" ? "Бета" : "Beta", label: t("hero.stat2") },
+    { value: "1:1", label: t("hero.stat3") },
+    { value: "8", label: t("hero.stat4") },
   ];
 
   const primaryHref = authed ? "/dashboard" : "/auth";

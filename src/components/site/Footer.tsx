@@ -36,9 +36,9 @@ export function Footer() {
     {
       title: t("footer.col.legal"),
       links: [
-        { label: L("Privacy", "Конфиденциальность"), href: "/coming-soon" },
-        { label: L("Terms", "Условия"), href: "/coming-soon" },
-        { label: L("Cookies", "Cookies"), href: "/coming-soon" },
+        { label: L("Privacy", "Конфиденциальность"), href: "/privacy-policy" },
+        { label: L("Terms", "Условия"), href: "/terms" },
+        { label: L("Cookies", "Cookies"), href: "/cookies" },
       ],
     },
   ];
