@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Search, X, Lock, Play, AlertTriangle, Check } from "lucide-react";
+import { Search, X, Lock, Play, AlertTriangle, Check, ExternalLink } from "lucide-react";
 import { SiteLayout, PageHeader, difficultyBadge } from "@/components/site/SiteLayout";
 import {
   exercises,
@@ -18,6 +18,13 @@ import {
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
+import catPullups from "@/assets/cat-pullups.jpg";
+import catDips from "@/assets/cat-dips.jpg";
+import catCore from "@/assets/cat-core.jpg";
+import catLegs from "@/assets/cat-legs.jpg";
+import catGrip from "@/assets/cat-grip.jpg";
+import catStrength from "@/assets/cat-strength.jpg";
+import catMobility from "@/assets/cat-mobility.jpg";
 
 export const Route = createFileRoute("/exercises")({
   head: () => ({
@@ -35,14 +42,20 @@ export const Route = createFileRoute("/exercises")({
 
 const rank = { starter: 0, pro: 1, elite: 2 } as const;
 
-const categoryVisual: Record<string, { gradient: string; emoji: string }> = {
-  "Pull-ups": { gradient: "from-sky-500 to-cyan-400", emoji: "🆙" },
-  "Dips": { gradient: "from-violet-500 to-fuchsia-400", emoji: "💪" },
-  "Core": { gradient: "from-amber-500 to-orange-400", emoji: "🔥" },
-  "Legs": { gradient: "from-emerald-500 to-lime-400", emoji: "🦵" },
-  "Grip": { gradient: "from-rose-500 to-pink-400", emoji: "✊" },
-  "Strength": { gradient: "from-indigo-500 to-blue-400", emoji: "⚡" },
-  "Mobility": { gradient: "from-teal-500 to-cyan-400", emoji: "🧘" },
+const categoryImage: Record<string, string> = {
+  "Pull-ups": catPullups,
+  "Dips": catDips,
+  "Core": catCore,
+  "Legs": catLegs,
+  "Grip": catGrip,
+  "Strength": catStrength,
+  "Mobility": catMobility,
+};
+
+const ytWatchUrl = (videoUrl?: string) => {
+  if (!videoUrl) return null;
+  const m = videoUrl.match(/embed\/([^?]+)/);
+  return m ? `https://www.youtube.com/watch?v=${m[1]}` : videoUrl;
 };
 
 function ExercisesPage() {
