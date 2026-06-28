@@ -3,6 +3,8 @@ import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
 import { Programs } from "@/components/site/Programs";
 import { Features } from "@/components/site/Features";
+import { MotivationBanner } from "@/components/site/MotivationBanner";
+import { Testimonials } from "@/components/site/Testimonials";
 import { Pricing } from "@/components/site/Pricing";
 import { Faq } from "@/components/site/Faq";
 import { Cta } from "@/components/site/Cta";
@@ -37,6 +39,8 @@ function LandingPage() {
       <Hero />
       <Programs />
       <Features />
+      <MotivationBanner />
+      <Testimonials />
       <Pricing />
       <Faq />
       <Cta />

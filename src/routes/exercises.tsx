@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Search, X, Lock, Play, AlertTriangle, Check } from "lucide-react";
+import { Search, X, Lock, Play, AlertTriangle, Check, ExternalLink } from "lucide-react";
 import { SiteLayout, PageHeader, difficultyBadge } from "@/components/site/SiteLayout";
 import {
   exercises,
@@ -18,6 +18,13 @@ import {
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
+import catPullups from "@/assets/cat-pullups.jpg";
+import catDips from "@/assets/cat-dips.jpg";
+import catCore from "@/assets/cat-core.jpg";
+import catLegs from "@/assets/cat-legs.jpg";
+import catGrip from "@/assets/cat-grip.jpg";
+import catStrength from "@/assets/cat-strength.jpg";
+import catMobility from "@/assets/cat-mobility.jpg";
 
 export const Route = createFileRoute("/exercises")({
   head: () => ({
@@ -35,14 +42,20 @@ export const Route = createFileRoute("/exercises")({
 
 const rank = { starter: 0, pro: 1, elite: 2 } as const;
 
-const categoryVisual: Record<string, { gradient: string; emoji: string }> = {
-  "Pull-ups": { gradient: "from-sky-500 to-cyan-400", emoji: "🆙" },
-  "Dips": { gradient: "from-violet-500 to-fuchsia-400", emoji: "💪" },
-  "Core": { gradient: "from-amber-500 to-orange-400", emoji: "🔥" },
-  "Legs": { gradient: "from-emerald-500 to-lime-400", emoji: "🦵" },
-  "Grip": { gradient: "from-rose-500 to-pink-400", emoji: "✊" },
-  "Strength": { gradient: "from-indigo-500 to-blue-400", emoji: "⚡" },
-  "Mobility": { gradient: "from-teal-500 to-cyan-400", emoji: "🧘" },
+const categoryImage: Record<string, string> = {
+  "Pull-ups": catPullups,
+  "Dips": catDips,
+  "Core": catCore,
+  "Legs": catLegs,
+  "Grip": catGrip,
+  "Strength": catStrength,
+  "Mobility": catMobility,
+};
+
+const ytWatchUrl = (videoUrl?: string) => {
+  if (!videoUrl) return null;
+  const m = videoUrl.match(/embed\/([^?]+)/);
+  return m ? `https://www.youtube.com/watch?v=${m[1]}` : videoUrl;
 };
 
 function ExercisesPage() {
@@ -138,28 +151,38 @@ function ExercisesPage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3, delay: Math.min(i * 0.02, 0.3) }}
-                  className="group flex flex-col items-start bg-card p-6 text-left transition-colors hover:bg-surface-elevated"
+                  className="group flex flex-col items-start overflow-hidden bg-card text-left transition-colors hover:bg-surface-elevated"
                 >
-                  <div className={`mb-4 grid h-20 w-full place-items-center rounded-xl bg-gradient-to-br ${categoryVisual[ex.category]?.gradient ?? "from-primary to-accent"} text-3xl`}>
-                    <span>{categoryVisual[ex.category]?.emoji ?? "🏋️"}</span>
-                  </div>
-                  <div className="flex w-full items-center justify-between">
-                    <span className={difficultyBadge(ex.difficulty)}>{ex.difficulty}</span>
-                    <div className="flex items-center gap-1.5">
+                  <div className="relative h-36 w-full overflow-hidden">
+                    <img
+                      src={categoryImage[ex.category]}
+                      alt={ex.category}
+                      loading="lazy"
+                      width={800}
+                      height={512}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+                    <div className="absolute right-3 top-3 flex items-center gap-1.5">
                       {req !== "starter" && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-accent">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-background/80 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-accent backdrop-blur">
                           {locked && <Lock className="h-2.5 w-2.5" />} {req.toUpperCase()}
                         </span>
                       )}
-                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{ex.category}</span>
                     </div>
                   </div>
-                  <h3 className="mt-4 text-base font-semibold tracking-tight">{ex.name}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{ex.description}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {ex.muscles.map((m) => (
-                      <span key={m} className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">{m}</span>
-                    ))}
+                  <div className="flex w-full flex-col p-6 pt-4">
+                    <div className="flex w-full items-center justify-between">
+                      <span className={difficultyBadge(ex.difficulty)}>{ex.difficulty}</span>
+                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{ex.category}</span>
+                    </div>
+                    <h3 className="mt-3 text-base font-semibold tracking-tight">{ex.name}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{ex.description}</p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {ex.muscles.map((m) => (
+                        <span key={m} className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">{m}</span>
+                      ))}
+                    </div>
                   </div>
                 </motion.button>
               );
@@ -194,15 +217,27 @@ function ExercisesPage() {
                   <DialogDescription>{selected.description}</DialogDescription>
                 </DialogHeader>
 
-                {selected.videoUrl && !locked ? (
-                  <div className="aspect-video overflow-hidden rounded-xl border border-border bg-black">
-                    <iframe src={selected.videoUrl} title={selected.name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="h-full w-full" />
+                {!locked && (
+                  <div className="space-y-2">
+                    <div className="aspect-video overflow-hidden rounded-xl border border-border bg-black">
+                      {selected.videoUrl ? (
+                        <iframe src={selected.videoUrl} title={selected.name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="h-full w-full" />
+                      ) : (
+                        <img src={categoryImage[selected.category]} alt={selected.category} className="h-full w-full object-cover" />
+                      )}
+                    </div>
+                    {selected.videoUrl && (
+                      <a
+                        href={ytWatchUrl(selected.videoUrl) ?? "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
+                      >
+                        <ExternalLink className="h-3 w-3" /> {L("Open on YouTube", "Открыть на YouTube")}
+                      </a>
+                    )}
                   </div>
-                ) : !locked ? (
-                  <div className={`grid aspect-video place-items-center overflow-hidden rounded-xl bg-gradient-to-br ${categoryVisual[selected.category]?.gradient ?? "from-primary to-accent"} text-7xl`}>
-                    <span>{categoryVisual[selected.category]?.emoji ?? "🏋️"}</span>
-                  </div>
-                ) : null}
+                )}
                 {locked && (
                   <div className="rounded-xl border border-accent/40 bg-accent/5 p-5 text-center">
                     <Lock className="mx-auto h-6 w-6 text-accent" />
