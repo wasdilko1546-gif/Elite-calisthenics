@@ -5,6 +5,7 @@ import { Menu, X, Dumbbell, LogOut } from "lucide-react";
 import { LanguageToggle, useI18n } from "@/i18n/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { ShareButton } from "@/components/site/ShareButton";
 
 export function Navbar() {
   const { t } = useI18n();
@@ -82,6 +83,7 @@ export function Navbar() {
           </div>
 
           <div className="hidden items-center gap-3 md:flex">
+            <ShareButton compact />
             <LanguageToggle />
             {userEmail ? (
               <>
@@ -117,6 +119,7 @@ export function Navbar() {
 
 
           <div className="flex items-center gap-2 md:hidden">
+            <ShareButton compact />
             <LanguageToggle />
             <button
               type="button"
