@@ -37,7 +37,7 @@ export function Cta() {
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
-                href="#"
+                href="/auth"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-7 py-4 text-sm font-semibold text-background transition-transform hover:scale-[1.02]"
               >
                 {t("cta.btn1")}

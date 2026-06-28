@@ -35,10 +35,10 @@ const dictionaries: Dictionaries = {
       "The elite calisthenics platform for pull-up bars and parallel bars. Programs from your first pull-up to the front lever, tracked rep by rep, guided by AI.",
     "hero.cta1": "Start free 14-day trial",
     "hero.cta2": "Watch the method",
-    "hero.stat1": "Athletes training",
-    "hero.stat2": "App Store rating",
-    "hero.stat3": "Reps logged weekly",
-    "hero.stat4": "Reach their first pull-up",
+    "hero.stat1": "Athletes onboard",
+    "hero.stat2": "Early access status",
+    "hero.stat3": "Rep = Calist ratio",
+    "hero.stat4": "Weeks to first pull-up",
     "hero.live": "Live session",
     "hero.liveSet": "Pull-ups · Set 3 of 5",
     "hero.weekly": "Weekly volume",
@@ -155,10 +155,10 @@ const dictionaries: Dictionaries = {
 
     // CTA
     "cta.title1": "Your first pull-up is",
-    "cta.title2": "14 days away.",
+    "cta.title2": "8 weeks away.",
     "cta.lead":
-      "Join 120,000+ athletes training smarter on the bar. Free for 14 days, cancel anytime.",
-    "cta.btn1": "Start free trial",
+      "Join the early-access athletes training smarter on the bar. Free to start, cancel anytime.",
+    "cta.btn1": "Start free",
     "cta.btn2": "See pricing",
 
     // Footer
@@ -193,9 +193,9 @@ const dictionaries: Dictionaries = {
     "hero.cta1": "Начать бесплатно 14 дней",
     "hero.cta2": "Смотреть метод",
     "hero.stat1": "Атлетов в системе",
-    "hero.stat2": "Рейтинг App Store",
-    "hero.stat3": "Повторений в неделю",
-    "hero.stat4": "Доходят до 1-го подтягивания",
+    "hero.stat2": "Статус ранний доступ",
+    "hero.stat3": "Повт = Calist",
+    "hero.stat4": "Недель до 1-го подтягивания",
     "hero.live": "Идёт тренировка",
     "hero.liveSet": "Подтягивания · Подход 3 из 5",
     "hero.weekly": "Объём за неделю",
@@ -312,10 +312,10 @@ const dictionaries: Dictionaries = {
 
     // CTA
     "cta.title1": "Твоё первое подтягивание —",
-    "cta.title2": "через 14 дней.",
+    "cta.title2": "через 8 недель.",
     "cta.lead":
-      "Присоединяйся к 120 000+ атлетов, которые тренируются умнее. 14 дней бесплатно, отмена в любой момент.",
-    "cta.btn1": "Начать пробный период",
+      "Присоединяйся к атлетам раннего доступа, которые тренируются умнее. Бесплатный старт, отмена в любой момент.",
+    "cta.btn1": "Начать бесплатно",
     "cta.btn2": "Смотреть тарифы",
 
     // Footer
