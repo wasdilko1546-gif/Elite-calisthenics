@@ -367,23 +367,32 @@ function RecoveryTab() {
 }
 
 
-/* ---------- SEASONS ---------- */
+/* ---------- SEASONS + ACHIEVEMENTS ---------- */
 
 function SeasonsTab() {
   const { lang } = useI18n();
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const [seasons, setSeasons] = useState<any[]>([]);
   const [progress, setProgress] = useState<Record<string, any>>({});
+  const [achievements, setAchievements] = useState<any[]>([]);
+  const [unlocked, setUnlocked] = useState<Record<string, string>>({});
+  const [resetting, setResetting] = useState(false);
 
   const load = async () => {
     const { data: u } = await supabase.auth.getUser();
     const { data: s } = await supabase.from("seasons").select("*").order("starts_at", { ascending: false });
     setSeasons(s ?? []);
+    const { data: defs } = await supabase.from("achievements" as any).select("*").order("calists_reward", { ascending: true });
+    setAchievements((defs ?? []) as any[]);
     if (u.user) {
       const { data: p } = await supabase.from("season_progress").select("*").eq("user_id", u.user.id);
       const map: Record<string, any> = {};
       (p ?? []).forEach((row: any) => { map[row.season_id] = row; });
       setProgress(map);
+      const { data: my } = await supabase.from("user_achievements" as any).select("achievement_id,unlocked_at").eq("user_id", u.user.id);
+      const m: Record<string, string> = {};
+      ((my ?? []) as any[]).forEach((r) => (m[r.achievement_id] = r.unlocked_at));
+      setUnlocked(m);
     }
   };
   useEffect(() => { load(); }, []);
@@ -401,53 +410,134 @@ function SeasonsTab() {
     load();
   };
 
+  const checkAchievements = async () => {
+    const { runAchievementCheck } = await import("@/lib/achievements");
+    await runAchievementCheck(lang);
+    load();
+  };
+
+  const resetCycle = async () => {
+    setResetting(true);
+    const { error } = await supabase.rpc("reset_achievements_cycle" as any);
+    setResetting(false);
+    if (error) return toast.error(error.message);
+    toast.success(L("New cycle started! Earn them all again.", "Новый цикл! Зарабатывай их заново."));
+    load();
+  };
+
+  const unlockedCount = Object.keys(unlocked).length;
+  const allUnlocked = achievements.length > 0 && unlockedCount === achievements.length;
+
   return (
-    <div className="space-y-4">
-      <h2 className="text-lg font-bold">{L("Seasons", "Сезоны")}</h2>
-      <p className="text-sm text-muted-foreground">{L("Earn points (1 per rep). Hit the goal — claim Calists.", "Зарабатывай очки (1 за повторение). Дойди до цели — забери Calists.")}</p>
-      {seasons.map((s) => {
-        const p = progress[s.id];
-        const pts = p?.points ?? 0;
-        const pct = Math.min(100, Math.round((pts / s.point_goal) * 100));
-        const done = pts >= s.point_goal;
-        const claimed = p?.reward_claimed;
-        const active = new Date(s.ends_at) > new Date();
-        return (
-          <div key={s.id} className="rounded-2xl border border-border bg-card p-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="font-bold">{s.name}</h3>
-                  {active && <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent">{L("LIVE", "ИДЁТ")}</span>}
+    <div className="space-y-8">
+      {/* SEASONS */}
+      <div>
+        <h2 className="text-lg font-bold">{L("Seasons", "Сезоны")}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{L("Earn points (1 per rep). Hit the goal — claim Calists.", "Зарабатывай очки (1 за повторение). Дойди до цели — забери Calists.")}</p>
+        <div className="mt-4 space-y-3">
+          {seasons.map((s) => {
+            const p = progress[s.id];
+            const pts = p?.points ?? 0;
+            const pct = Math.min(100, Math.round((pts / s.point_goal) * 100));
+            const done = pts >= s.point_goal;
+            const claimed = p?.reward_claimed;
+            const active = new Date(s.ends_at) > new Date();
+            return (
+              <div key={s.id} className="rounded-2xl border border-border bg-card p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-bold">{s.name}</h3>
+                      {active && <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent">{L("LIVE", "ИДЁТ")}</span>}
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">{s.description}</p>
+                  </div>
+                  <div className="text-right">
+                    <div className="flex items-center gap-1 text-sm font-bold text-accent"><Coins className="h-3.5 w-3.5" />{s.reward_calists}</div>
+                  </div>
                 </div>
-                <p className="mt-1 text-xs text-muted-foreground">{s.description}</p>
+                <div className="mt-4">
+                  <div className="mb-1 flex justify-between text-xs">
+                    <span>{pts} / {s.point_goal}</span>
+                    <span className="text-muted-foreground">{pct}%</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-secondary">
+                    <div className="h-full bg-[var(--gradient-primary)] transition-all" style={{ width: `${pct}%` }} />
+                  </div>
+                </div>
+                {done && !claimed && (
+                  <button onClick={() => claim(s.id, s.reward_calists)} className="mt-4 w-full rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-foreground">
+                    {L("Claim reward", "Забрать награду")}
+                  </button>
+                )}
+                {claimed && (
+                  <div className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-accent">
+                    <Check className="h-4 w-4" /> {L("Claimed", "Получено")}
+                  </div>
+                )}
               </div>
-              <div className="text-right">
-                <div className="flex items-center gap-1 text-sm font-bold text-accent"><Coins className="h-3.5 w-3.5" />{s.reward_calists}</div>
-              </div>
-            </div>
-            <div className="mt-4">
-              <div className="mb-1 flex justify-between text-xs">
-                <span>{pts} / {s.point_goal}</span>
-                <span className="text-muted-foreground">{pct}%</span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-secondary">
-                <div className="h-full bg-[var(--gradient-primary)] transition-all" style={{ width: `${pct}%` }} />
-              </div>
-            </div>
-            {done && !claimed && (
-              <button onClick={() => claim(s.id, s.reward_calists)} className="mt-4 w-full rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-foreground">
-                {L("Claim reward", "Забрать награду")}
-              </button>
-            )}
-            {claimed && (
-              <div className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-accent">
-                <Check className="h-4 w-4" /> {L("Claimed", "Получено")}
-              </div>
-            )}
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ACHIEVEMENTS */}
+      <div>
+        <div className="flex items-end justify-between">
+          <div>
+            <h2 className="text-lg font-bold">{L("Achievements", "Достижения")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              <span className="font-bold text-accent">{unlockedCount}</span>
+              <span className="text-muted-foreground"> / {achievements.length}</span>
+              {" — "}{L("unlocked this cycle", "получено в этом цикле")}
+            </p>
           </div>
-        );
-      })}
+          <button onClick={checkAchievements} className="rounded-full border border-border-strong px-3 py-1.5 text-xs font-semibold hover:bg-secondary">
+            {L("Check progress", "Проверить")}
+          </button>
+        </div>
+
+        {allUnlocked && (
+          <div className="mt-4 rounded-2xl border border-accent/40 bg-accent/5 p-5 text-center">
+            <Trophy className="mx-auto h-8 w-8 text-accent" />
+            <h3 className="mt-2 font-bold">{L("Cycle complete!", "Цикл завершён!")}</h3>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {L("You earned every badge. Start a new cycle to chase them all again.", "Ты собрал все значки. Начни новый цикл — заработай их снова.")}
+            </p>
+            <button
+              onClick={resetCycle}
+              disabled={resetting}
+              className="mt-4 rounded-full bg-[var(--gradient-primary)] px-5 py-2 text-xs font-bold text-primary-foreground disabled:opacity-50"
+            >
+              {resetting ? L("Resetting…", "Сбрасываю…") : L("Start new cycle", "Начать новый цикл")}
+            </button>
+          </div>
+        )}
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {achievements.map((a) => {
+            const isUnlocked = !!unlocked[a.id];
+            return (
+              <div key={a.id} className={`rounded-2xl border p-4 ${isUnlocked ? "border-accent/40 bg-card" : "border-border bg-card/40 opacity-70"}`}>
+                <div className="flex items-start gap-3">
+                  <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${isUnlocked ? "bg-[var(--gradient-primary)] text-primary-foreground" : "bg-secondary text-muted-foreground"}`}>
+                    <Trophy className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm font-bold">{lang === "ru" ? a.name_ru : a.name_en}</h3>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{lang === "ru" ? a.description_ru : a.description_en}</p>
+                    {a.calists_reward > 0 && (
+                      <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent">
+                        <Coins className="h-3 w-3" />+{a.calists_reward}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
