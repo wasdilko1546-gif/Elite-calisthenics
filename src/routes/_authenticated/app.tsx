@@ -207,11 +207,14 @@ function TrainTab({ onChange }: { onChange: () => void }) {
                 <div className="text-xs uppercase tracking-wider text-accent">{L("Active session", "Идёт тренировка")}</div>
                 <div className="mt-1 text-lg font-bold">{sets.length} {L("sets", "подходов")} · {totalReps} {L("reps", "повторений")}</div>
               </div>
-              <button onClick={finish} className="rounded-full bg-accent px-4 py-2 text-xs font-bold text-accent-foreground">
-                {L("Finish", "Завершить")}
-              </button>
-            </div>
-          </div>
+              <div className="flex items-center gap-2">
+                <button onClick={exitWorkout} className="rounded-full border border-border-strong px-3 py-2 text-xs font-semibold hover:bg-secondary">
+                  {L("Exit", "Выйти")}
+                </button>
+                <button onClick={finish} className="rounded-full bg-accent px-4 py-2 text-xs font-bold text-accent-foreground">
+                  {L("Finish", "Завершить")}
+                </button>
+              </div>
 
           <div className="rounded-2xl border border-border bg-card p-5">
             <div className="text-sm font-semibold">{L("Add set", "Добавить подход")}</div>
