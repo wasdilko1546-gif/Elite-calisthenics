@@ -53,6 +53,30 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_messages: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           calists_balance: number
@@ -63,6 +87,8 @@ export type Database = {
           onboarded: boolean
           plan: string
           plan_expires_at: string | null
+          trial_ends_at: string | null
+          trial_used: boolean
           updated_at: string
           user_id: string
         }
@@ -75,6 +101,8 @@ export type Database = {
           onboarded?: boolean
           plan?: string
           plan_expires_at?: string | null
+          trial_ends_at?: string | null
+          trial_used?: boolean
           updated_at?: string
           user_id: string
         }
@@ -87,6 +115,8 @@ export type Database = {
           onboarded?: boolean
           plan?: string
           plan_expires_at?: string | null
+          trial_ends_at?: string | null
+          trial_used?: boolean
           updated_at?: string
           user_id?: string
         }
@@ -385,6 +415,7 @@ export type Database = {
         }[]
       }
       complete_workout: { Args: { _workout_id: string }; Returns: number }
+      current_effective_plan: { Args: never; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -392,7 +423,53 @@ export type Database = {
         }
         Returns: boolean
       }
+      purchase_plan: {
+        Args: { _period: string; _plan: string }
+        Returns: {
+          calists_balance: number
+          created_at: string
+          display_name: string | null
+          goal: string | null
+          level: string | null
+          onboarded: boolean
+          plan: string
+          plan_expires_at: string | null
+          trial_ends_at: string | null
+          trial_used: boolean
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       reset_achievements_cycle: { Args: never; Returns: number }
+      start_trial: {
+        Args: never
+        Returns: {
+          calists_balance: number
+          created_at: string
+          display_name: string | null
+          goal: string | null
+          level: string | null
+          onboarded: boolean
+          plan: string
+          plan_expires_at: string | null
+          trial_ends_at: string | null
+          trial_used: boolean
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       upgrade_plan_with_calists: {
         Args: { _cost: number; _days: number; _plan: string }
         Returns: {
@@ -404,6 +481,8 @@ export type Database = {
           onboarded: boolean
           plan: string
           plan_expires_at: string | null
+          trial_ends_at: string | null
+          trial_used: boolean
           updated_at: string
           user_id: string
         }
