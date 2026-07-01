@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
-import { CALISTS_PLANS, type PlanTier } from "@/lib/plans";
+import { type PlanTier } from "@/lib/plans";
 import { exercises } from "@/data/training";
 import { toast } from "sonner";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
