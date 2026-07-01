@@ -16,6 +16,7 @@ export function Pricing() {
         t("price.f.starter.2"),
         t("price.f.starter.3"),
         t("price.f.starter.4"),
+        t("price.f.starter.5"),
       ],
       cta: t("price.cta.starter"),
       highlight: false,
@@ -23,7 +24,7 @@ export function Pricing() {
     {
       slug: "pro",
       name: t("price.pro"),
-      price: "$12",
+      price: "$4.99",
       period: t("price.month"),
       desc: t("price.pro.d"),
       features: [
@@ -40,7 +41,7 @@ export function Pricing() {
     {
       slug: "elite",
       name: t("price.elite"),
-      price: "$29",
+      price: "$12.99",
       period: t("price.month"),
       desc: t("price.elite.d"),
       features: [

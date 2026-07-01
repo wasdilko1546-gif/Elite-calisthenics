@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
-import { CALISTS_PLANS, type PlanTier } from "@/lib/plans";
+import { type PlanTier } from "@/lib/plans";
 import { exercises } from "@/data/training";
 import { toast } from "sonner";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
@@ -30,6 +30,8 @@ type Profile = {
   calists_balance: number;
   plan: string;
   plan_expires_at: string | null;
+  trial_used?: boolean | null;
+  trial_ends_at?: string | null;
 };
 
 function AppPage() {
@@ -175,6 +177,17 @@ function TrainTab({ onChange }: { onChange: () => void }) {
     runAchievementCheck(L("en", "ru") as "en" | "ru");
   };
 
+  const exitWorkout = async () => {
+    if (!workout) return;
+    if (!confirm(L("Exit without saving? Your sets in this session will be discarded and no Calists awarded.",
+                   "Выйти без сохранения? Подходы будут удалены, Calists не начислятся."))) return;
+    await supabase.from("workout_sets").delete().eq("workout_id", workout.id);
+    await supabase.from("workouts").delete().eq("id", workout.id);
+    setWorkout(null); setSets([]);
+    toast.info(L("Workout discarded", "Тренировка отменена"));
+    loadActive();
+  };
+
   const totalReps = sets.reduce((a, s) => a + s.reps, 0);
 
   return (
@@ -196,11 +209,18 @@ function TrainTab({ onChange }: { onChange: () => void }) {
                 <div className="text-xs uppercase tracking-wider text-accent">{L("Active session", "Идёт тренировка")}</div>
                 <div className="mt-1 text-lg font-bold">{sets.length} {L("sets", "подходов")} · {totalReps} {L("reps", "повторений")}</div>
               </div>
-              <button onClick={finish} className="rounded-full bg-accent px-4 py-2 text-xs font-bold text-accent-foreground">
-                {L("Finish", "Завершить")}
-              </button>
+              <div className="flex items-center gap-2">
+                <button onClick={exitWorkout} className="rounded-full border border-border-strong px-3 py-2 text-xs font-semibold hover:bg-secondary">
+                  {L("Exit", "Выйти")}
+                </button>
+                <button onClick={finish} className="rounded-full bg-accent px-4 py-2 text-xs font-bold text-accent-foreground">
+                  {L("Finish", "Завершить")}
+                </button>
+              </div>
             </div>
           </div>
+
+
 
           <div className="rounded-2xl border border-border bg-card p-5">
             <div className="text-sm font-semibold">{L("Add set", "Добавить подход")}</div>
@@ -544,78 +564,212 @@ function SeasonsTab() {
 
 /* ---------- PLAN ---------- */
 
+import { CALISTS_PLANS as _P, ELITE_CONTACT, type BillingPeriod } from "@/lib/plans";
+
 function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () => void }) {
   const { lang } = useI18n();
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
-  const upgrade = async (plan: PlanTier) => {
-    if (plan === "starter") return;
-    const cfg = CALISTS_PLANS[plan];
-    const { error } = await supabase.rpc("upgrade_plan_with_calists", { _plan: plan, _days: cfg.days, _cost: cfg.calists });
+  const [period, setPeriod] = useState<BillingPeriod>("1m");
+
+  const isEliteActive =
+    profile?.plan === "elite" &&
+    profile?.plan_expires_at &&
+    new Date(profile.plan_expires_at) > new Date();
+
+  const purchase = async (plan: "pro" | "elite") => {
+    const { error } = await supabase.rpc("purchase_plan" as any, { _plan: plan, _period: period });
     if (error) return toast.error(error.message);
-    toast.success(L(`Upgraded to ${plan.toUpperCase()}!`, `Тариф ${plan.toUpperCase()} активирован!`));
+    toast.success(L(`${plan.toUpperCase()} activated!`, `Тариф ${plan.toUpperCase()} активирован!`));
     onChange();
     const { runAchievementCheck } = await import("@/lib/achievements");
     runAchievementCheck(lang);
   };
 
-  const plans: { id: PlanTier; name: string; desc: string; perks: string[] }[] = [
-    { id: "starter", name: "Starter", desc: L("Foundation. Free forever.", "База. Бесплатно навсегда."), perks: [L("Training tracker", "Трекер"), L("Recovery log", "Восстановление"), L("Seasons", "Сезоны")] },
-    { id: "pro", name: "Pro", desc: L("The full athlete experience.", "Полный опыт атлета."), perks: [L("All programs", "Все программы"), L("AI Coach", "AI-тренер"), L("Advanced analytics", "Аналитика"), L("Leaderboards", "Рейтинги")] },
-    { id: "elite", name: "Elite", desc: L("1-on-1 coaching tier.", "Индивидуальный тренер."), perks: [L("Everything in Pro", "Всё из Pro"), L("Video form review", "Разбор техники"), L("Direct coach chat", "Чат с тренером"), L("Custom periodization", "Персональная периодизация")] },
+  const startTrial = async () => {
+    const { error } = await supabase.rpc("start_trial" as any);
+    if (error) return toast.error(error.message);
+    toast.success(L("7-day Pro trial activated!", "Пробный Pro на 7 дней активирован!"));
+    onChange();
+  };
+
+  const periods: { id: BillingPeriod; label: string; badge?: string }[] = [
+    { id: "1m", label: L("1 month", "1 месяц") },
+    { id: "6m", label: L("6 months", "6 месяцев"), badge: "-15%" },
+    { id: "12m", label: L("12 months", "12 месяцев"), badge: "-30%" },
+  ];
+
+  const plans: {
+    id: PlanTier;
+    name: string;
+    desc: string;
+    perks: string[];
+  }[] = [
+    {
+      id: "starter",
+      name: "Starter",
+      desc: L("Foundation. Free forever.", "База. Бесплатно навсегда."),
+      perks: [
+        L("Training tracker", "Трекер тренировок"),
+        L("Exercise library", "Библиотека упражнений"),
+        L("Calendar & streaks", "Календарь и серии"),
+        L("Global leaderboards", "Мировые рейтинги"),
+        L("Seasons", "Сезоны"),
+      ],
+    },
+    {
+      id: "pro",
+      name: "Pro",
+      desc: L("Adaptive coaching & AI.", "Адаптивная программа и AI."),
+      perks: [
+        L("All training programs", "Все программы"),
+        L("AI Coach chat", "Чат с AI-тренером"),
+        L("Full exercise library", "Полная библиотека упражнений"),
+        L("Advanced analytics & PRs", "Аналитика и личные рекорды"),
+      ],
+    },
+    {
+      id: "elite",
+      name: "Elite",
+      desc: L("1-on-1 human coaching.", "Личный тренер 1-на-1."),
+      perks: [
+        L("Everything in Pro", "Всё из Pro"),
+        L("Recovery tracking", "Отслеживание восстановления"),
+        L("Nutrition plan", "План питания"),
+        L("1-on-1 coach (Telegram)", "Личный тренер (Telegram)"),
+      ],
+    },
   ];
 
   return (
     <div className="space-y-6">
+      {/* Balance & current plan */}
       <div className="rounded-3xl border border-accent/30 bg-card p-6 text-center">
         <Coins className="mx-auto h-8 w-8 text-accent" />
-        <div className="mt-2 text-3xl font-bold">{profile?.calists_balance ?? 0} <span className="text-sm font-medium text-muted-foreground">Calists</span></div>
+        <div className="mt-2 text-3xl font-bold">
+          {profile?.calists_balance?.toLocaleString() ?? 0}{" "}
+          <span className="text-sm font-medium text-muted-foreground">Calists</span>
+        </div>
         <div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
-          {L("Current plan", "Текущий тариф")}: <span className="font-bold text-foreground">{profile?.plan?.toUpperCase()}</span>
-          {profile?.plan_expires_at && <> · {L("until", "до")} {new Date(profile.plan_expires_at).toLocaleDateString()}</>}
+          {L("Current plan", "Текущий тариф")}:{" "}
+          <span className="font-bold text-foreground">{profile?.plan?.toUpperCase()}</span>
+          {profile?.plan_expires_at && (
+            <>
+              {" "}· {L("until", "до")}{" "}
+              {new Date(profile.plan_expires_at).toLocaleDateString()}
+            </>
+          )}
+        </div>
+        {!profile?.trial_used && profile?.plan === "starter" && (
+          <button
+            onClick={startTrial}
+            className="mt-4 rounded-full bg-[var(--gradient-primary)] px-5 py-2 text-xs font-bold text-primary-foreground"
+          >
+            {L("Start 7-day Pro trial (free)", "Активировать 7 дней Pro бесплатно")}
+          </button>
+        )}
+      </div>
+
+      {/* Elite contact — only visible when Elite is active */}
+      {isEliteActive && (
+        <div className="rounded-3xl border border-accent/60 bg-[var(--gradient-primary)]/10 p-6">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
+            <Sparkles className="h-4 w-4" /> {L("Your 1-on-1 coach", "Твой личный тренер")}
+          </div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {L(
+              "You're on Elite — message the coach directly. Response within 24h.",
+              "Тариф Elite активен — пиши тренеру напрямую. Ответ в течение 24 ч.",
+            )}
+          </p>
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <a
+              href={ELITE_CONTACT.telegramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--gradient-primary)] px-5 py-3 text-sm font-bold text-primary-foreground"
+            >
+              Telegram · @{ELITE_CONTACT.telegram}
+            </a>
+            <a
+              href={ELITE_CONTACT.phoneHref}
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-border-strong px-5 py-3 text-sm font-semibold hover:bg-secondary"
+            >
+              {ELITE_CONTACT.phone}
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* Period selector */}
+      <div className="flex justify-center">
+        <div className="inline-flex gap-1 rounded-full border border-border bg-card p-1">
+          {periods.map((pd) => (
+            <button
+              key={pd.id}
+              onClick={() => setPeriod(pd.id)}
+              className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                period === pd.id ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {pd.label}
+              {pd.badge && (
+                <span className="rounded-full bg-accent/20 px-1.5 py-0.5 text-[9px] font-bold text-accent">{pd.badge}</span>
+              )}
+            </button>
+          ))}
         </div>
       </div>
 
+      {/* Plans grid */}
       <div className="grid gap-4 md:grid-cols-3">
         {plans.map((p) => {
-          const cfg = p.id !== "starter" ? CALISTS_PLANS[p.id as "pro" | "elite"] : null;
+          const cfg = p.id !== "starter" ? _P[p.id as "pro" | "elite"][period] : null;
           const isCurrent = profile?.plan === p.id;
           const canAfford = cfg ? (profile?.calists_balance ?? 0) >= cfg.calists : true;
           return (
-            <div key={p.id} className={`flex flex-col rounded-2xl border p-6 ${p.id === "pro" ? "border-primary/40 shadow-[var(--shadow-glow-primary)]" : "border-border"} bg-card`}>
+            <div
+              key={p.id}
+              className={`flex flex-col rounded-2xl border p-6 ${
+                p.id === "pro" ? "border-primary/40 shadow-[var(--shadow-glow-primary)]" : "border-border"
+              } bg-card`}
+            >
               <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{p.name}</h3>
               <p className="mt-2 text-xs text-muted-foreground">{p.desc}</p>
               {cfg ? (
                 <div className="mt-4">
-                  <div className="flex items-baseline gap-1 text-2xl font-bold text-accent"><Coins className="h-5 w-5" />{cfg.calists}</div>
-                  <div className="text-[11px] text-muted-foreground">{L("for", "за")} {cfg.days} {L("days", "дней")} · {L("or", "или")} ${cfg.usd}/{L("mo", "мес")}</div>
+                  <div className="flex items-baseline gap-1 text-2xl font-bold text-accent">
+                    <Coins className="h-5 w-5" />
+                    {cfg.calists.toLocaleString()}
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">
+                    {L("for", "за")} {cfg.days} {L("days", "дней")} · ${cfg.usd}
+                  </div>
                 </div>
               ) : (
                 <div className="mt-4 text-2xl font-bold">{L("Free", "Бесплатно")}</div>
               )}
               <ul className="mt-5 flex-1 space-y-2 text-xs">
                 {p.perks.map((perk) => (
-                  <li key={perk} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />{perk}</li>
+                  <li key={perk} className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
+                    {perk}
+                  </li>
                 ))}
               </ul>
               {isCurrent ? (
-                <div className="mt-5 rounded-full border border-border py-2 text-center text-xs font-semibold text-muted-foreground">{L("Current plan", "Текущий")}</div>
-              ) : p.id === "starter" ? null : (
-                <div className="mt-5 space-y-2">
-                  <button
-                    disabled={!canAfford}
-                    onClick={() => upgrade(p.id)}
-                    className="w-full rounded-full bg-[var(--gradient-primary)] px-4 py-2.5 text-xs font-bold text-primary-foreground disabled:opacity-40"
-                  >
-                    {canAfford ? L(`Unlock for ${cfg!.calists} Calists`, `Открыть за ${cfg!.calists} Calists`) : L("Not enough Calists", "Недостаточно Calists")}
-                  </button>
-                  <button
-                    disabled
-                    title="Stripe coming soon"
-                    className="w-full rounded-full border border-border py-2.5 text-xs font-semibold text-muted-foreground disabled:opacity-50"
-                  >
-                    {L(`Pay $${cfg!.usd} (soon)`, `Оплатить $${cfg!.usd} (скоро)`)}
-                  </button>
+                <div className="mt-5 rounded-full border border-border py-2 text-center text-xs font-semibold text-muted-foreground">
+                  {L("Current plan", "Текущий")}
                 </div>
+              ) : p.id === "starter" ? null : (
+                <button
+                  disabled={!canAfford}
+                  onClick={() => purchase(p.id as "pro" | "elite")}
+                  className="mt-5 w-full rounded-full bg-[var(--gradient-primary)] px-4 py-2.5 text-xs font-bold text-primary-foreground disabled:opacity-40"
+                >
+                  {canAfford
+                    ? L(`Unlock for ${cfg!.calists.toLocaleString()} Calists`, `Открыть за ${cfg!.calists.toLocaleString()} Calists`)
+                    : L("Not enough Calists", "Недостаточно Calists")}
+                </button>
               )}
             </div>
           );
@@ -624,8 +778,10 @@ function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () 
 
       <div className="rounded-2xl border border-border bg-card p-5 text-xs text-muted-foreground">
         <Flame className="mb-2 h-4 w-4 text-accent" />
-        {L("Earn Calists by completing workouts and claiming season rewards. Real-money payments via Stripe will be enabled next.",
-           "Получай Calists за тренировки и награды сезонов. Оплата реальными деньгами через Stripe появится в следующем обновлении.")}
+        {L(
+          "Earn Calists by completing workouts (1 rep = 1 Calist, min 10 per session), claiming season rewards and sharing the app. Trial gives 7 days of Pro at no cost.",
+          "Получай Calists за тренировки (1 повт = 1 Calist, минимум 10 за сессию), награды сезонов и репосты. Пробный период — 7 дней Pro бесплатно.",
+        )}
       </div>
     </div>
   );
