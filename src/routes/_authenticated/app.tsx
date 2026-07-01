@@ -215,6 +215,10 @@ function TrainTab({ onChange }: { onChange: () => void }) {
                   {L("Finish", "Завершить")}
                 </button>
               </div>
+            </div>
+          </div>
+
+
 
           <div className="rounded-2xl border border-border bg-card p-5">
             <div className="text-sm font-semibold">{L("Add set", "Добавить подход")}</div>
