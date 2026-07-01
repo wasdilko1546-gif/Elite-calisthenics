@@ -30,6 +30,8 @@ type Profile = {
   calists_balance: number;
   plan: string;
   plan_expires_at: string | null;
+  trial_used?: boolean | null;
+  trial_ends_at?: string | null;
 };
 
 function AppPage() {
