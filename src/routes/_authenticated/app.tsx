@@ -175,6 +175,17 @@ function TrainTab({ onChange }: { onChange: () => void }) {
     runAchievementCheck(L("en", "ru") as "en" | "ru");
   };
 
+  const exitWorkout = async () => {
+    if (!workout) return;
+    if (!confirm(L("Exit without saving? Your sets in this session will be discarded and no Calists awarded.",
+                   "Выйти без сохранения? Подходы будут удалены, Calists не начислятся."))) return;
+    await supabase.from("workout_sets").delete().eq("workout_id", workout.id);
+    await supabase.from("workouts").delete().eq("id", workout.id);
+    setWorkout(null); setSets([]);
+    toast.info(L("Workout discarded", "Тренировка отменена"));
+    loadActive();
+  };
+
   const totalReps = sets.reduce((a, s) => a + s.reps, 0);
 
   return (
