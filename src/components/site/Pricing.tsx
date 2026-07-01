@@ -16,6 +16,7 @@ export function Pricing() {
         t("price.f.starter.2"),
         t("price.f.starter.3"),
         t("price.f.starter.4"),
+        t("price.f.starter.5"),
       ],
       cta: t("price.cta.starter"),
       highlight: false,
