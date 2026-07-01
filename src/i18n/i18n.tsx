@@ -33,7 +33,7 @@ const dictionaries: Dictionaries = {
     "hero.title2": "you were built for.",
     "hero.subtitle":
       "The elite calisthenics platform for pull-up bars and parallel bars. Programs from your first pull-up to the front lever, tracked rep by rep, guided by AI.",
-    "hero.cta1": "Start free 14-day trial",
+    "hero.cta1": "Start free 7-day trial",
     "hero.cta2": "Watch the method",
     "hero.stat1": "Athletes onboard",
     "hero.stat2": "Early access status",
@@ -106,7 +106,7 @@ const dictionaries: Dictionaries = {
     "price.pro.d": "The full athlete experience.",
     "price.elite.d": "1:1 coaching, built around you.",
     "price.cta.starter": "Start free",
-    "price.cta.pro": "Start 14-day trial",
+    "price.cta.pro": "Start 7-day trial",
     "price.cta.elite": "Apply for Elite",
     "price.f.starter.1": "Foundation program",
     "price.f.starter.2": "Basic workout tracker",
@@ -138,7 +138,7 @@ const dictionaries: Dictionaries = {
       "Calisthenics Pro is built specifically for bodyweight strength on bars. Every program, exercise and progression is designed by elite calisthenics coaches — not repurposed gym content.",
     "faq.q4": "Can I cancel anytime?",
     "faq.a4":
-      "Yes, with one tap. Your trial is 14 days, no card required up front, and there are no hidden fees if you decide to pause or cancel later.",
+      "Yes, with one tap. Your trial is 7 days, no card required up front, and there are no hidden fees if you decide to pause or cancel later.",
     "faq.q5": "Does it work offline?",
     "faq.a5":
       "Workouts cache locally so you can train without signal. Everything syncs to your dashboard the moment you're back online.",
@@ -190,7 +190,7 @@ const dictionaries: Dictionaries = {
     "hero.title2": "для которого ты создан.",
     "hero.subtitle":
       "Элитная платформа калистеники для турника и брусьев. Программы от первого подтягивания до фронт-левера, учёт каждого повторения и AI-тренер.",
-    "hero.cta1": "Начать бесплатно 14 дней",
+    "hero.cta1": "Начать бесплатно 7 дней",
     "hero.cta2": "Смотреть метод",
     "hero.stat1": "Атлетов в системе",
     "hero.stat2": "Статус ранний доступ",
@@ -263,7 +263,7 @@ const dictionaries: Dictionaries = {
     "price.pro.d": "Полный опыт атлета.",
     "price.elite.d": "Индивидуальный тренер 1 на 1.",
     "price.cta.starter": "Начать бесплатно",
-    "price.cta.pro": "14 дней пробного",
+    "price.cta.pro": "7 дней пробного",
     "price.cta.elite": "Подать заявку",
     "price.f.starter.1": "Базовая программа",
     "price.f.starter.2": "Простой трекер тренировок",
@@ -295,7 +295,7 @@ const dictionaries: Dictionaries = {
       "Calisthenics Pro сделан именно под силу собственного тела на турнике. Каждая программа — от элитных тренеров калистеники, а не переделанный контент из зала.",
     "faq.q4": "Можно отменить в любой момент?",
     "faq.a4":
-      "Да, в одно касание. Пробный период 14 дней, без карты на старте, без скрытых платежей.",
+      "Да, в одно касание. Пробный период 7 дней, без карты на старте, без скрытых платежей.",
     "faq.q5": "Работает ли офлайн?",
     "faq.a5":
       "Тренировки кэшируются на устройстве — можно тренироваться без сети. Всё синхронизируется, как только появится интернет.",
