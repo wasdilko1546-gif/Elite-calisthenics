@@ -4,6 +4,7 @@ import { Hero } from "@/components/site/Hero";
 import { Programs } from "@/components/site/Programs";
 import { Features } from "@/components/site/Features";
 import { MotivationBanner } from "@/components/site/MotivationBanner";
+import { WhatIsCalisthenics } from "@/components/site/WhatIsCalisthenics";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Pricing } from "@/components/site/Pricing";
 import { Faq } from "@/components/site/Faq";
@@ -37,6 +38,7 @@ function LandingPage() {
     <main className="relative min-h-screen overflow-x-hidden bg-background">
       <Navbar />
       <Hero />
+      <WhatIsCalisthenics />
       <Programs />
       <Features />
       <MotivationBanner />

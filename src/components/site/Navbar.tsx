@@ -18,8 +18,10 @@ export function Navbar() {
     { to: "/programs", label: t("nav.programs") },
     { to: "/exercises", label: t("nav.exercises") },
     { to: "/dashboard", label: t("nav.dashboard") },
+    { to: "/coach", label: t("nav.coach") },
+    { to: "/records", label: t("nav.records") },
+    { to: "/menu", label: t("nav.menu") },
     { to: "/leaderboard", label: t("nav.leaderboard") },
-    { to: "/recovery", label: t("nav.recovery") },
     { to: "/#pricing", label: t("nav.pricing") },
   ];
 

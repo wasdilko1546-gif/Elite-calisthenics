@@ -197,9 +197,14 @@ function TrainTab({ onChange }: { onChange: () => void }) {
           <Dumbbell className="mx-auto h-10 w-10 text-accent" />
           <h2 className="mt-4 text-2xl font-bold">{L("Ready to train?", "Готов тренироваться?")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">{L("Start a session, log your sets, earn Calists.", "Начни сессию, записывай подходы, зарабатывай Calists.")}</p>
-          <button onClick={startWorkout} className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow-primary)]">
-            <Plus className="h-4 w-4" /> {L("Start workout", "Начать тренировку")}
-          </button>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button onClick={startWorkout} className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow-primary)]">
+              <Plus className="h-4 w-4" /> {L("Start workout", "Начать тренировку")}
+            </button>
+            <a href="/programs" className="inline-flex items-center gap-2 rounded-full border border-border-strong px-6 py-3 text-sm font-semibold hover:bg-secondary">
+              {L("View programs", "Посмотреть программу")}
+            </a>
+          </div>
         </motion.div>
       ) : (
         <div className="space-y-4">
