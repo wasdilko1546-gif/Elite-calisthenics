@@ -1,0 +1,7 @@
+
+ALTER TABLE public.profiles
+  ADD COLUMN IF NOT EXISTS active_program_text TEXT,
+  ADD COLUMN IF NOT EXISTS active_program_name TEXT,
+  ADD COLUMN IF NOT EXISTS user_goal TEXT,
+  ADD COLUMN IF NOT EXISTS user_level TEXT,
+  ADD COLUMN IF NOT EXISTS goal_progress INT NOT NULL DEFAULT 0;

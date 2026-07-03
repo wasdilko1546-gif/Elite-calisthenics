@@ -79,10 +79,13 @@ export type Database = {
       }
       profiles: {
         Row: {
+          active_program_name: string | null
+          active_program_text: string | null
           calists_balance: number
           created_at: string
           display_name: string | null
           goal: string | null
+          goal_progress: number
           level: string | null
           onboarded: boolean
           plan: string
@@ -90,13 +93,18 @@ export type Database = {
           trial_ends_at: string | null
           trial_used: boolean
           updated_at: string
+          user_goal: string | null
           user_id: string
+          user_level: string | null
         }
         Insert: {
+          active_program_name?: string | null
+          active_program_text?: string | null
           calists_balance?: number
           created_at?: string
           display_name?: string | null
           goal?: string | null
+          goal_progress?: number
           level?: string | null
           onboarded?: boolean
           plan?: string
@@ -104,13 +112,18 @@ export type Database = {
           trial_ends_at?: string | null
           trial_used?: boolean
           updated_at?: string
+          user_goal?: string | null
           user_id: string
+          user_level?: string | null
         }
         Update: {
+          active_program_name?: string | null
+          active_program_text?: string | null
           calists_balance?: number
           created_at?: string
           display_name?: string | null
           goal?: string | null
+          goal_progress?: number
           level?: string | null
           onboarded?: boolean
           plan?: string
@@ -118,7 +131,9 @@ export type Database = {
           trial_ends_at?: string | null
           trial_used?: boolean
           updated_at?: string
+          user_goal?: string | null
           user_id?: string
+          user_level?: string | null
         }
         Relationships: []
       }
@@ -426,10 +441,13 @@ export type Database = {
       purchase_plan: {
         Args: { _period: string; _plan: string }
         Returns: {
+          active_program_name: string | null
+          active_program_text: string | null
           calists_balance: number
           created_at: string
           display_name: string | null
           goal: string | null
+          goal_progress: number
           level: string | null
           onboarded: boolean
           plan: string
@@ -437,7 +455,9 @@ export type Database = {
           trial_ends_at: string | null
           trial_used: boolean
           updated_at: string
+          user_goal: string | null
           user_id: string
+          user_level: string | null
         }
         SetofOptions: {
           from: "*"
@@ -450,10 +470,13 @@ export type Database = {
       start_trial: {
         Args: never
         Returns: {
+          active_program_name: string | null
+          active_program_text: string | null
           calists_balance: number
           created_at: string
           display_name: string | null
           goal: string | null
+          goal_progress: number
           level: string | null
           onboarded: boolean
           plan: string
@@ -461,7 +484,9 @@ export type Database = {
           trial_ends_at: string | null
           trial_used: boolean
           updated_at: string
+          user_goal: string | null
           user_id: string
+          user_level: string | null
         }
         SetofOptions: {
           from: "*"
@@ -473,10 +498,13 @@ export type Database = {
       upgrade_plan_with_calists: {
         Args: { _cost: number; _days: number; _plan: string }
         Returns: {
+          active_program_name: string | null
+          active_program_text: string | null
           calists_balance: number
           created_at: string
           display_name: string | null
           goal: string | null
+          goal_progress: number
           level: string | null
           onboarded: boolean
           plan: string
@@ -484,7 +512,9 @@ export type Database = {
           trial_ends_at: string | null
           trial_used: boolean
           updated_at: string
+          user_goal: string | null
           user_id: string
+          user_level: string | null
         }
         SetofOptions: {
           from: "*"

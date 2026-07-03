@@ -1,7 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { Sparkles, Send, Lock, Bot, User as UserIcon } from "lucide-react";
+import { Sparkles, Send, Lock, Bot, User as UserIcon, Plus } from "lucide-react";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { useI18n } from "@/i18n/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,10 +20,17 @@ export const Route = createFileRoute("/_authenticated/coach")({
 
 type Msg = { role: "user" | "assistant"; content: string };
 
+// Detects assistant messages that read like a program (a plan we can save)
+const looksLikeProgram = (text: string) => {
+  const t = text.toLowerCase();
+  return /(week|неделя|mon|пн|day 1|день 1|подход|set|reps|повт|подтягив|отжим|тренир|program|программа|план)/.test(t);
+};
+
 function CoachPage() {
   const { lang } = useI18n();
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const ask = useServerFn(askCoach);
+  const navigate = useNavigate();
   const [plan, setPlan] = useState<string>("starter");
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -71,6 +78,20 @@ function CoachPage() {
     }
   };
 
+  const makeIntoProgram = async (text: string) => {
+    const { data: u } = await supabase.auth.getUser();
+    if (!u.user) return;
+    const firstLine = text.split("\n").find((l) => l.trim().length > 0) ?? L("AI Coach program", "Программа от AI-тренера");
+    const name = firstLine.slice(0, 80);
+    const { error } = await supabase
+      .from("profiles")
+      .update({ active_program_text: text, active_program_name: name } as any)
+      .eq("user_id", u.user.id);
+    if (error) return toast.error(error.message);
+    toast.success(L("Program saved — visible in your training tab.", "Программа сохранена — видна во вкладке тренировки."));
+    navigate({ to: "/app" });
+  };
+
   return (
     <SiteLayout>
       <PageHeader
@@ -92,7 +113,7 @@ function CoachPage() {
           </div>
         ) : (
           <div className="flex flex-col rounded-3xl border border-border bg-card" style={{ height: "70vh" }}>
-            <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-6">
+            <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-6">
               {messages.length === 0 && (
                 <div className="grid h-full place-items-center text-center">
                   <div>
@@ -110,6 +131,14 @@ function CoachPage() {
                   </div>
                   <div className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm ${m.role === "user" ? "bg-secondary" : "border border-border bg-background"}`}>
                     {m.content}
+                    {m.role === "assistant" && looksLikeProgram(m.content) && (
+                      <button
+                        onClick={() => makeIntoProgram(m.content)}
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--gradient-primary)] px-3 py-1.5 text-xs font-bold text-primary-foreground"
+                      >
+                        <Plus className="h-3 w-3" /> {L("Make it my program", "Сделать программой")}
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}
