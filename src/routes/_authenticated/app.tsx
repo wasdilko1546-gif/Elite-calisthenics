@@ -196,6 +196,25 @@ function TrainTab({ onChange, profile }: { onChange: () => void; profile: Profil
 
   return (
     <div className="space-y-6">
+      {profile?.active_program_text && (
+        <div className="rounded-2xl border border-accent/40 bg-card p-5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-accent">{L("Active program", "Активная программа")}</div>
+              <div className="mt-1 truncate text-sm font-bold">{profile.active_program_name ?? L("My program", "Моя программа")}</div>
+            </div>
+            <a href="/level-test" className="shrink-0 rounded-full border border-border-strong px-3 py-1.5 text-xs font-semibold hover:bg-secondary">
+              {L("Retake test", "Пройти тест")}
+            </a>
+          </div>
+          <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-xl border border-border bg-background p-3 text-xs">{profile.active_program_text}</pre>
+        </div>
+      )}
+      {!profile?.active_program_text && (
+        <a href="/level-test" className="block rounded-2xl border border-dashed border-accent/50 bg-card p-4 text-center text-sm font-semibold text-accent hover:bg-accent/5">
+          {L("Take the 60-second level test → get a personal program", "Пройди 60-сек тест уровня → получи персональную программу")}
+        </a>
+      )}
       {!workout ? (
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="rounded-3xl border border-border bg-card p-8 text-center">
           <Dumbbell className="mx-auto h-10 w-10 text-accent" />
