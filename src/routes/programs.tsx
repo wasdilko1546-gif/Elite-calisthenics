@@ -93,9 +93,9 @@ function ProgramsPage() {
                             )}
                           </div>
                         </div>
-                        <h3 className="mt-5 text-xl font-semibold tracking-tight">{p.name}</h3>
-                        <p className="mt-2 text-sm text-muted-foreground">{p.tagline}</p>
-                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground/90">{p.description}</p>
+                        <h3 className="mt-5 text-xl font-semibold tracking-tight">{lang === "ru" ? p.nameRu : p.name}</h3>
+                        <p className="mt-2 text-sm text-muted-foreground">{lang === "ru" ? p.taglineRu : p.tagline}</p>
+                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground/90">{lang === "ru" ? p.descriptionRu : p.description}</p>
 
                         <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm">
                           <div className="flex items-center gap-2">

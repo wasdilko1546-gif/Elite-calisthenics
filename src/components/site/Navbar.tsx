@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Dumbbell, LogOut } from "lucide-react";
 import { LanguageToggle, useI18n } from "@/i18n/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -8,7 +8,8 @@ import { toast } from "sonner";
 import { ShareButton } from "@/components/site/ShareButton";
 
 export function Navbar() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -17,7 +18,10 @@ export function Navbar() {
   const links = [
     { to: "/programs", label: t("nav.programs") },
     { to: "/exercises", label: t("nav.exercises") },
-    { to: "/dashboard", label: t("nav.dashboard") },
+    { to: "/guides", label: L("Guides", "Гайды") },
+    { to: "/level-test", label: L("Level test", "Тест уровня") },
+    { to: "/challenges", label: L("Challenges", "Вызовы") },
+    { to: "/app", label: t("nav.dashboard") },
     { to: "/coach", label: t("nav.coach") },
     { to: "/records", label: t("nav.records") },
     { to: "/menu", label: t("nav.menu") },
@@ -40,138 +44,129 @@ export function Navbar() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  // Close menu on Escape
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    toast.success("Signed out");
+    toast.success(L("Signed out", "Вы вышли"));
+    setOpen(false);
     navigate({ to: "/" });
   };
-
 
   return (
     <motion.header
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? "py-2" : "py-4"
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "py-2" : "py-4"}`}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <nav
-          className={`flex items-center justify-between rounded-2xl px-4 py-3 transition-all duration-500 sm:px-6 ${
+          className={`grid grid-cols-[auto_1fr_auto] items-center gap-2 rounded-2xl px-3 py-2.5 transition-all duration-500 sm:px-6 sm:py-3 ${
             scrolled ? "glass-strong shadow-[var(--shadow-card)]" : "bg-transparent"
           }`}
         >
-          <Link to="/" className="group flex items-center gap-2">
-            <div className="relative grid h-9 w-9 place-items-center rounded-xl bg-[var(--gradient-primary)] shadow-[var(--shadow-glow-primary)]">
+          <Link to="/" className="group flex min-w-0 items-center gap-2">
+            <div className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--gradient-primary)] shadow-[var(--shadow-glow-primary)]">
               <Dumbbell className="h-5 w-5 text-primary-foreground" strokeWidth={2.5} />
             </div>
-            <div className="flex flex-col leading-none">
-              <span className="text-sm font-bold tracking-tight">CALISTHENICS</span>
+            <div className="hidden min-w-0 flex-col leading-none sm:flex">
+              <span className="truncate text-sm font-bold tracking-tight">CALISTHENICS</span>
               <span className="text-[10px] font-semibold tracking-[0.3em] text-accent">PRO</span>
             </div>
           </Link>
 
-          <div className="hidden items-center gap-8 md:flex">
-            {links.map((l) => (
-              <a
-                key={l.to}
-                href={l.to}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {l.label}
-              </a>
-            ))}
-          </div>
+          <div />
 
-          <div className="hidden items-center gap-3 md:flex">
-            <ShareButton compact />
-            <LanguageToggle />
-            {userEmail ? (
-              <>
-                <a href="/profile" className="max-w-[140px] truncate text-sm font-medium text-foreground hover:text-accent" title={userEmail}>
-                  {userEmail}
-                </a>
-                <a href="/app" className="rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background hover:bg-accent">
-                  {t("nav.dashboard") ?? "Dashboard"}
-                </a>
-                <button type="button" onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border-strong px-3 py-2 text-sm font-semibold text-foreground transition-all hover:bg-secondary">
-                  <LogOut className="h-3.5 w-3.5" />
-                </button>
-              </>
-            ) : (
-              <>
-                <a
-                  href="/auth"
-                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {t("nav.signin")}
-                </a>
-                <a
-                  href="/auth"
-                  className="group relative inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-all hover:scale-[1.02] hover:bg-accent"
-                >
-                  {t("nav.cta")}
-                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-                </a>
-              </>
-            )}
-          </div>
-
-
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <ShareButton compact />
             <LanguageToggle />
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              aria-label="Toggle menu"
-              className="grid h-10 w-10 place-items-center rounded-lg border border-border"
+              aria-label={L("Toggle menu", "Меню")}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-background px-3 py-2 text-xs font-semibold transition hover:bg-secondary"
             >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              <span className="hidden sm:inline">{L("Menu", "Меню")}</span>
             </button>
           </div>
         </nav>
 
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="glass-strong mt-2 rounded-2xl p-4 md:hidden"
-          >
-            <div className="flex flex-col gap-1">
-              {links.map((l) => (
-                <a
-                  key={l.to}
-                  href={l.to}
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-3 text-sm font-medium hover:bg-secondary"
-                >
-                  {l.label}
-                </a>
-              ))}
-              {userEmail ? (
-                <button
-                  type="button"
-                  onClick={() => { setOpen(false); handleLogout(); }}
-                  className="mt-2 rounded-lg border border-border-strong px-3 py-3 text-center text-sm font-semibold text-foreground"
-                >
-                  {t("nav.signout") ?? "Sign out"} · {userEmail}
-                </button>
-              ) : (
-                <a
-                  href="/auth"
-                  onClick={() => setOpen(false)}
-                  className="mt-2 rounded-lg bg-foreground px-3 py-3 text-center text-sm font-semibold text-background"
-                >
-                  {t("nav.cta")}
-                </a>
-              )}
-
-            </div>
-          </motion.div>
-        )}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              className="glass-strong mt-2 rounded-2xl p-4"
+            >
+              <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+                {links.map((l) => (
+                  <a
+                    key={l.to}
+                    href={l.to}
+                    onClick={() => setOpen(false)}
+                    className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground/90 transition hover:bg-secondary"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
+                {userEmail ? (
+                  <>
+                    <a
+                      href="/profile"
+                      onClick={() => setOpen(false)}
+                      className="truncate rounded-full border border-border px-3 py-2 text-xs font-medium text-foreground hover:bg-secondary"
+                      title={userEmail}
+                    >
+                      {userEmail}
+                    </a>
+                    <a
+                      href="/app"
+                      onClick={() => setOpen(false)}
+                      className="rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background hover:bg-accent"
+                    >
+                      {t("nav.dashboard")}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-border-strong px-3 py-2 text-xs font-semibold text-foreground transition hover:bg-secondary"
+                    >
+                      <LogOut className="h-3.5 w-3.5" /> {t("nav.signout") ?? L("Sign out", "Выйти")}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <a
+                      href="/auth"
+                      onClick={() => setOpen(false)}
+                      className="rounded-full border border-border-strong px-4 py-2 text-xs font-semibold text-foreground hover:bg-secondary"
+                    >
+                      {t("nav.signin")}
+                    </a>
+                    <a
+                      href="/auth"
+                      onClick={() => setOpen(false)}
+                      className="rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background hover:bg-accent"
+                    >
+                      {t("nav.cta")}
+                    </a>
+                  </>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.header>
   );

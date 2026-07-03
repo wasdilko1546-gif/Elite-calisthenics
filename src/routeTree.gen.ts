@@ -15,14 +15,18 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RecoveryRouteImport } from './routes/recovery'
 import { Route as ProgramsRouteImport } from './routes/programs'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as LevelTestRouteImport } from './routes/level-test'
+import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as ExercisesRouteImport } from './routes/exercises'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as ComingSoonRouteImport } from './routes/coming-soon'
+import { Route as ChallengesRouteImport } from './routes/challenges'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProgramsSlugRouteImport } from './routes/programs.$slug'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as AuthenticatedRecordsRouteImport } from './routes/_authenticated/records'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedMenuRouteImport } from './routes/_authenticated/menu'
@@ -61,6 +65,16 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LevelTestRoute = LevelTestRouteImport.update({
+  id: '/level-test',
+  path: '/level-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesRoute = GuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExercisesRoute = ExercisesRouteImport.update({
   id: '/exercises',
   path: '/exercises',
@@ -81,6 +95,11 @@ const ComingSoonRoute = ComingSoonRouteImport.update({
   path: '/coming-soon',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChallengesRoute = ChallengesRouteImport.update({
+  id: '/challenges',
+  path: '/challenges',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -99,6 +118,11 @@ const ProgramsSlugRoute = ProgramsSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => ProgramsRoute,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => GuidesRoute,
 } as any)
 const AuthenticatedRecordsRoute = AuthenticatedRecordsRouteImport.update({
   id: '/records',
@@ -141,10 +165,13 @@ const AuthenticatedAchievementsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/challenges': typeof ChallengesRoute
   '/coming-soon': typeof ComingSoonRoute
   '/cookies': typeof CookiesRoute
   '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
+  '/guides': typeof GuidesRouteWithChildren
+  '/level-test': typeof LevelTestRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/programs': typeof ProgramsRouteWithChildren
   '/recovery': typeof RecoveryRoute
@@ -158,15 +185,19 @@ export interface FileRoutesByFullPath {
   '/menu': typeof AuthenticatedMenuRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/records': typeof AuthenticatedRecordsRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/challenges': typeof ChallengesRoute
   '/coming-soon': typeof ComingSoonRoute
   '/cookies': typeof CookiesRoute
   '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
+  '/guides': typeof GuidesRouteWithChildren
+  '/level-test': typeof LevelTestRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/programs': typeof ProgramsRouteWithChildren
   '/recovery': typeof RecoveryRoute
@@ -180,6 +211,7 @@ export interface FileRoutesByTo {
   '/menu': typeof AuthenticatedMenuRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/records': typeof AuthenticatedRecordsRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
 }
 export interface FileRoutesById {
@@ -187,10 +219,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/challenges': typeof ChallengesRoute
   '/coming-soon': typeof ComingSoonRoute
   '/cookies': typeof CookiesRoute
   '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
+  '/guides': typeof GuidesRouteWithChildren
+  '/level-test': typeof LevelTestRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/programs': typeof ProgramsRouteWithChildren
   '/recovery': typeof RecoveryRoute
@@ -204,6 +239,7 @@ export interface FileRoutesById {
   '/_authenticated/menu': typeof AuthenticatedMenuRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/records': typeof AuthenticatedRecordsRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
 }
 export interface FileRouteTypes {
@@ -211,10 +247,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/challenges'
     | '/coming-soon'
     | '/cookies'
     | '/dashboard'
     | '/exercises'
+    | '/guides'
+    | '/level-test'
     | '/privacy-policy'
     | '/programs'
     | '/recovery'
@@ -228,15 +267,19 @@ export interface FileRouteTypes {
     | '/menu'
     | '/profile'
     | '/records'
+    | '/guides/$slug'
     | '/programs/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/challenges'
     | '/coming-soon'
     | '/cookies'
     | '/dashboard'
     | '/exercises'
+    | '/guides'
+    | '/level-test'
     | '/privacy-policy'
     | '/programs'
     | '/recovery'
@@ -250,16 +293,20 @@ export interface FileRouteTypes {
     | '/menu'
     | '/profile'
     | '/records'
+    | '/guides/$slug'
     | '/programs/$slug'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/challenges'
     | '/coming-soon'
     | '/cookies'
     | '/dashboard'
     | '/exercises'
+    | '/guides'
+    | '/level-test'
     | '/privacy-policy'
     | '/programs'
     | '/recovery'
@@ -273,6 +320,7 @@ export interface FileRouteTypes {
     | '/_authenticated/menu'
     | '/_authenticated/profile'
     | '/_authenticated/records'
+    | '/guides/$slug'
     | '/programs/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -280,10 +328,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ChallengesRoute: typeof ChallengesRoute
   ComingSoonRoute: typeof ComingSoonRoute
   CookiesRoute: typeof CookiesRoute
   DashboardRoute: typeof DashboardRoute
   ExercisesRoute: typeof ExercisesRoute
+  GuidesRoute: typeof GuidesRouteWithChildren
+  LevelTestRoute: typeof LevelTestRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProgramsRoute: typeof ProgramsRouteWithChildren
   RecoveryRoute: typeof RecoveryRoute
@@ -336,6 +387,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/level-test': {
+      id: '/level-test'
+      path: '/level-test'
+      fullPath: '/level-test'
+      preLoaderRoute: typeof LevelTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides': {
+      id: '/guides'
+      path: '/guides'
+      fullPath: '/guides'
+      preLoaderRoute: typeof GuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/exercises': {
       id: '/exercises'
       path: '/exercises'
@@ -362,6 +427,13 @@ declare module '@tanstack/react-router' {
       path: '/coming-soon'
       fullPath: '/coming-soon'
       preLoaderRoute: typeof ComingSoonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/challenges': {
+      id: '/challenges'
+      path: '/challenges'
+      fullPath: '/challenges'
+      preLoaderRoute: typeof ChallengesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -391,6 +463,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/programs/$slug'
       preLoaderRoute: typeof ProgramsSlugRouteImport
       parentRoute: typeof ProgramsRoute
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
+      parentRoute: typeof GuidesRoute
     }
     '/_authenticated/records': {
       id: '/_authenticated/records'
@@ -467,6 +546,17 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface GuidesRouteChildren {
+  GuidesSlugRoute: typeof GuidesSlugRoute
+}
+
+const GuidesRouteChildren: GuidesRouteChildren = {
+  GuidesSlugRoute: GuidesSlugRoute,
+}
+
+const GuidesRouteWithChildren =
+  GuidesRoute._addFileChildren(GuidesRouteChildren)
+
 interface ProgramsRouteChildren {
   ProgramsSlugRoute: typeof ProgramsSlugRoute
 }
@@ -483,10 +573,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ChallengesRoute: ChallengesRoute,
   ComingSoonRoute: ComingSoonRoute,
   CookiesRoute: CookiesRoute,
   DashboardRoute: DashboardRoute,
   ExercisesRoute: ExercisesRoute,
+  GuidesRoute: GuidesRouteWithChildren,
+  LevelTestRoute: LevelTestRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProgramsRoute: ProgramsRouteWithChildren,
   RecoveryRoute: RecoveryRoute,
@@ -497,13 +590,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
