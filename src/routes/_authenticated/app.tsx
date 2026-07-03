@@ -108,7 +108,7 @@ function AppPage() {
         </div>
 
         <main className="py-8">
-          {tab === "train" && <TrainTab onChange={loadProfile} />}
+          {tab === "train" && <TrainTab onChange={loadProfile} profile={profile} />}
           {tab === "recovery" && <RecoveryTab />}
           {tab === "seasons" && <SeasonsTab />}
           {tab === "plan" && <PlanTab profile={profile} onChange={loadProfile} />}
