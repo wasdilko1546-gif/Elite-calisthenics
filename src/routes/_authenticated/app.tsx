@@ -32,6 +32,10 @@ type Profile = {
   plan_expires_at: string | null;
   trial_used?: boolean | null;
   trial_ends_at?: string | null;
+  active_program_text?: string | null;
+  active_program_name?: string | null;
+  goal_progress?: number | null;
+  user_goal?: string | null;
 };
 
 function AppPage() {
