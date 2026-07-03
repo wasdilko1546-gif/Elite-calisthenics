@@ -131,9 +131,6 @@ function TrainTab({ onChange, profile }: { onChange: () => void; profile: Profil
   const [recent, setRecent] = useState<WorkoutRow[]>([]);
   const [exSlug, setExSlug] = useState(exercises[0].slug);
   const [reps, setReps] = useState(8);
-  const [recent, setRecent] = useState<WorkoutRow[]>([]);
-  const [exSlug, setExSlug] = useState(exercises[0].slug);
-  const [reps, setReps] = useState(8);
 
   const loadActive = async () => {
     const { data: u } = await supabase.auth.getUser();
