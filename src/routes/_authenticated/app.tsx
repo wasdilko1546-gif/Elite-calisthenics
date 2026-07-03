@@ -123,11 +123,14 @@ function AppPage() {
 type WorkoutRow = { id: string; name: string | null; started_at: string; ended_at: string | null };
 type SetRow = { id: string; exercise_slug: string; reps: number; weight: number | null; rest_seconds: number | null; order_index: number };
 
-function TrainTab({ onChange }: { onChange: () => void }) {
+function TrainTab({ onChange, profile }: { onChange: () => void; profile: Profile | null }) {
   const { lang } = useI18n();
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const [workout, setWorkout] = useState<WorkoutRow | null>(null);
   const [sets, setSets] = useState<SetRow[]>([]);
+  const [recent, setRecent] = useState<WorkoutRow[]>([]);
+  const [exSlug, setExSlug] = useState(exercises[0].slug);
+  const [reps, setReps] = useState(8);
   const [recent, setRecent] = useState<WorkoutRow[]>([]);
   const [exSlug, setExSlug] = useState(exercises[0].slug);
   const [reps, setReps] = useState(8);
