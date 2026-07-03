@@ -97,16 +97,16 @@ function ProgramDetail() {
             )}
           </div>
           <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">
-            <span className="text-gradient">{program.name}</span>
+            <span className="text-gradient">{lang === "ru" ? program.nameRu : program.name}</span>
           </h1>
-          <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{program.tagline}</p>
+          <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{lang === "ru" ? program.taglineRu : program.tagline}</p>
         </div>
       </header>
 
       <section className="pb-24">
         <div className="mx-auto grid max-w-5xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.5fr_1fr] lg:px-8">
           <div>
-            <p className="text-base leading-relaxed text-foreground/90">{program.description}</p>
+            <p className="text-base leading-relaxed text-foreground/90">{lang === "ru" ? program.descriptionRu : program.description}</p>
 
             <h2 className="mt-10 text-xl font-bold">{L("Week-by-week plan", "План по неделям")}</h2>
             <div className="mt-4 space-y-3">
