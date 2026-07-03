@@ -123,7 +123,7 @@ function ProgramDetail() {
                     {w.days.map((d) => (
                       <li key={d.day} className="grid grid-cols-[60px_1fr_auto] items-center gap-3 px-5 py-3 text-sm">
                         <span className="text-xs font-semibold uppercase tracking-wider text-accent">{d.day}</span>
-                        <span className="text-foreground/90">{d.focus}</span>
+                        <span className="text-foreground/90">{lang === "ru" ? d.focusRu : d.focus}</span>
                         <span className="text-xs font-mono text-muted-foreground">{d.sets}</span>
                       </li>
                     ))}
