@@ -20,7 +20,7 @@ export function Hero() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  const fmt = (n: number | null) => (n == null ? "—" : n < 1000 ? String(n) : `${(n / 1000).toFixed(1)}K`);
+  const fmt = (n: number | null) => (n == null ? "0" : n < 1000 ? String(n) : `${(n / 1000).toFixed(1)}K`);
   const stats = [
     { value: fmt(athleteCount), label: t("hero.stat1") },
     { value: lang === "ru" ? "Бета" : "Beta", label: t("hero.stat2") },
