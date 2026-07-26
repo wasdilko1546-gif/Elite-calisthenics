@@ -26,9 +26,12 @@ export const Route = createFileRoute("/")({
         content:
           "Adaptive AI programs, rep-by-rep tracking, and elite progressions for athletes who train on bars.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://cali-flow-elite.lovable.app/" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:title", content: "Calisthenics Pro — Elite Bodyweight Training" },
+      { name: "twitter:description", content: "Adaptive AI programs, rep-by-rep tracking, and elite progressions for athletes who train on bars." },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://cali-flow-elite.lovable.app/" }],
   }),
   component: LandingPage,
 });

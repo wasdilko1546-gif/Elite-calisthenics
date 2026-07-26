@@ -106,6 +106,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap",
       },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Calisthenics Pro",
+          url: "https://cali-flow-elite.lovable.app",
+          description:
+            "Elite calisthenics training platform for pull-up bars and parallel bars — adaptive programs, AI coach, and progress tracking.",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Calisthenics Pro",
+          url: "https://cali-flow-elite.lovable.app",
+          inLanguage: ["en", "ru"],
+        }),
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,

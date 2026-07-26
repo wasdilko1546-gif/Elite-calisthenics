@@ -1,4 +1,4 @@
-import { Dumbbell, Instagram, Twitter, Youtube } from "lucide-react";
+import { Dumbbell } from "lucide-react";
 import { useI18n } from "@/i18n/i18n";
 
 export function Footer() {
@@ -60,19 +60,8 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {t("footer.tagline")}
             </p>
-            <div className="mt-6 flex items-center gap-3">
-              {[Instagram, Twitter, Youtube].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  aria-label="Social"
-                  className="grid h-10 w-10 place-items-center rounded-full border border-border transition-colors hover:border-accent hover:text-accent"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
           </div>
+
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {cols.map((c) => (

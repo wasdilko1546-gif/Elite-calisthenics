@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { programs } from "@/data/training";
+import { GUIDES } from "@/data/guides";
 
-const BASE_URL = "";
+const BASE_URL = "https://cali-flow-elite.lovable.app";
 
 interface SitemapEntry {
   path: string;
-  changefreq?: "weekly" | "monthly";
+  changefreq?: "daily" | "weekly" | "monthly";
   priority?: string;
 }
 
@@ -17,6 +19,23 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/programs", changefreq: "weekly", priority: "0.9" },
           { path: "/exercises", changefreq: "weekly", priority: "0.9" },
+          { path: "/guides", changefreq: "weekly", priority: "0.8" },
+          { path: "/challenges", changefreq: "weekly", priority: "0.7" },
+          { path: "/level-test", changefreq: "monthly", priority: "0.7" },
+          { path: "/recovery", changefreq: "monthly", priority: "0.6" },
+          { path: "/privacy-policy", changefreq: "monthly", priority: "0.3" },
+          { path: "/terms", changefreq: "monthly", priority: "0.3" },
+          { path: "/cookies", changefreq: "monthly", priority: "0.3" },
+          ...programs.map((p) => ({
+            path: `/programs/${p.slug}`,
+            changefreq: "monthly" as const,
+            priority: "0.7",
+          })),
+          ...GUIDES.map((g) => ({
+            path: `/guides/${g.slug}`,
+            changefreq: "monthly" as const,
+            priority: "0.7",
+          })),
         ];
         const urls = entries
           .map(
