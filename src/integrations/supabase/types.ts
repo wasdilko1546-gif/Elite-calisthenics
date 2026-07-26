@@ -77,6 +77,60 @@ export type Database = {
         }
         Relationships: []
       }
+      payments: {
+        Row: {
+          amount_usd: number
+          amount_uzs: number
+          click_trans_id: string | null
+          created_at: string
+          id: string
+          merchant_trans_id: string
+          paid_at: string | null
+          period: string
+          plan: string
+          prepared_at: string | null
+          raw_complete: Json | null
+          raw_prepare: Json | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_usd: number
+          amount_uzs: number
+          click_trans_id?: string | null
+          created_at?: string
+          id?: string
+          merchant_trans_id: string
+          paid_at?: string | null
+          period: string
+          plan: string
+          prepared_at?: string | null
+          raw_complete?: Json | null
+          raw_prepare?: Json | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_usd?: number
+          amount_uzs?: number
+          click_trans_id?: string | null
+          created_at?: string
+          id?: string
+          merchant_trans_id?: string
+          paid_at?: string | null
+          period?: string
+          plan?: string
+          prepared_at?: string | null
+          raw_complete?: Json | null
+          raw_prepare?: Json | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           active_program_name: string | null
@@ -415,6 +469,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      activate_paid_subscription: {
+        Args: { _payment_id: string }
+        Returns: undefined
+      }
       check_and_unlock_achievements: {
         Args: never
         Returns: {
