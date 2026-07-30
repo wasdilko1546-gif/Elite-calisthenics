@@ -6,6 +6,7 @@ import { LanguageToggle, useI18n } from "@/i18n/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ShareButton } from "@/components/site/ShareButton";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import logoAsset from "@/assets/logo.png.asset.json";
 
 export function Navbar() {
@@ -93,6 +94,7 @@ export function Navbar() {
 
           <div className="flex items-center gap-1.5 sm:gap-2">
             <ShareButton compact />
+            <ThemeToggle />
             <LanguageToggle />
             <button
               type="button"

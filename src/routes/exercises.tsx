@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
+import { exerciseRu, categoryRu, difficultyRu, muscleRu } from "@/data/exercises.ru";
 import catPullups from "@/assets/cat-pullups.jpg";
 import catDips from "@/assets/cat-dips.jpg";
 import catCore from "@/assets/cat-core.jpg";
@@ -62,6 +63,19 @@ function ExercisesPage() {
   const { lang } = useI18n();
   
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
+  const ru = lang === "ru";
+  const tx = (e: { slug: string; name: string; description: string; cues: string[]; mistakes: string[] }) => {
+    const t = ru ? exerciseRu[e.slug] : undefined;
+    return {
+      name: t?.name ?? e.name,
+      description: t?.description ?? e.description,
+      cues: t?.cues ?? e.cues,
+      mistakes: t?.mistakes ?? e.mistakes,
+    };
+  };
+  const tCat = (c: string) => (ru ? categoryRu[c] ?? c : c);
+  const tDiff = (d: string) => (ru ? difficultyRu[d] ?? d : d);
+  const tMuscle = (m: string) => (ru ? muscleRu[m] ?? m : m);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<ExerciseCategory | "All">("All");
   const [selected, setSelected] = useState<Exercise | null>(null);
@@ -81,13 +95,13 @@ function ExercisesPage() {
     return exercises.filter((e) => {
       if (active !== "All" && e.category !== active) return false;
       if (!q) return true;
-      return (
-        e.name.toLowerCase().includes(q) ||
-        e.description.toLowerCase().includes(q) ||
-        e.muscles.some((m) => m.toLowerCase().includes(q))
-      );
+      const t = ru ? exerciseRu[e.slug] : undefined;
+      const hay = [e.name, e.description, ...e.muscles, t?.name ?? "", t?.description ?? ""]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
     });
-  }, [query, active]);
+  }, [query, active, ru]);
 
   return (
     <SiteLayout>
@@ -121,7 +135,7 @@ function ExercisesPage() {
           <div className="mt-5 flex flex-wrap gap-2">
             {(["All", ...exerciseCategories] as const).map((cat) => {
               const isActive = active === cat;
-              const label = cat === "All" ? L("All", "Все") : cat;
+              const label = cat === "All" ? L("All", "Все") : tCat(cat);
               return (
                 <button
                   key={cat}
@@ -151,12 +165,12 @@ function ExercisesPage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3, delay: Math.min(i * 0.02, 0.3) }}
-                  className="group flex flex-col items-start overflow-hidden bg-card text-left transition-colors hover:bg-surface-elevated"
+                  className="group hover-lift flex flex-col items-start overflow-hidden bg-card text-left transition-colors hover:bg-surface-elevated"
                 >
                   <div className="relative h-36 w-full overflow-hidden">
                     <img
                       src={categoryImage[ex.category]}
-                      alt={ex.category}
+                      alt={`${tCat(ex.category)} — ${tx(ex).name}`}
                       loading="lazy"
                       width={800}
                       height={512}
@@ -173,14 +187,14 @@ function ExercisesPage() {
                   </div>
                   <div className="flex w-full flex-col p-6 pt-4">
                     <div className="flex w-full items-center justify-between">
-                      <span className={difficultyBadge(ex.difficulty)}>{ex.difficulty}</span>
-                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{ex.category}</span>
+                      <span className={difficultyBadge(ex.difficulty)}>{tDiff(ex.difficulty)}</span>
+                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{tCat(ex.category)}</span>
                     </div>
-                    <h3 className="mt-3 text-base font-semibold tracking-tight">{ex.name}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{ex.description}</p>
+                    <h3 className="mt-3 text-base font-semibold tracking-tight">{tx(ex).name}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{tx(ex).description}</p>
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {ex.muscles.map((m) => (
-                        <span key={m} className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">{m}</span>
+                        <span key={m} className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">{tMuscle(m)}</span>
                       ))}
                     </div>
                   </div>
@@ -205,16 +219,16 @@ function ExercisesPage() {
               <>
                 <DialogHeader>
                   <div className="flex items-center gap-2">
-                    <span className={difficultyBadge(selected.difficulty)}>{selected.difficulty}</span>
-                    <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{selected.category}</span>
+                    <span className={difficultyBadge(selected.difficulty)}>{tDiff(selected.difficulty)}</span>
+                    <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{tCat(selected.category)}</span>
                     {req !== "starter" && (
                       <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
                         {locked && <Lock className="h-2.5 w-2.5" />} {req.toUpperCase()}
                       </span>
                     )}
                   </div>
-                  <DialogTitle className="text-2xl">{selected.name}</DialogTitle>
-                  <DialogDescription>{selected.description}</DialogDescription>
+                  <DialogTitle className="text-2xl">{tx(selected).name}</DialogTitle>
+                  <DialogDescription>{tx(selected).description}</DialogDescription>
                 </DialogHeader>
 
                 {!locked && (
@@ -223,7 +237,7 @@ function ExercisesPage() {
                       {selected.videoUrl ? (
                         <iframe src={selected.videoUrl} title={selected.name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="h-full w-full" />
                       ) : (
-                        <img src={categoryImage[selected.category]} alt={selected.category} className="h-full w-full object-cover" />
+                        <img src={categoryImage[selected.category]} alt={`${tCat(selected.category)} — ${tx(selected).name}`} className="h-full w-full object-cover" />
                       )}
                     </div>
                     {selected.videoUrl && (
@@ -254,7 +268,7 @@ function ExercisesPage() {
                       <Play className="h-3 w-3" /> {L("Form cues", "Техника")}
                     </h4>
                     <ul className="mt-2 space-y-1.5 text-sm">
-                      {selected.cues.map((c) => <li key={c} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />{c}</li>)}
+                      {tx(selected).cues.map((c) => <li key={c} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />{c}</li>)}
                     </ul>
                   </div>
                   <div>
@@ -262,14 +276,14 @@ function ExercisesPage() {
                       <AlertTriangle className="h-3 w-3" /> {L("Avoid", "Ошибки")}
                     </h4>
                     <ul className="mt-2 space-y-1.5 text-sm">
-                      {selected.mistakes.map((m) => <li key={m} className="flex items-start gap-2"><X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-destructive" />{m}</li>)}
+                      {tx(selected).mistakes.map((m) => <li key={m} className="flex items-start gap-2"><X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-destructive" />{m}</li>)}
                     </ul>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap gap-1.5 border-t border-border pt-4">
                   {selected.muscles.map((m) => (
-                    <span key={m} className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">{m}</span>
+                    <span key={m} className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground">{tMuscle(m)}</span>
                   ))}
                 </div>
               </>

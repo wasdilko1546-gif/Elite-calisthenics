@@ -52,6 +52,7 @@ function DashboardPage() {
   const [weekWorkouts, setWeekWorkouts] = useState(0);
   const [monthWorkouts, setMonthWorkouts] = useState(0);
   const [streak, setStreak] = useState(0);
+  const [activeDays, setActiveDays] = useState<Set<string>>(new Set());
   const [chart, setChart] = useState<{ day: string; reps: number }[]>([]);
   const [seasonProgress, setSeasonProgress] = useState<{ points: number; goal: number; name: string } | null>(null);
   const [recent, setRecent] = useState<{ id: string; name: string | null; date: string; reps: number }[]>([]);
@@ -87,6 +88,7 @@ function DashboardPage() {
       else if (i > 0) break;
     }
     setStreak(s);
+    setActiveDays(days);
 
     // Chart — reps per day, last 14 days
     const { data: sets } = await supabase.from("workout_sets").select("reps,created_at").eq("user_id", uid).gte("created_at", new Date(Date.now() - 14 * 86400000).toISOString());
@@ -185,10 +187,49 @@ function DashboardPage() {
             </div>
           </div>
 
+          {/* Streak strip */}
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <Flame className={`h-5 w-5 ${streak > 0 ? "text-accent" : "text-muted-foreground"}`} />
+                <div>
+                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                    {L("Training streak", "Серия тренировок")}
+                  </p>
+                  <p className="text-lg font-bold">
+                    {streak} {L(streak === 1 ? "day in a row" : "days in a row", "дн. подряд")}
+                  </p>
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {streak > 0
+                  ? L("Keep it alive — train today.", "Не разрывай серию — тренируйся сегодня.")
+                  : L("Finish a workout to start a streak.", "Заверши тренировку, чтобы начать серию.")}
+              </p>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-1.5" aria-label={L("Last 14 days", "Последние 14 дней")}>
+              {Array.from({ length: 14 }).map((_, idx) => {
+                const d = new Date();
+                d.setDate(d.getDate() - (13 - idx));
+                const key = d.toISOString().slice(0, 10);
+                const on = activeDays.has(key);
+                return (
+                  <span
+                    key={key}
+                    title={`${key}${on ? " ✓" : ""}`}
+                    className={`h-7 flex-1 min-w-[14px] rounded-md transition-colors ${
+                      on ? "bg-accent shadow-[var(--shadow-glow-accent)]" : "bg-secondary"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+
           {/* Stat cards */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((s, i) => (
-              <motion.div key={s.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: i * 0.05 }} className="rounded-2xl border border-border bg-card p-5">
+              <motion.div key={s.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: i * 0.05 }} className="hover-lift rounded-2xl border border-border bg-card p-5">
                 <div className="flex items-center justify-between">
                   <p className="text-xs uppercase tracking-wider text-muted-foreground">{s.label}</p>
                   <s.icon className="h-4 w-4 text-accent" />

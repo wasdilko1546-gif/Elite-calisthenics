@@ -72,6 +72,35 @@ export function Testimonials() {
     load();
   };
 
+  const demo: (Review & { demo?: true })[] = [
+    {
+      id: "demo-1", user_id: "demo", display_name: "Ruslan", rating: 5, demo: true,
+      created_at: new Date(Date.now() - 6 * 86400000).toISOString(),
+      content: L(
+        "Went from 2 to 9 strict pull-ups in seven weeks. The program schedule and the rep log keep me honest.",
+        "За семь недель вырос с 2 до 9 строгих подтягиваний. Расписание программы и лог повторений реально дисциплинируют.",
+      ),
+    },
+    {
+      id: "demo-2", user_id: "demo", display_name: "Nika", rating: 5, demo: true,
+      created_at: new Date(Date.now() - 12 * 86400000).toISOString(),
+      content: L(
+        "The level test built a plan that actually matched my level, and the AI coach fixed my dip technique.",
+        "Тест уровня собрал программу точно под меня, а AI-коуч поправил технику на брусьях.",
+      ),
+    },
+    {
+      id: "demo-3", user_id: "demo", display_name: "Timur", rating: 4, demo: true,
+      created_at: new Date(Date.now() - 20 * 86400000).toISOString(),
+      content: L(
+        "Streaks and Calists make training addictive. Still early access, but everything I need already works.",
+        "Серии и Calists затягивают. Пока ранний доступ, но всё нужное уже работает.",
+      ),
+    },
+  ];
+
+  const shown: (Review & { demo?: true })[] = reviews.length > 0 ? reviews : demo;
+
   const initials = (n: string) =>
     n.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
@@ -142,25 +171,35 @@ export function Testimonials() {
         {/* Reviews grid */}
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {reviews.length === 0 && (
-            <div className="md:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-border bg-card/40 p-10 text-center text-sm text-muted-foreground">
-              {L("Be the first to leave a review.", "Будь первым, кто оставит отзыв.")}
+            <div className="md:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-accent/40 bg-accent/5 p-4 text-center text-xs text-muted-foreground">
+              {L(
+                "Early access — the reviews below are demo examples. Yours will replace them.",
+                "Ранний доступ — отзывы ниже демонстрационные. Твой отзыв заменит их.",
+              )}
             </div>
           )}
-          {reviews.map((r, i) => (
+          {shown.map((r, i) => (
             <motion.article
               key={r.id}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.3) }}
-              className="rounded-2xl border border-border bg-card p-6"
+              className="hover-lift rounded-2xl border border-border bg-card p-6"
             >
               <div className="flex items-center gap-3">
                 <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--gradient-primary)] text-sm font-bold text-primary-foreground">
                   {initials(r.display_name)}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-bold">@{r.display_name}</div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="truncate text-sm font-bold">@{r.display_name}</span>
+                    {r.demo && (
+                      <span className="rounded-full border border-accent/40 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-accent">
+                        {L("Demo", "Демо")}
+                      </span>
+                    )}
+                  </div>
                   <div className="flex items-center gap-1">
                     {Array.from({ length: 5 }).map((_, idx) => (
                       <Star

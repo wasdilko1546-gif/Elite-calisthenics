@@ -42,6 +42,8 @@ export function OnboardingDialog({ onDone }: { onDone?: () => void }) {
     setOpen(false);
     toast.success(L("Welcome aboard!", "Добро пожаловать!"));
     onDone?.();
+    // Hand off to the level test so the AI builds a personal program right away.
+    window.location.href = "/level-test";
   };
 
   const slug = recommend(level, goal);
@@ -92,7 +94,9 @@ export function OnboardingDialog({ onDone }: { onDone?: () => void }) {
           </div>
 
           <button onClick={finish} disabled={saving} className="w-full rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50">
-            {saving ? L("Saving…", "Сохраняем…") : L("Let's go", "Поехали")}
+            {saving
+              ? L("Saving…", "Сохраняем…")
+              : L("Build my program", "Собрать мою программу")}
           </button>
         </div>
       </DialogContent>
