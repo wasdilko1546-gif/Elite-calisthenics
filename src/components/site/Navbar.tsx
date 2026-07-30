@@ -74,13 +74,13 @@ export function Navbar() {
           }`}
         >
           <Link to="/" className="group flex min-w-0 items-center gap-2">
-            <div className="relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-white shadow-[0_0_18px_-4px_rgba(59,130,246,0.45)] ring-1 ring-white/80">
+            <div className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white shadow-[0_0_20px_-4px_rgba(59,130,246,0.5)] ring-1 ring-white/80">
               <img
                 src={logoAsset.url}
                 alt="Calisthenics Pro"
-                width={36}
-                height={36}
-                className="h-7 w-7 object-contain"
+                width={44}
+                height={44}
+                className="h-9 w-9 object-contain"
               />
             </div>
             <div className="hidden min-w-0 flex-col leading-none sm:flex">
