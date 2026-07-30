@@ -134,6 +134,50 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ── Light theme (opt-in via <html class="light">) ───────────── */
+html.light {
+  --background: oklch(0.985 0.004 250);
+  --foreground: oklch(0.18 0.02 252);
+
+  --surface: oklch(1 0 0);
+  --surface-elevated: oklch(0.97 0.006 250);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 252);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 252);
+
+  --primary: oklch(0.55 0.2 253);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-glow: oklch(0.64 0.2 250);
+
+  --secondary: oklch(0.94 0.008 250);
+  --secondary-foreground: oklch(0.2 0.02 252);
+
+  --muted: oklch(0.95 0.006 250);
+  --muted-foreground: oklch(0.48 0.02 253);
+
+  --accent: oklch(0.62 0.19 150);
+  --accent-foreground: oklch(0.99 0 0);
+  --accent-glow: oklch(0.7 0.2 148);
+
+  --border: oklch(0.2 0.02 252 / 12%);
+  --border-strong: oklch(0.2 0.02 252 / 22%);
+  --input: oklch(0.2 0.02 252 / 14%);
+
+  --sidebar: oklch(0.98 0.004 250);
+  --sidebar-foreground: oklch(0.18 0.02 252);
+  --sidebar-accent: oklch(0.94 0.008 250);
+  --sidebar-accent-foreground: oklch(0.18 0.02 252);
+  --sidebar-border: oklch(0.2 0.02 252 / 12%);
+
+  --shadow-elevated: 0 24px 60px -20px oklch(0.2 0.02 252 / 0.18);
+  --shadow-card: 0 1px 0 0 oklch(1 0 0 / 0.6) inset, 0 8px 24px -14px oklch(0.2 0.02 252 / 0.22);
+
+  color-scheme: light;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -145,6 +189,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
 
   body {
     background-color: var(--color-background);
