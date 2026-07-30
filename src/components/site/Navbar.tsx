@@ -74,8 +74,14 @@ export function Navbar() {
           }`}
         >
           <Link to="/" className="group flex min-w-0 items-center gap-2">
-            <div className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--gradient-primary)] shadow-[var(--shadow-glow-primary)]">
-              <Dumbbell className="h-5 w-5 text-primary-foreground" strokeWidth={2.5} />
+            <div className="relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-[var(--gradient-primary)] shadow-[var(--shadow-glow-primary)]">
+              <img
+                src={logoAsset.url}
+                alt="Calisthenics Pro"
+                width={36}
+                height={36}
+                className="h-7 w-7 object-contain"
+              />
             </div>
             <div className="hidden min-w-0 flex-col leading-none sm:flex">
               <span className="truncate text-sm font-bold tracking-tight">CALISTHENICS</span>
