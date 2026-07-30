@@ -80,7 +80,7 @@ export function Navbar() {
                 alt="Calisthenics Pro"
                 width={36}
                 height={36}
-                className="h-7 w-7 object-contain drop-shadow-[0_0_4px_rgba(255,255,255,0.55)]"
+                className="h-7 w-7 object-contain brightness-0 invert drop-shadow-[0_0_3px_rgba(255,255,255,0.45)]"
               />
             </div>
             <div className="hidden min-w-0 flex-col leading-none sm:flex">
