@@ -296,3 +296,28 @@ html.light {
 @utility animate-pulse-glow {
   animation: pulse-glow 3s ease-in-out infinite;
 }
+
+/* Micro-interactions */
+@utility hover-lift {
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@utility reveal {
+  animation: reveal-up 0.7s var(--ease-out-expo) both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 22%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+  .hover-lift:hover { transform: none; }
+}
