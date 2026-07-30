@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Dumbbell, LogOut } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
 import { LanguageToggle, useI18n } from "@/i18n/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ShareButton } from "@/components/site/ShareButton";
+import logoAsset from "@/assets/logo.png.asset.json";
 
 export function Navbar() {
   const { t, lang } = useI18n();
@@ -73,8 +74,14 @@ export function Navbar() {
           }`}
         >
           <Link to="/" className="group flex min-w-0 items-center gap-2">
-            <div className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--gradient-primary)] shadow-[var(--shadow-glow-primary)]">
-              <Dumbbell className="h-5 w-5 text-primary-foreground" strokeWidth={2.5} />
+            <div className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white shadow-[0_0_20px_-4px_rgba(59,130,246,0.5)] ring-1 ring-white/80">
+              <img
+                src={logoAsset.url}
+                alt="Calisthenics Pro"
+                width={44}
+                height={44}
+                className="h-9 w-9 object-contain"
+              />
             </div>
             <div className="hidden min-w-0 flex-col leading-none sm:flex">
               <span className="truncate text-sm font-bold tracking-tight">CALISTHENICS</span>
