@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Dumbbell, LogOut } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
 import { LanguageToggle, useI18n } from "@/i18n/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ShareButton } from "@/components/site/ShareButton";
+import logoAsset from "@/assets/logo.png.asset.json";
 
 export function Navbar() {
   const { t, lang } = useI18n();
