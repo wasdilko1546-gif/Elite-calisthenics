@@ -221,6 +221,16 @@ html.light {
 }
 
 /* Utilities */
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+  background-color: var(--primary);
+}
+
+@utility bg-gradient-accent {
+  background-image: var(--gradient-accent);
+  background-color: var(--accent);
+}
+
 @utility text-gradient {
   background: var(--gradient-text);
   -webkit-background-clip: text;
