@@ -21,7 +21,9 @@ function MenuPage() {
   const { lang } = useI18n();
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const [plan, setPlan] = useState<PlanTier>("starter");
-  const [weight, setWeight] = useState(75);
+  const [weightInput, setWeightInput] = useState("75");
+  const weight = Math.min(300, Math.max(0, parseInt(weightInput, 10) || 0));
+
   const [view, setView] = useState<PlanTier>("starter");
   const [training, setTraining] = useState<"strength" | "hypertrophy" | "skill">("strength");
 
