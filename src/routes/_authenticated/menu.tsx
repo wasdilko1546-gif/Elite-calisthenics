@@ -165,9 +165,14 @@ function MenuPage() {
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <label className="text-muted-foreground">{L("Weight", "Вес")}</label>
-                  <input type="number" min={40} max={150} value={weight}
-                    onChange={(e) => setWeight(parseInt(e.target.value) || 70)}
+                  <input type="number" inputMode="numeric" min={0} max={300} value={weightInput}
+                    onChange={(e) => {
+                      const raw = e.target.value.replace(/[^0-9]/g, "").slice(0, 3);
+                      if (raw === "") return setWeightInput("");
+                      setWeightInput(String(Math.min(300, parseInt(raw, 10))));
+                    }}
                     className="w-20 rounded-lg border border-border bg-background px-3 py-1.5 text-sm" />
+
                   <span className="text-muted-foreground">kg</span>
                 </div>
               </div>
