@@ -113,7 +113,7 @@ function AuthPage() {
       <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "var(--gradient-hero)", opacity: 0.4 }} />
       <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-4 py-12">
         <Link to="/" className="mb-8 flex items-center gap-2">
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--gradient-primary)] shadow-[var(--shadow-glow-primary)]">
+          <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-primary shadow-[var(--shadow-glow-primary)]">
             <Dumbbell className="h-5 w-5 text-primary-foreground" strokeWidth={2.5} />
           </div>
           <div className="flex flex-col leading-none">
@@ -172,7 +172,7 @@ function AuthPage() {
                 className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary"
               />
               <button type="submit" disabled={loading}
-                className="w-full rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50">
+                className="w-full rounded-full bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50">
                 {loading ? L("Sending…", "Отправляем…") : L("Send reset link", "Отправить ссылку")}
               </button>
               <button type="button" onClick={() => setMode("signin")} className="block w-full text-center text-xs text-muted-foreground hover:text-foreground">
@@ -201,7 +201,7 @@ function AuthPage() {
                   className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary"
                 />
                 <button type="submit" disabled={loading}
-                  className="w-full rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow-primary)] transition hover:scale-[1.01] disabled:opacity-50">
+                  className="w-full rounded-full bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow-primary)] transition hover:scale-[1.01] disabled:opacity-50">
                   {loading
                     ? L("Please wait…", "Подождите…")
                     : mode === "signin" ? L("Sign in", "Войти") : L("Create account", "Создать аккаунт")}

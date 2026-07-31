@@ -52,7 +52,7 @@ export function OnboardingDialog({ onDone }: { onDone?: () => void }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-w-md border-border bg-card">
         <DialogHeader>
-          <div className="grid h-12 w-12 place-items-center rounded-xl bg-[var(--gradient-primary)]">
+          <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-primary">
             <Sparkles className="h-6 w-6 text-primary-foreground" />
           </div>
           <DialogTitle className="text-2xl">{L("Welcome to Calisthenics Pro", "Добро пожаловать!")}</DialogTitle>
@@ -93,7 +93,7 @@ export function OnboardingDialog({ onDone }: { onDone?: () => void }) {
             <a href={`/programs/${slug}`} className="font-bold text-accent underline">{slug}</a>
           </div>
 
-          <button onClick={finish} disabled={saving} className="w-full rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50">
+          <button onClick={finish} disabled={saving} className="w-full rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50">
             {saving
               ? L("Saving…", "Сохраняем…")
               : L("Build my program", "Собрать мою программу")}

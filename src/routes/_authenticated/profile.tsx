@@ -104,7 +104,7 @@ function ProfilePage() {
 
         <div className="rounded-3xl border border-border bg-card p-6">
           <div className="flex items-center gap-3">
-            <div className="grid h-12 w-12 place-items-center rounded-full bg-[var(--gradient-primary)]">
+            <div className="grid h-12 w-12 place-items-center rounded-full bg-gradient-primary">
               <UserIcon className="h-6 w-6 text-primary-foreground" />
             </div>
             <div>
@@ -136,7 +136,7 @@ function ProfilePage() {
           </div>
 
           <div className="mt-6 flex gap-3">
-            <button onClick={save} disabled={saving} className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50">
+            <button onClick={save} disabled={saving} className="flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50">
               <Save className="h-4 w-4" /> {saving ? L("Saving…", "Сохраняем…") : L("Save", "Сохранить")}
             </button>
             <button onClick={logout} className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-semibold hover:bg-secondary">

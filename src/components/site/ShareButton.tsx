@@ -96,7 +96,7 @@ export function ShareButton({ compact = false, className = "" }: Props) {
       type="button"
       onClick={handleShare}
       disabled={busy}
-      className={`group inline-flex items-center gap-2 rounded-full bg-[var(--gradient-primary)] px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow-primary)] transition hover:scale-[1.02] disabled:opacity-60 ${className}`}
+      className={`group inline-flex items-center gap-2 rounded-full bg-gradient-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-[var(--shadow-glow-primary)] transition hover:scale-[1.02] disabled:opacity-60 ${className}`}
     >
       {done ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
       {L("Share & earn 100 Calists", "Поделиться · 100 Calists")}

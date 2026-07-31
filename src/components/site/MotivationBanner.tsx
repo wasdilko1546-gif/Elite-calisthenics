@@ -37,7 +37,7 @@ export function MotivationBanner() {
           <h2 className="mt-5 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
             {L("Words that move you", "Слова, которые двигают")}
             <br />
-            <span className="bg-[var(--gradient-primary)] bg-clip-text text-transparent">
+            <span className="bg-gradient-primary bg-clip-text text-transparent">
               {L("when reps get heavy.", "когда подходы тяжелы.")}
             </span>
           </h2>

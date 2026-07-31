@@ -20,7 +20,7 @@ function ComingSoonPage() {
     <SiteLayout>
       <section className="flex min-h-[70vh] items-center px-4 pt-32">
         <div className="mx-auto max-w-md text-center">
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[var(--gradient-primary)] text-primary-foreground">
+          <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-primary text-primary-foreground">
             <Construction className="h-7 w-7" />
           </div>
           <h1 className="mt-6 text-3xl font-bold tracking-tight">

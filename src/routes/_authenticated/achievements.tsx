@@ -103,7 +103,7 @@ function AchievementsPage() {
                     <div
                       className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${
                         isUnlocked
-                          ? "bg-[var(--gradient-primary)] text-primary-foreground"
+                          ? "bg-gradient-primary text-primary-foreground"
                           : "bg-secondary text-muted-foreground"
                       }`}
                     >

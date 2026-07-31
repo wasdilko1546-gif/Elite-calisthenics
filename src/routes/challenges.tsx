@@ -66,7 +66,7 @@ function ChallengesPage() {
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {CHALLENGES.map((c) => (
               <div key={c.slug} className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--gradient-primary)] text-primary-foreground">
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-primary text-primary-foreground">
                   <c.icon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -104,7 +104,7 @@ function ChallengesPage() {
             {shown.map((r, i) => (
               <li key={r.user_id} className="flex items-center justify-between px-5 py-3 text-sm">
                 <div className="flex items-center gap-3">
-                  <span className={`grid h-7 w-7 place-items-center rounded-full text-xs font-bold ${i < 3 ? "bg-[var(--gradient-primary)] text-primary-foreground" : "bg-secondary text-muted-foreground"}`}>{i + 1}</span>
+                  <span className={`grid h-7 w-7 place-items-center rounded-full text-xs font-bold ${i < 3 ? "bg-gradient-primary text-primary-foreground" : "bg-secondary text-muted-foreground"}`}>{i + 1}</span>
                   <span className="font-medium">{r.display_name ?? L("Athlete", "Атлет")}</span>
                 </div>
                 <span className="font-bold text-accent">{r.total.toLocaleString()} Calists</span>

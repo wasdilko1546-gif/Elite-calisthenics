@@ -271,7 +271,7 @@ function DashboardPage() {
                       <span className="text-muted-foreground">{Math.min(100, Math.round((seasonProgress.points / seasonProgress.goal) * 100))}%</span>
                     </div>
                     <div className="h-2 overflow-hidden rounded-full bg-secondary">
-                      <div className="h-full bg-[var(--gradient-primary)]" style={{ width: `${Math.min(100, (seasonProgress.points / seasonProgress.goal) * 100)}%` }} />
+                      <div className="h-full bg-gradient-primary" style={{ width: `${Math.min(100, (seasonProgress.points / seasonProgress.goal) * 100)}%` }} />
                     </div>
                   </>
                 ) : (
@@ -296,7 +296,7 @@ function DashboardPage() {
                       const name = b.def ? (lang === "ru" ? b.def.name_ru : b.def.name_en) : b.id;
                       return (
                         <li key={b.id} className="flex items-center gap-3 text-sm">
-                          <div className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--gradient-primary)] text-primary-foreground">
+                          <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-primary text-primary-foreground">
                             <Icon className="h-3.5 w-3.5" />
                           </div>
                           <span className="font-medium">{name}</span>

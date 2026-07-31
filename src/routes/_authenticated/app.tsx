@@ -221,7 +221,7 @@ function TrainTab({ onChange, profile }: { onChange: () => void; profile: Profil
           <h2 className="mt-4 text-2xl font-bold">{L("Ready to train?", "Готов тренироваться?")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">{L("Start a session, log your sets, earn Calists.", "Начни сессию, записывай подходы, зарабатывай Calists.")}</p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button onClick={startWorkout} className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow-primary)]">
+            <button onClick={startWorkout} className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow-primary)]">
               <Plus className="h-4 w-4" /> {L("Start workout", "Начать тренировку")}
             </button>
             <a href="/programs" className="inline-flex items-center gap-2 rounded-full border border-border-strong px-6 py-3 text-sm font-semibold hover:bg-secondary">
@@ -383,7 +383,7 @@ function RecoveryTab() {
           <Slider icon={Battery} label={L("Muscle fatigue", "Усталость мышц")} value={fatigue} set={setFatigue} suffix="/5" />
         </div>
         <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={L("Notes…", "Заметки…")} className="mt-5 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm" rows={2} />
-        <button onClick={save} className="mt-5 w-full rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-semibold text-primary-foreground">
+        <button onClick={save} className="mt-5 w-full rounded-full bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground">
           {L("Save log", "Сохранить")}
         </button>
       </div>
@@ -510,7 +510,7 @@ function SeasonsTab() {
                     <span className="text-muted-foreground">{pct}%</span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-secondary">
-                    <div className="h-full bg-[var(--gradient-primary)] transition-all" style={{ width: `${pct}%` }} />
+                    <div className="h-full bg-gradient-primary transition-all" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
                 {done && !claimed && (
@@ -555,7 +555,7 @@ function SeasonsTab() {
             <button
               onClick={resetCycle}
               disabled={resetting}
-              className="mt-4 rounded-full bg-[var(--gradient-primary)] px-5 py-2 text-xs font-bold text-primary-foreground disabled:opacity-50"
+              className="mt-4 rounded-full bg-gradient-primary px-5 py-2 text-xs font-bold text-primary-foreground disabled:opacity-50"
             >
               {resetting ? L("Resetting…", "Сбрасываю…") : L("Start new cycle", "Начать новый цикл")}
             </button>
@@ -568,7 +568,7 @@ function SeasonsTab() {
             return (
               <div key={a.id} className={`rounded-2xl border p-4 ${isUnlocked ? "border-accent/40 bg-card" : "border-border bg-card/40 opacity-70"}`}>
                 <div className="flex items-start gap-3">
-                  <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${isUnlocked ? "bg-[var(--gradient-primary)] text-primary-foreground" : "bg-secondary text-muted-foreground"}`}>
+                  <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${isUnlocked ? "bg-gradient-primary text-primary-foreground" : "bg-secondary text-muted-foreground"}`}>
                     <Trophy className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -690,7 +690,7 @@ function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () 
         {!profile?.trial_used && profile?.plan === "starter" && (
           <button
             onClick={startTrial}
-            className="mt-4 rounded-full bg-[var(--gradient-primary)] px-5 py-2 text-xs font-bold text-primary-foreground"
+            className="mt-4 rounded-full bg-gradient-primary px-5 py-2 text-xs font-bold text-primary-foreground"
           >
             {L("Start 7-day Pro trial (free)", "Активировать 7 дней Pro бесплатно")}
           </button>
@@ -699,7 +699,7 @@ function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () 
 
       {/* Elite contact — only visible when Elite is active */}
       {isEliteActive && (
-        <div className="rounded-3xl border border-accent/60 bg-[var(--gradient-primary)]/10 p-6">
+        <div className="rounded-3xl border border-accent/60 bg-gradient-primary/10 p-6">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
             <Sparkles className="h-4 w-4" /> {L("Your 1-on-1 coach", "Твой личный тренер")}
           </div>
@@ -714,7 +714,7 @@ function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () 
               href={ELITE_CONTACT.telegramUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--gradient-primary)] px-5 py-3 text-sm font-bold text-primary-foreground"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-primary px-5 py-3 text-sm font-bold text-primary-foreground"
             >
               Telegram · @{ELITE_CONTACT.telegram}
             </a>
@@ -792,7 +792,7 @@ function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () 
                 <button
                   disabled={!canAfford}
                   onClick={() => purchase(p.id as "pro" | "elite")}
-                  className="mt-5 w-full rounded-full bg-[var(--gradient-primary)] px-4 py-2.5 text-xs font-bold text-primary-foreground disabled:opacity-40"
+                  className="mt-5 w-full rounded-full bg-gradient-primary px-4 py-2.5 text-xs font-bold text-primary-foreground disabled:opacity-40"
                 >
                   {canAfford
                     ? L(`Unlock for ${cfg!.calists.toLocaleString()} Calists`, `Открыть за ${cfg!.calists.toLocaleString()} Calists`)

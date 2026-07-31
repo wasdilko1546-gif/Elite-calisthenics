@@ -35,7 +35,7 @@ function GuidesIndex() {
             params={{ slug: g.slug }}
             className="group hover-lift flex items-start gap-3 rounded-2xl border border-border bg-card p-5 transition hover:border-border-strong hover:shadow-[var(--shadow-card)]"
           >
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--gradient-primary)] text-primary-foreground">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-primary text-primary-foreground">
               <BookOpen className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">

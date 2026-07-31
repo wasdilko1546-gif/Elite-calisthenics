@@ -107,7 +107,7 @@ function CoachPage() {
             <p className="mt-2 text-sm text-muted-foreground">
               {L("Activate Pro (or start your 7-day free trial) to unlock adaptive chat coaching.", "Активируй Pro (или бесплатные 7 дней) чтобы открыть AI-тренера.")}
             </p>
-            <Link to="/app" className="mt-6 inline-flex rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-bold text-primary-foreground">
+            <Link to="/app" className="mt-6 inline-flex rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground">
               {L("Go to plan", "Перейти к тарифам")}
             </Link>
           </div>
@@ -126,7 +126,7 @@ function CoachPage() {
               )}
               {messages.map((m, i) => (
                 <div key={i} className={`flex gap-3 ${m.role === "user" ? "flex-row-reverse" : ""}`}>
-                  <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${m.role === "user" ? "bg-foreground text-background" : "bg-[var(--gradient-primary)] text-primary-foreground"}`}>
+                  <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${m.role === "user" ? "bg-foreground text-background" : "bg-gradient-primary text-primary-foreground"}`}>
                     {m.role === "user" ? <UserIcon className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
                   </div>
                   <div className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm ${m.role === "user" ? "bg-secondary" : "border border-border bg-background"}`}>
@@ -134,7 +134,7 @@ function CoachPage() {
                     {m.role === "assistant" && looksLikeProgram(m.content) && (
                       <button
                         onClick={() => makeIntoProgram(m.content)}
-                        className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--gradient-primary)] px-3 py-1.5 text-xs font-bold text-primary-foreground"
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-primary px-3 py-1.5 text-xs font-bold text-primary-foreground"
                       >
                         <Plus className="h-3 w-3" /> {L("Make it my program", "Сделать программой")}
                       </button>
@@ -144,7 +144,7 @@ function CoachPage() {
               ))}
               {loading && (
                 <div className="flex gap-3">
-                  <div className="grid h-8 w-8 place-items-center rounded-full bg-[var(--gradient-primary)] text-primary-foreground"><Bot className="h-4 w-4" /></div>
+                  <div className="grid h-8 w-8 place-items-center rounded-full bg-gradient-primary text-primary-foreground"><Bot className="h-4 w-4" /></div>
                   <div className="rounded-2xl border border-border bg-background px-4 py-3 text-sm text-muted-foreground">…</div>
                 </div>
               )}
@@ -163,7 +163,7 @@ function CoachPage() {
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="grid h-10 w-10 place-items-center rounded-full bg-[var(--gradient-primary)] text-primary-foreground disabled:opacity-40"
+                className="grid h-10 w-10 place-items-center rounded-full bg-gradient-primary text-primary-foreground disabled:opacity-40"
               >
                 <Send className="h-4 w-4" />
               </button>
