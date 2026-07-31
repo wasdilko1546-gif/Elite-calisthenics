@@ -256,7 +256,19 @@ function TrainTab({ onChange, profile }: { onChange: () => void; profile: Profil
               <select value={exSlug} onChange={(e) => setExSlug(e.target.value)} className="rounded-lg border border-border bg-background px-3 py-2.5 text-sm">
                 {exercises.map((e) => <option key={e.slug} value={e.slug}>{e.name}</option>)}
               </select>
-              <input type="number" min={1} value={reps} onChange={(e) => setReps(parseInt(e.target.value) || 0)} className="w-24 rounded-lg border border-border bg-background px-3 py-2.5 text-sm" />
+              <input
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={50}
+                value={reps}
+                onChange={(e) => {
+                  const raw = e.target.value.replace(/[^0-9]/g, "").slice(0, 2);
+                  setReps(raw === "" ? 0 : Math.min(50, parseInt(raw, 10)));
+                }}
+                className="w-24 rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
+              />
+
               <button onClick={addSet} className="rounded-lg bg-foreground px-4 py-2.5 text-sm font-semibold text-background">
                 <Plus className="inline h-4 w-4" /> {L("Add", "Добавить")}
               </button>
