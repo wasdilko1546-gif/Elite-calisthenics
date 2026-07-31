@@ -49,7 +49,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
             <div className="flex items-center gap-2">
-              <div className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--gradient-primary)]">
+              <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-primary">
                 <Dumbbell className="h-5 w-5 text-primary-foreground" strokeWidth={2.5} />
               </div>
               <div className="flex flex-col leading-none">

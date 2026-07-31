@@ -183,7 +183,7 @@ function RecoveryPage() {
           {sections.map((s) => (
             <div key={s.title} className="rounded-3xl border border-border bg-card p-6 sm:p-8">
               <div className="flex items-start gap-4">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[var(--gradient-primary)] text-primary-foreground">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-primary text-primary-foreground">
                   <s.icon className="h-5 w-5" />
                 </div>
                 <div>

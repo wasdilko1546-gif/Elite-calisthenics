@@ -48,7 +48,7 @@ function ResetPasswordPage() {
       <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "var(--gradient-hero)", opacity: 0.4 }} />
       <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-4 py-12">
         <Link to="/" className="mb-8 flex items-center gap-2">
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--gradient-primary)] shadow-[var(--shadow-glow-primary)]">
+          <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-primary shadow-[var(--shadow-glow-primary)]">
             <Dumbbell className="h-5 w-5 text-primary-foreground" strokeWidth={2.5} />
           </div>
           <span className="text-sm font-bold tracking-tight">CALISTHENICS PRO</span>
@@ -73,7 +73,7 @@ function ResetPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+                className="w-full rounded-full bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50"
               >
                 {loading ? L("Saving…", "Сохраняем…") : L("Update password", "Обновить пароль")}
               </button>

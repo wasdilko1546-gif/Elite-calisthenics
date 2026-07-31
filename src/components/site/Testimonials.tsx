@@ -113,7 +113,7 @@ export function Testimonials() {
           </div>
           <h2 className="mt-5 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
             {L("Real athletes,", "Реальные атлеты,")}{" "}
-            <span className="bg-[var(--gradient-primary)] bg-clip-text text-transparent">
+            <span className="bg-gradient-primary bg-clip-text text-transparent">
               {L("real reviews.", "реальные отзывы.")}
             </span>
           </h2>
@@ -161,7 +161,7 @@ export function Testimonials() {
               type="button"
               onClick={submit}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--gradient-primary)] px-5 py-2 text-xs font-bold text-primary-foreground disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-primary px-5 py-2 text-xs font-bold text-primary-foreground disabled:opacity-50"
             >
               <Send className="h-3.5 w-3.5" /> {L("Post review", "Отправить")}
             </button>
@@ -188,7 +188,7 @@ export function Testimonials() {
               className="hover-lift rounded-2xl border border-border bg-card p-6"
             >
               <div className="flex items-center gap-3">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--gradient-primary)] text-sm font-bold text-primary-foreground">
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-primary text-sm font-bold text-primary-foreground">
                   {initials(r.display_name)}
                 </div>
                 <div className="min-w-0 flex-1">

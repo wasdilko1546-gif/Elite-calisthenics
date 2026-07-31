@@ -23,7 +23,9 @@ export function Navbar() {
     { to: "/guides", label: L("Guides", "Гайды") },
     { to: "/level-test", label: L("Level test", "Тест уровня") },
     { to: "/challenges", label: L("Challenges", "Вызовы") },
-    { to: "/app", label: t("nav.dashboard") },
+    { to: "/app", label: L("Training", "Тренировка") },
+    { to: "/dashboard", label: L("Dashboard", "Дашборд") },
+
     { to: "/coach", label: t("nav.coach") },
     { to: "/records", label: t("nav.records") },
     { to: "/menu", label: t("nav.menu") },

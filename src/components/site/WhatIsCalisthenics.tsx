@@ -62,7 +62,7 @@ export function WhatIsCalisthenics() {
               }`}
             >
               <div className="flex items-center gap-3">
-                <div className={`grid h-10 w-10 place-items-center rounded-xl ${i === 1 ? "bg-[var(--gradient-primary)] text-primary-foreground" : "bg-secondary"}`}>
+                <div className={`grid h-10 w-10 place-items-center rounded-xl ${i === 1 ? "bg-gradient-primary text-primary-foreground" : "bg-secondary"}`}>
                   <Dumbbell className="h-5 w-5" />
                 </div>
                 <h3 className="text-xl font-bold">{c.t}</h3>

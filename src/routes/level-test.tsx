@@ -117,7 +117,7 @@ function LevelTest() {
                 onChange={(e) => setA({ ...a, pullups: Math.max(0, parseInt(e.target.value) || 0) })}
                 className="mt-4 w-full rounded-xl border border-border bg-background px-4 py-3 text-lg"
               />
-              <button onClick={next} className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-bold text-primary-foreground">
+              <button onClick={next} className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground">
                 {L("Next", "Дальше")} <ArrowRight className="h-4 w-4" />
               </button>
             </div>
@@ -133,7 +133,7 @@ function LevelTest() {
               />
               <div className="mt-6 flex gap-2">
                 <button onClick={back} className="flex-1 rounded-full border border-border-strong px-6 py-3 text-sm font-semibold">{L("Back", "Назад")}</button>
-                <button onClick={next} className="flex-1 rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-bold text-primary-foreground">{L("Next", "Дальше")}</button>
+                <button onClick={next} className="flex-1 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground">{L("Next", "Дальше")}</button>
               </div>
             </div>
           )}
@@ -150,7 +150,7 @@ function LevelTest() {
               </div>
               <div className="mt-6 flex gap-2">
                 <button onClick={back} className="flex-1 rounded-full border border-border-strong px-6 py-3 text-sm font-semibold">{L("Back", "Назад")}</button>
-                <button onClick={next} className="flex-1 rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-bold text-primary-foreground">{L("Next", "Дальше")}</button>
+                <button onClick={next} className="flex-1 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground">{L("Next", "Дальше")}</button>
               </div>
             </div>
           )}
@@ -170,7 +170,7 @@ function LevelTest() {
               </div>
               <div className="mt-6 flex gap-2">
                 <button onClick={back} className="flex-1 rounded-full border border-border-strong px-6 py-3 text-sm font-semibold">{L("Back", "Назад")}</button>
-                <button onClick={finish} className="flex-1 rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-bold text-primary-foreground">{L("Generate program", "Сгенерировать программу")}</button>
+                <button onClick={finish} className="flex-1 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground">{L("Generate program", "Сгенерировать программу")}</button>
               </div>
             </div>
           )}
@@ -184,7 +184,7 @@ function LevelTest() {
               <button
                 onClick={saveAsProgram}
                 disabled={saving}
-                className="mt-5 w-full rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50"
+                className="mt-5 w-full rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50"
               >
                 {saving ? L("Saving…", "Сохраняю…") : L("Save as my active program", "Сохранить как активную программу")}
               </button>

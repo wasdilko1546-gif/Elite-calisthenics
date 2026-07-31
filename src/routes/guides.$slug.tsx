@@ -99,7 +99,7 @@ function GuideDetail() {
 
         <Link
           to="/level-test"
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-primary)] px-6 py-3 text-sm font-bold text-primary-foreground"
+          className="inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground"
         >
           {L("Test your level & get a program", "Тест уровня + программа")}
         </Link>
