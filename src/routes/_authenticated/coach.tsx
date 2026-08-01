@@ -1,7 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { Sparkles, Send, Lock, Bot, User as UserIcon, Plus } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { Sparkles, Send, Lock, Bot, User as UserIcon, Plus, ArrowDown } from "lucide-react";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { useI18n } from "@/i18n/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,6 +22,8 @@ export const Route = createFileRoute("/_authenticated/coach")({
 
 type Msg = { role: "user" | "assistant"; content: string };
 
+const MAX_INPUT = 8000;
+
 // Detects assistant messages that read like a program (a plan we can save)
 const looksLikeProgram = (text: string) => {
   const t = text.toLowerCase();
@@ -35,7 +39,9 @@ function CoachPage() {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [truncated, setTruncated] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     (async () => {
@@ -48,7 +54,7 @@ function CoachPage() {
           .select("role,content,created_at")
           .eq("user_id", u.user.id)
           .order("created_at", { ascending: true })
-          .limit(40);
+          .limit(60);
         if (hist && hist.length) setMessages(hist as any);
       }
     })();
@@ -60,29 +66,47 @@ function CoachPage() {
 
   const isPro = plan === "pro" || plan === "elite";
 
-  const send = async () => {
-    const text = input.trim();
-    if (!text || loading) return;
-    const next: Msg[] = [...messages, { role: "user", content: text }];
+  const run = async (next: Msg[]) => {
     setMessages(next);
-    setInput("");
     setLoading(true);
+    setTruncated(false);
     try {
       const res = await ask({ data: { messages: next } });
       setMessages([...next, { role: "assistant", content: res.reply }]);
+      setTruncated(Boolean(res.truncated));
     } catch (e: any) {
-      toast.error(e?.message ?? "Error");
-      setMessages(messages);
+      const raw = String(e?.message ?? "");
+      toast.error(
+        /Rate limit/i.test(raw)
+          ? L("Too many requests — try again in a minute.", "Слишком много запросов — попробуй через минуту.")
+          : /credits/i.test(raw)
+            ? L("AI credits exhausted.", "Кредиты ИИ закончились.")
+            : raw || L("Error", "Ошибка"),
+      );
+      setMessages(next.slice(0, next.length - 1));
     } finally {
       setLoading(false);
+      requestAnimationFrame(() => inputRef.current?.focus());
     }
+  };
+
+  const send = () => {
+    const text = input.trim().slice(0, MAX_INPUT);
+    if (!text || loading) return;
+    setInput("");
+    void run([...messages, { role: "user", content: text }]);
+  };
+
+  const continueAnswer = () => {
+    if (loading) return;
+    void run([...messages, { role: "user", content: L("Continue exactly where you stopped.", "Продолжи ровно с того места, где остановился.") }]);
   };
 
   const makeIntoProgram = async (text: string) => {
     const { data: u } = await supabase.auth.getUser();
     if (!u.user) return;
     const firstLine = text.split("\n").find((l) => l.trim().length > 0) ?? L("AI Coach program", "Программа от AI-тренера");
-    const name = firstLine.slice(0, 80);
+    const name = firstLine.replace(/[#*]/g, "").trim().slice(0, 80);
     const { error } = await supabase
       .from("profiles")
       .update({ active_program_text: text, active_program_name: name } as any)
@@ -129,8 +153,14 @@ function CoachPage() {
                   <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${m.role === "user" ? "bg-foreground text-background" : "bg-gradient-primary text-primary-foreground"}`}>
                     {m.role === "user" ? <UserIcon className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
                   </div>
-                  <div className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm ${m.role === "user" ? "bg-secondary" : "border border-border bg-background"}`}>
-                    {m.content}
+                  <div className={`max-w-[85%] break-words rounded-2xl px-4 py-3 text-sm ${m.role === "user" ? "whitespace-pre-wrap bg-secondary" : "border border-border bg-background"}`}>
+                    {m.role === "user" ? (
+                      m.content
+                    ) : (
+                      <div className="md-body">
+                        <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+                      </div>
+                    )}
                     {m.role === "assistant" && looksLikeProgram(m.content) && (
                       <button
                         onClick={() => makeIntoProgram(m.content)}
@@ -142,28 +172,45 @@ function CoachPage() {
                   </div>
                 </div>
               ))}
+              {truncated && !loading && (
+                <div className="flex justify-center">
+                  <button
+                    onClick={continueAnswer}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-xs font-bold"
+                  >
+                    <ArrowDown className="h-3 w-3" /> {L("Continue the answer", "Продолжить ответ")}
+                  </button>
+                </div>
+              )}
               {loading && (
                 <div className="flex gap-3">
                   <div className="grid h-8 w-8 place-items-center rounded-full bg-gradient-primary text-primary-foreground"><Bot className="h-4 w-4" /></div>
-                  <div className="rounded-2xl border border-border bg-background px-4 py-3 text-sm text-muted-foreground">…</div>
+                  <div className="animate-pulse rounded-2xl border border-border bg-background px-4 py-3 text-sm text-muted-foreground">
+                    {L("Thinking…", "Думаю…")}
+                  </div>
                 </div>
               )}
             </div>
             <form
               onSubmit={(e) => { e.preventDefault(); send(); }}
-              className="flex gap-2 border-t border-border p-4"
+              className="flex items-end gap-2 border-t border-border p-4"
             >
-              <input
+              <textarea
+                ref={inputRef}
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder={L("Ask the coach…", "Спроси тренера…")}
+                onChange={(e) => setInput(e.target.value.slice(0, MAX_INPUT))}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+                }}
+                rows={1}
+                placeholder={L("Ask the coach…  (Shift+Enter — new line)", "Спроси тренера…  (Shift+Enter — новая строка)")}
                 disabled={loading}
-                className="flex-1 rounded-full border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary disabled:opacity-50"
+                className="max-h-40 min-h-[42px] flex-1 resize-y rounded-2xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="grid h-10 w-10 place-items-center rounded-full bg-gradient-primary text-primary-foreground disabled:opacity-40"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-primary text-primary-foreground disabled:opacity-40"
               >
                 <Send className="h-4 w-4" />
               </button>

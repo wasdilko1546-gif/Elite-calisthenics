@@ -14,6 +14,12 @@ type Review = {
   created_at: string;
 };
 
+const formatDate = (iso: string) => {
+  const d = new Date(iso);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${p(d.getUTCDate())}.${p(d.getUTCMonth() + 1)}.${d.getUTCFullYear()}`;
+};
+
 export function Testimonials() {
   const { lang } = useI18n();
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
@@ -210,7 +216,7 @@ export function Testimonials() {
                   </div>
                 </div>
                 <time className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                  {new Date(r.created_at).toLocaleDateString()}
+                  {formatDate(r.created_at)}
                 </time>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-foreground/90">{r.content}</p>
