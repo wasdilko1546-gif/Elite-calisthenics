@@ -21,6 +21,7 @@ export const Route = createFileRoute("/_authenticated/coach")({
 });
 
 type Msg = { role: "user" | "assistant"; content: string };
+type Chat = { id: string; title: string; updated_at: string };
 
 const MAX_INPUT = 8000;
 
@@ -36,6 +37,8 @@ function CoachPage() {
   const ask = useServerFn(askCoach);
   const navigate = useNavigate();
   const [plan, setPlan] = useState<string>("starter");
+  const [chats, setChats] = useState<Chat[]>([]);
+  const [chatId, setChatId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -43,26 +46,50 @@ function CoachPage() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
+  const loadChats = useCallback(async () => {
+    const { data } = await supabase
+      .from("ai_chats" as any)
+      .select("id,title,updated_at")
+      .order("updated_at", { ascending: false })
+      .limit(50);
+    return ((data ?? []) as any[]) as Chat[];
+  }, []);
+
+  const openChat = useCallback(async (id: string | null) => {
+    setChatId(id);
+    setTruncated(false);
+    if (!id) { setMessages([]); return; }
+    const { data } = await supabase
+      .from("ai_messages" as any)
+      .select("role,content,created_at")
+      .eq("chat_id", id)
+      .order("created_at", { ascending: true })
+      .limit(200);
+    setMessages(((data ?? []) as any[]).map((m) => ({ role: m.role, content: m.content })) as Msg[]);
+  }, []);
+
   useEffect(() => {
     (async () => {
       const { data } = await supabase.rpc("current_effective_plan" as any);
       setPlan((data as unknown as string) ?? "starter");
-      const { data: u } = await supabase.auth.getUser();
-      if (u.user) {
-        const { data: hist } = await supabase
-          .from("ai_messages" as any)
-          .select("role,content,created_at")
-          .eq("user_id", u.user.id)
-          .order("created_at", { ascending: true })
-          .limit(60);
-        if (hist && hist.length) setMessages(hist as any);
-      }
+      const list = await loadChats();
+      setChats(list);
+      if (list[0]) await openChat(list[0].id);
     })();
-  }, []);
+  }, [loadChats, openChat]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, loading]);
+
+  const deleteChat = async (id: string) => {
+    const { error } = await supabase.from("ai_chats" as any).delete().eq("id", id);
+    if (error) return toast.error(error.message);
+    const list = await loadChats();
+    setChats(list);
+    if (chatId === id) await openChat(list[0]?.id ?? null);
+  };
+
 
   const isPro = plan === "pro" || plan === "elite";
 
