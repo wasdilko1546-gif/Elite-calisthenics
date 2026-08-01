@@ -98,9 +98,11 @@ function CoachPage() {
     setLoading(true);
     setTruncated(false);
     try {
-      const res = await ask({ data: { messages: next } });
+      const res = await ask({ data: { messages: next, chatId } });
       setMessages([...next, { role: "assistant", content: res.reply }]);
       setTruncated(Boolean(res.truncated));
+      if (res.chatId && res.chatId !== chatId) setChatId(res.chatId);
+      setChats(await loadChats());
     } catch (e: any) {
       const raw = String(e?.message ?? "");
       toast.error(
