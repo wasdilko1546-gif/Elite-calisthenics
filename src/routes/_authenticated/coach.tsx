@@ -165,7 +165,48 @@ function CoachPage() {
             </Link>
           </div>
         ) : (
-          <div className="flex flex-col rounded-3xl border border-border bg-card" style={{ height: "70vh" }}>
+          <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
+            {/* Chat list */}
+            <aside className="rounded-3xl border border-border bg-card p-3">
+              <button
+                onClick={() => void openChat(null)}
+                className="mb-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-primary px-4 py-2 text-xs font-bold text-primary-foreground"
+              >
+                <Plus className="h-3.5 w-3.5" /> {L("New chat", "Новый чат")}
+              </button>
+              <div className="max-h-[26vh] space-y-1 overflow-y-auto lg:max-h-[58vh]">
+                {chats.length === 0 && (
+                  <p className="px-2 py-3 text-xs text-muted-foreground">
+                    {L("No conversations yet.", "Пока нет диалогов.")}
+                  </p>
+                )}
+                {chats.map((c) => (
+                  <div
+                    key={c.id}
+                    className={`flex items-center gap-1 rounded-xl px-2 py-2 text-xs ${
+                      c.id === chatId ? "bg-secondary" : "hover:bg-secondary/60"
+                    }`}
+                  >
+                    <button
+                      onClick={() => void openChat(c.id)}
+                      className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                    >
+                      <MessageSquare className="h-3.5 w-3.5 shrink-0 text-accent" />
+                      <span className="truncate font-medium">{c.title}</span>
+                    </button>
+                    <button
+                      onClick={() => void deleteChat(c.id)}
+                      aria-label={L("Delete chat", "Удалить чат")}
+                      className="shrink-0 rounded-md p-1 text-muted-foreground hover:text-destructive"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </aside>
+
+            <div className="flex flex-col rounded-3xl border border-border bg-card" style={{ height: "70vh" }}>
             <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-6">
               {messages.length === 0 && (
                 <div className="grid h-full place-items-center text-center">
