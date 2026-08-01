@@ -83,8 +83,7 @@ function CoachPage() {
             ? L("AI credits exhausted.", "Кредиты ИИ закончились.")
             : raw || L("Error", "Ошибка"),
       );
-      setMessages(next.slice(0, -1).length ? next : []);
-      setMessages(next.filter((_, i) => i < next.length - 1));
+      setMessages(next.slice(0, next.length - 1));
     } finally {
       setLoading(false);
       requestAnimationFrame(() => inputRef.current?.focus());
@@ -158,7 +157,7 @@ function CoachPage() {
                     {m.role === "user" ? (
                       m.content
                     ) : (
-                      <div className="prose prose-sm max-w-none text-foreground prose-headings:text-foreground prose-strong:text-foreground prose-li:marker:text-accent dark:prose-invert">
+                      <div className="md-body">
                         <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
                       </div>
                     )}
