@@ -11,6 +11,7 @@ const MessageSchema = z.object({
 });
 const Input = z.object({
   messages: z.array(MessageSchema).min(1),
+  chatId: z.string().uuid().nullable().optional(),
 });
 
 const SYSTEM_EN = `You are an elite calisthenics coach for pull-up bars and parallel bars.
