@@ -152,7 +152,7 @@ function CoachPage() {
         title={L("AI Coach", "AI-тренер")}
         subtitle={L("Ask anything about calisthenics: progressions, technique, programming.", "Спроси что угодно про калистенику: прогрессии, техника, планы.")}
       />
-      <div className="mx-auto max-w-3xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
         {!isPro ? (
           <div className="rounded-3xl border border-accent/40 bg-card p-10 text-center">
             <Lock className="mx-auto h-8 w-8 text-accent" />
