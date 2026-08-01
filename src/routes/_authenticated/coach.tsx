@@ -1,9 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Sparkles, Send, Lock, Bot, User as UserIcon, Plus, ArrowDown } from "lucide-react";
+import { Sparkles, Send, Lock, Bot, User as UserIcon, Plus, ArrowDown, MessageSquare, Trash2 } from "lucide-react";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { useI18n } from "@/i18n/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -21,6 +21,7 @@ export const Route = createFileRoute("/_authenticated/coach")({
 });
 
 type Msg = { role: "user" | "assistant"; content: string };
+type Chat = { id: string; title: string; updated_at: string };
 
 const MAX_INPUT = 8000;
 
@@ -36,6 +37,8 @@ function CoachPage() {
   const ask = useServerFn(askCoach);
   const navigate = useNavigate();
   const [plan, setPlan] = useState<string>("starter");
+  const [chats, setChats] = useState<Chat[]>([]);
+  const [chatId, setChatId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -43,26 +46,50 @@ function CoachPage() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
+  const loadChats = useCallback(async () => {
+    const { data } = await supabase
+      .from("ai_chats" as any)
+      .select("id,title,updated_at")
+      .order("updated_at", { ascending: false })
+      .limit(50);
+    return ((data ?? []) as any[]) as Chat[];
+  }, []);
+
+  const openChat = useCallback(async (id: string | null) => {
+    setChatId(id);
+    setTruncated(false);
+    if (!id) { setMessages([]); return; }
+    const { data } = await supabase
+      .from("ai_messages" as any)
+      .select("role,content,created_at")
+      .eq("chat_id", id)
+      .order("created_at", { ascending: true })
+      .limit(200);
+    setMessages(((data ?? []) as any[]).map((m) => ({ role: m.role, content: m.content })) as Msg[]);
+  }, []);
+
   useEffect(() => {
     (async () => {
       const { data } = await supabase.rpc("current_effective_plan" as any);
       setPlan((data as unknown as string) ?? "starter");
-      const { data: u } = await supabase.auth.getUser();
-      if (u.user) {
-        const { data: hist } = await supabase
-          .from("ai_messages" as any)
-          .select("role,content,created_at")
-          .eq("user_id", u.user.id)
-          .order("created_at", { ascending: true })
-          .limit(60);
-        if (hist && hist.length) setMessages(hist as any);
-      }
+      const list = await loadChats();
+      setChats(list);
+      if (list[0]) await openChat(list[0].id);
     })();
-  }, []);
+  }, [loadChats, openChat]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, loading]);
+
+  const deleteChat = async (id: string) => {
+    const { error } = await supabase.from("ai_chats" as any).delete().eq("id", id);
+    if (error) return toast.error(error.message);
+    const list = await loadChats();
+    setChats(list);
+    if (chatId === id) await openChat(list[0]?.id ?? null);
+  };
+
 
   const isPro = plan === "pro" || plan === "elite";
 
@@ -71,9 +98,11 @@ function CoachPage() {
     setLoading(true);
     setTruncated(false);
     try {
-      const res = await ask({ data: { messages: next } });
+      const res = await ask({ data: { messages: next, chatId } });
       setMessages([...next, { role: "assistant", content: res.reply }]);
       setTruncated(Boolean(res.truncated));
+      if (res.chatId && res.chatId !== chatId) setChatId(res.chatId);
+      setChats(await loadChats());
     } catch (e: any) {
       const raw = String(e?.message ?? "");
       toast.error(
@@ -123,7 +152,7 @@ function CoachPage() {
         title={L("AI Coach", "AI-тренер")}
         subtitle={L("Ask anything about calisthenics: progressions, technique, programming.", "Спроси что угодно про калистенику: прогрессии, техника, планы.")}
       />
-      <div className="mx-auto max-w-3xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
         {!isPro ? (
           <div className="rounded-3xl border border-accent/40 bg-card p-10 text-center">
             <Lock className="mx-auto h-8 w-8 text-accent" />
@@ -136,7 +165,48 @@ function CoachPage() {
             </Link>
           </div>
         ) : (
-          <div className="flex flex-col rounded-3xl border border-border bg-card" style={{ height: "70vh" }}>
+          <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
+            {/* Chat list */}
+            <aside className="rounded-3xl border border-border bg-card p-3">
+              <button
+                onClick={() => void openChat(null)}
+                className="mb-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-primary px-4 py-2 text-xs font-bold text-primary-foreground"
+              >
+                <Plus className="h-3.5 w-3.5" /> {L("New chat", "Новый чат")}
+              </button>
+              <div className="max-h-[26vh] space-y-1 overflow-y-auto lg:max-h-[58vh]">
+                {chats.length === 0 && (
+                  <p className="px-2 py-3 text-xs text-muted-foreground">
+                    {L("No conversations yet.", "Пока нет диалогов.")}
+                  </p>
+                )}
+                {chats.map((c) => (
+                  <div
+                    key={c.id}
+                    className={`flex items-center gap-1 rounded-xl px-2 py-2 text-xs ${
+                      c.id === chatId ? "bg-secondary" : "hover:bg-secondary/60"
+                    }`}
+                  >
+                    <button
+                      onClick={() => void openChat(c.id)}
+                      className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                    >
+                      <MessageSquare className="h-3.5 w-3.5 shrink-0 text-accent" />
+                      <span className="truncate font-medium">{c.title}</span>
+                    </button>
+                    <button
+                      onClick={() => void deleteChat(c.id)}
+                      aria-label={L("Delete chat", "Удалить чат")}
+                      className="shrink-0 rounded-md p-1 text-muted-foreground hover:text-destructive"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </aside>
+
+            <div className="flex flex-col rounded-3xl border border-border bg-card" style={{ height: "70vh" }}>
             <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-6">
               {messages.length === 0 && (
                 <div className="grid h-full place-items-center text-center">
@@ -215,6 +285,7 @@ function CoachPage() {
                 <Send className="h-4 w-4" />
               </button>
             </form>
+            </div>
           </div>
         )}
       </div>

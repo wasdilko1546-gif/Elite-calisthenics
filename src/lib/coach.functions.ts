@@ -11,6 +11,7 @@ const MessageSchema = z.object({
 });
 const Input = z.object({
   messages: z.array(MessageSchema).min(1),
+  chatId: z.string().uuid().nullable().optional(),
 });
 
 const SYSTEM_EN = `You are an elite calisthenics coach for pull-up bars and parallel bars.
@@ -82,16 +83,32 @@ export const askCoach = createServerFn({ method: "POST" })
       throw new Error("The coach could not produce an answer. Please rephrase or shorten your question.");
     }
 
-    // Persist to ai_messages (best-effort)
+    // Persist to the conversation (best-effort)
+    let chatId = data.chatId ?? null;
     try {
       const last = recent[recent.length - 1];
+      if (!chatId) {
+        const title = (last?.content ?? "New chat").replace(/\s+/g, " ").trim().slice(0, 60) || "New chat";
+        const { data: chat } = await context.supabase
+          .from("ai_chats" as any)
+          .insert({ user_id: context.userId, title })
+          .select("id")
+          .single();
+        chatId = (chat as any)?.id ?? null;
+      } else {
+        await context.supabase
+          .from("ai_chats" as any)
+          .update({ updated_at: new Date().toISOString() })
+          .eq("id", chatId)
+          .eq("user_id", context.userId);
+      }
       await context.supabase.from("ai_messages" as any).insert([
-        { user_id: context.userId, role: "user", content: last?.content ?? "" },
-        { user_id: context.userId, role: "assistant", content: reply },
+        { user_id: context.userId, role: "user", content: last?.content ?? "", chat_id: chatId },
+        { user_id: context.userId, role: "assistant", content: reply, chat_id: chatId },
       ]);
     } catch {
       /* ignore */
     }
 
-    return { reply, truncated };
+    return { reply, truncated, chatId };
   });
