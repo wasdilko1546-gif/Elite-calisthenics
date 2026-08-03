@@ -72,7 +72,26 @@ export function Pricing() {
             <span className="text-gradient">{t("price.title")}</span>
           </h2>
           <p className="mt-5 text-base text-muted-foreground">{t("price.lead")}</p>
+
+          <div className="mt-8 inline-flex rounded-full border border-border bg-card p-1">
+            {(["USD", "UZS"] as const).map((c) => (
+              <button
+                key={c}
+                onClick={() => setCurrency(c)}
+                aria-pressed={currency === c}
+                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
+                  currency === c
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {c === "USD" ? "$ USD" : "UZS"}
+              </button>
+            ))}
+          </div>
         </div>
+
+
 
         <div className="mt-16 grid gap-6 lg:grid-cols-3 lg:items-stretch">
           {plans.map((plan, i) => (
