@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useI18n } from "@/i18n/i18n";
+import { formatPrice, type Currency } from "@/lib/plans";
 
 export function Pricing() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const [currency, setCurrency] = useState<Currency>(lang === "ru" ? "UZS" : "USD");
   const plans = [
     {
       slug: "starter",
@@ -24,7 +27,7 @@ export function Pricing() {
     {
       slug: "pro",
       name: t("price.pro"),
-      price: "$4.99",
+      price: formatPrice(4.99, currency),
       period: t("price.month"),
       desc: t("price.pro.d"),
       features: [
@@ -41,7 +44,7 @@ export function Pricing() {
     {
       slug: "elite",
       name: t("price.elite"),
-      price: "$12.99",
+      price: formatPrice(12.99, currency),
       period: t("price.month"),
       desc: t("price.elite.d"),
       features: [
@@ -55,6 +58,7 @@ export function Pricing() {
       highlight: false,
     },
   ];
+
 
 
   return (
