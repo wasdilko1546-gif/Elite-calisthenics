@@ -4,6 +4,7 @@ import { Trophy, Coins, Medal } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { useI18n } from "@/i18n/i18n";
+import { titleFor, titleName } from "@/lib/titles";
 
 export const Route = createFileRoute("/_authenticated/leaderboard")({
   head: () => ({
@@ -90,6 +91,11 @@ function LeaderboardPage() {
                   <p className="mt-1 truncate text-sm font-bold">
                     {r.display_name ?? L("Athlete", "Атлет")}
                   </p>
+                  <p className="mt-1">
+                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${titleFor(r.calists_balance).className}`}>
+                      {titleName(titleFor(r.calists_balance), lang)}
+                    </span>
+                  </p>
                   <p className="mt-1 flex items-center justify-center gap-1 text-base font-bold text-accent">
                     <Coins className="h-3.5 w-3.5" />
                     {r.calists_balance}
@@ -105,6 +111,7 @@ function LeaderboardPage() {
                 <tr>
                   <th className="px-4 py-3 text-left">#</th>
                   <th className="px-4 py-3 text-left">{L("Athlete", "Атлет")}</th>
+                  <th className="px-4 py-3 text-left">{L("Title", "Титул")}</th>
                   <th className="px-4 py-3 text-left">{L("Plan", "Тариф")}</th>
                   <th className="px-4 py-3 text-right">Calists</th>
                 </tr>
@@ -112,14 +119,14 @@ function LeaderboardPage() {
               <tbody>
                 {loading && (
                   <tr>
-                    <td colSpan={4} className="px-4 py-8 text-center text-muted-foreground">
+                    <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">
                       {L("Loading…", "Загрузка…")}
                     </td>
                   </tr>
                 )}
                 {!loading && rows.length === 0 && (
                   <tr>
-                    <td colSpan={4} className="px-4 py-8 text-center text-muted-foreground">
+                    <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">
                       {L("No athletes yet — be the first.", "Атлетов пока нет — стань первым.")}
                     </td>
                   </tr>
@@ -139,6 +146,11 @@ function LeaderboardPage() {
                           {L("you", "ты")}
                         </span>
                       )}
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${titleFor(r.calists_balance).className}`}>
+                        {titleName(titleFor(r.calists_balance), lang)}
+                      </span>
                     </td>
                     <td className="px-4 py-3">
                       <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
