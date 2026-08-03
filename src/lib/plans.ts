@@ -14,6 +14,21 @@ export const CALISTS_PLANS = {
 export type PlanTier = "starter" | "pro" | "elite";
 export type BillingPeriod = "1m" | "6m" | "12m";
 
+/** Fixed display rate used for UZS pricing (payments are charged in UZS via Click). */
+export const UZS_PER_USD = 12_600;
+export type Currency = "USD" | "UZS";
+
+/** Round to the nearest 1 000 so UZS prices look like real prices. */
+export function usdToUzs(usd: number) {
+  return Math.round((usd * UZS_PER_USD) / 1000) * 1000;
+}
+
+export function formatPrice(usd: number, currency: Currency) {
+  if (currency === "USD") return `$${usd.toFixed(2)}`;
+  return `${usdToUzs(usd).toLocaleString("ru-RU")} UZS`;
+}
+
+
 export const ELITE_CONTACT = {
   telegram: "schwarzenegger5",
   telegramUrl: "https://t.me/schwarzenegger5",

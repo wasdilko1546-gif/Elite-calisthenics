@@ -28,7 +28,7 @@ export function PageHeader({
         className="absolute inset-0 -z-10"
         style={{ background: "var(--gradient-hero)", opacity: 0.5 }}
       />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="page-enter mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {eyebrow && (
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
             {eyebrow}
@@ -43,6 +43,7 @@ export function PageHeader({
           </p>
         )}
       </div>
+
     </header>
   );
 }

@@ -604,7 +604,7 @@ function SeasonsTab() {
 
 /* ---------- PLAN ---------- */
 
-import { CALISTS_PLANS as _P, ELITE_CONTACT, type BillingPeriod } from "@/lib/plans";
+import { CALISTS_PLANS as _P, ELITE_CONTACT, usdToUzs, type BillingPeriod } from "@/lib/plans";
 
 function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () => void }) {
   const { lang } = useI18n();
@@ -782,7 +782,8 @@ function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () 
                     {cfg.calists.toLocaleString()}
                   </div>
                   <div className="text-[11px] text-muted-foreground">
-                    {L("for", "за")} {cfg.days} {L("days", "дней")} · ${cfg.usd}
+                    {L("for", "за")} {cfg.days} {L("days", "дней")} · ${cfg.usd} ·{" "}
+                    {usdToUzs(cfg.usd).toLocaleString("ru-RU")} UZS
                   </div>
                 </div>
               ) : (

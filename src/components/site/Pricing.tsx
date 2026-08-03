@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useI18n } from "@/i18n/i18n";
+import { formatPrice, type Currency } from "@/lib/plans";
 
 export function Pricing() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const [currency, setCurrency] = useState<Currency>(lang === "ru" ? "UZS" : "USD");
   const plans = [
     {
       slug: "starter",
@@ -24,7 +27,7 @@ export function Pricing() {
     {
       slug: "pro",
       name: t("price.pro"),
-      price: "$4.99",
+      price: formatPrice(4.99, currency),
       period: t("price.month"),
       desc: t("price.pro.d"),
       features: [
@@ -41,7 +44,7 @@ export function Pricing() {
     {
       slug: "elite",
       name: t("price.elite"),
-      price: "$12.99",
+      price: formatPrice(12.99, currency),
       period: t("price.month"),
       desc: t("price.elite.d"),
       features: [
@@ -57,6 +60,7 @@ export function Pricing() {
   ];
 
 
+
   return (
     <section id="pricing" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -68,7 +72,26 @@ export function Pricing() {
             <span className="text-gradient">{t("price.title")}</span>
           </h2>
           <p className="mt-5 text-base text-muted-foreground">{t("price.lead")}</p>
+
+          <div className="mt-8 inline-flex rounded-full border border-border bg-card p-1">
+            {(["USD", "UZS"] as const).map((c) => (
+              <button
+                key={c}
+                onClick={() => setCurrency(c)}
+                aria-pressed={currency === c}
+                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
+                  currency === c
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {c === "USD" ? "$ USD" : "UZS"}
+              </button>
+            ))}
+          </div>
         </div>
+
+
 
         <div className="mt-16 grid gap-6 lg:grid-cols-3 lg:items-stretch">
           {plans.map((plan, i) => (
