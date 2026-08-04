@@ -112,6 +112,51 @@ export type Database = {
           },
         ]
       }
+      duels: {
+        Row: {
+          accepted_at: string | null
+          challenger_id: string
+          created_at: string
+          days: number
+          ends_at: string | null
+          exercise_slug: string
+          id: string
+          opponent_id: string
+          stake_calists: number
+          status: string
+          target_reps: number
+          winner_id: string | null
+        }
+        Insert: {
+          accepted_at?: string | null
+          challenger_id: string
+          created_at?: string
+          days?: number
+          ends_at?: string | null
+          exercise_slug: string
+          id?: string
+          opponent_id: string
+          stake_calists?: number
+          status?: string
+          target_reps?: number
+          winner_id?: string | null
+        }
+        Update: {
+          accepted_at?: string | null
+          challenger_id?: string
+          created_at?: string
+          days?: number
+          ends_at?: string | null
+          exercise_slug?: string
+          id?: string
+          opponent_id?: string
+          stake_calists?: number
+          status?: string
+          target_reps?: number
+          winner_id?: string | null
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount_usd: number
@@ -515,6 +560,7 @@ export type Database = {
           calists_awarded: number
         }[]
       }
+      claim_season_reward: { Args: { _season_id: string }; Returns: number }
       claim_share_reward: {
         Args: never
         Returns: {
@@ -524,6 +570,14 @@ export type Database = {
       }
       complete_workout: { Args: { _workout_id: string }; Returns: number }
       current_effective_plan: { Args: never; Returns: string }
+      duel_scores: {
+        Args: { _duel_id: string }
+        Returns: {
+          challenger_score: number
+          opponent_score: number
+        }[]
+      }
+      finish_duel: { Args: { _duel_id: string }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
