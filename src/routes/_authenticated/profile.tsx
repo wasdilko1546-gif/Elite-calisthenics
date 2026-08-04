@@ -109,6 +109,52 @@ function ProfilePage() {
           ))}
         </div>
 
+        {/* TITLES */}
+        <div className="rounded-3xl border border-border bg-card p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-lg font-bold">{L("Your titles", "Ваши титулы")}</h2>
+            <span className={`rounded-full border px-3 py-1 text-xs font-bold ${titleFor(balance).className}`}>
+              {titleName(titleFor(balance), lang)}
+            </span>
+          </div>
+          {nextTitle(balance) && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              {L("Next rank", "Следующий ранг")}: <strong className="text-foreground">{titleName(nextTitle(balance)!, lang)}</strong>{" "}
+              — {fmtNum(balance)} / {fmtNum(nextTitle(balance)!.min)} Calists
+            </p>
+          )}
+
+          <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {L("Strength titles", "Силовые титулы")}
+          </p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {strength.map((s) => (
+              <div
+                key={s.title.id}
+                className={`rounded-2xl border p-3 ${s.earned ? "border-accent/40 bg-card" : "border-border bg-card/40"}`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className={`rounded-full border px-2 py-0.5 text-[11px] font-bold ${s.earned ? s.title.className : "border-border text-muted-foreground/60"}`}>
+                    {strengthTitleName(s.title, lang)}
+                  </span>
+                  <span className="shrink-0 text-[11px] font-mono text-muted-foreground">
+                    {s.best} / {s.title.target} {lang === "ru" ? s.title.unitRu : s.title.unitEn}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-[11px] text-muted-foreground">{strengthRequirement(s.title, lang)}</p>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary">
+                  <div
+                    className={`h-full rounded-full ${s.earned ? "bg-gradient-accent" : "bg-gradient-primary"}`}
+                    style={{ width: `${Math.min(100, (s.best / s.title.target) * 100)}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+
+
         <div className="rounded-3xl border border-border bg-card p-6">
           <div className="flex items-center gap-3">
             <div className="grid h-12 w-12 place-items-center rounded-full bg-gradient-primary">
