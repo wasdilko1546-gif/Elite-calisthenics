@@ -440,6 +440,7 @@ function SeasonsTab() {
 
   const load = async () => {
     const { data: u } = await supabase.auth.getUser();
+    if (u.user) await supabase.rpc("sync_season_progress" as any);
     const { data: s } = await supabase.from("seasons").select("*").order("starts_at", { ascending: false });
     setSeasons(s ?? []);
     const { data: defs } = await supabase.from("achievements" as any).select("*").order("calists_reward", { ascending: true });
@@ -458,14 +459,8 @@ function SeasonsTab() {
   useEffect(() => { load(); }, []);
 
   const claim = async (seasonId: string, reward: number) => {
-    const { data: u } = await supabase.auth.getUser();
-    if (!u.user) return;
-    const { error: pe } = await supabase.from("season_progress").update({ reward_claimed: true }).eq("user_id", u.user.id).eq("season_id", seasonId);
-    if (pe) return toast.error(pe.message);
-    const { data: prof } = await supabase.from("profiles").select("calists_balance").eq("user_id", u.user.id).maybeSingle();
-    if (prof) {
-      await supabase.from("profiles").update({ calists_balance: (prof.calists_balance ?? 0) + reward }).eq("user_id", u.user.id);
-    }
+    const { error } = await supabase.rpc("claim_season_reward" as any, { _season_id: seasonId });
+    if (error) return toast.error(error.message);
     toast.success(L(`Claimed +${reward} Calists!`, `Получено +${reward} Calists!`));
     load();
   };
@@ -492,8 +487,15 @@ function SeasonsTab() {
     <div className="space-y-8">
       {/* SEASONS */}
       <div>
-        <h2 className="text-lg font-bold">{L("Seasons", "Сезоны")}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{L("Earn points (1 per rep). Hit the goal — claim Calists.", "Зарабатывай очки (1 за повторение). Дойди до цели — забери Calists.")}</p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-bold">{L("Seasons", "Сезоны")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{L("Earn points (1 per rep). Hit the goal — claim Calists.", "Зарабатывай очки (1 за повторение). Дойди до цели — забери Calists.")}</p>
+          </div>
+          <button onClick={load} className="rounded-full border border-border-strong px-3 py-1.5 text-xs font-semibold hover:bg-secondary">
+            {L("Refresh points", "Обновить очки")}
+          </button>
+        </div>
         <div className="mt-4 space-y-3">
           {seasons.map((s) => {
             const p = progress[s.id];
@@ -501,16 +503,23 @@ function SeasonsTab() {
             const pct = Math.min(100, Math.round((pts / s.point_goal) * 100));
             const done = pts >= s.point_goal;
             const claimed = p?.reward_claimed;
-            const active = new Date(s.ends_at) > new Date();
+            const now = new Date();
+            const active = new Date(s.starts_at) <= now && new Date(s.ends_at) > now;
+            const upcoming = new Date(s.starts_at) > now;
             return (
               <div key={s.id} className="rounded-2xl border border-border bg-card p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-bold">{s.name}</h3>
+                      <h3 className="font-bold">{lang === "ru" ? (s.name_ru ?? s.name) : s.name}</h3>
                       {active && <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent">{L("LIVE", "ИДЁТ")}</span>}
+                      {upcoming && <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold text-muted-foreground">{L("SOON", "СКОРО")}</span>}
+                      {!active && !upcoming && <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold text-muted-foreground">{L("ENDED", "ЗАВЕРШЁН")}</span>}
                     </div>
-                    <p className="mt-1 text-xs text-muted-foreground">{s.description}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{lang === "ru" ? (s.description_ru ?? s.description) : s.description}</p>
+                    <p className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">
+                      {new Date(s.starts_at).toISOString().slice(0, 10)} — {new Date(s.ends_at).toISOString().slice(0, 10)}
+                    </p>
                   </div>
                   <div className="text-right">
                     <div className="flex items-center gap-1 text-sm font-bold text-accent"><Coins className="h-3.5 w-3.5" />{s.reward_calists}</div>
