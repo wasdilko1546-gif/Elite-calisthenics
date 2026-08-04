@@ -373,9 +373,11 @@ export type Database = {
         Row: {
           created_at: string
           description: string | null
+          description_ru: string | null
           ends_at: string
           id: string
           name: string
+          name_ru: string | null
           point_goal: number
           reward_calists: number
           starts_at: string
@@ -383,9 +385,11 @@ export type Database = {
         Insert: {
           created_at?: string
           description?: string | null
+          description_ru?: string | null
           ends_at: string
           id?: string
           name: string
+          name_ru?: string | null
           point_goal?: number
           reward_calists?: number
           starts_at: string
@@ -393,9 +397,11 @@ export type Database = {
         Update: {
           created_at?: string
           description?: string | null
+          description_ru?: string | null
           ends_at?: string
           id?: string
           name?: string
+          name_ru?: string | null
           point_goal?: number
           reward_calists?: number
           starts_at?: string
@@ -641,6 +647,13 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      sync_season_progress: {
+        Args: never
+        Returns: {
+          points: number
+          season_id: string
+        }[]
       }
       upgrade_plan_with_calists: {
         Args: { _cost: number; _days: number; _plan: string }
