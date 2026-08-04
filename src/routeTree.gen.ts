@@ -13,7 +13,6 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RecoveryRouteImport } from './routes/recovery'
-import { Route as ProgramsRouteImport } from './routes/programs'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as LevelTestRouteImport } from './routes/level-test'
 import { Route as GuidesRouteImport } from './routes/guides'
@@ -25,6 +24,7 @@ import { Route as ChallengesRouteImport } from './routes/challenges'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProgramsIndexRouteImport } from './routes/programs.index'
 import { Route as ProgramsSlugRouteImport } from './routes/programs.$slug'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as AuthenticatedRecordsRouteImport } from './routes/_authenticated/records'
@@ -53,11 +53,6 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const RecoveryRoute = RecoveryRouteImport.update({
   id: '/recovery',
   path: '/recovery',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProgramsRoute = ProgramsRouteImport.update({
-  id: '/programs',
-  path: '/programs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -114,10 +109,15 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProgramsIndexRoute = ProgramsIndexRouteImport.update({
+  id: '/programs/',
+  path: '/programs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgramsSlugRoute = ProgramsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ProgramsRoute,
+  id: '/programs/$slug',
+  path: '/programs/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const GuidesSlugRoute = GuidesSlugRouteImport.update({
   id: '/$slug',
@@ -173,7 +173,6 @@ export interface FileRoutesByFullPath {
   '/guides': typeof GuidesRouteWithChildren
   '/level-test': typeof LevelTestRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/programs': typeof ProgramsRouteWithChildren
   '/recovery': typeof RecoveryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -187,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/records': typeof AuthenticatedRecordsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
+  '/programs/': typeof ProgramsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -199,7 +199,6 @@ export interface FileRoutesByTo {
   '/guides': typeof GuidesRouteWithChildren
   '/level-test': typeof LevelTestRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/programs': typeof ProgramsRouteWithChildren
   '/recovery': typeof RecoveryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -213,6 +212,7 @@ export interface FileRoutesByTo {
   '/records': typeof AuthenticatedRecordsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
+  '/programs': typeof ProgramsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -227,7 +227,6 @@ export interface FileRoutesById {
   '/guides': typeof GuidesRouteWithChildren
   '/level-test': typeof LevelTestRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/programs': typeof ProgramsRouteWithChildren
   '/recovery': typeof RecoveryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -241,6 +240,7 @@ export interface FileRoutesById {
   '/_authenticated/records': typeof AuthenticatedRecordsRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
+  '/programs/': typeof ProgramsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -255,7 +255,6 @@ export interface FileRouteTypes {
     | '/guides'
     | '/level-test'
     | '/privacy-policy'
-    | '/programs'
     | '/recovery'
     | '/reset-password'
     | '/sitemap.xml'
@@ -269,6 +268,7 @@ export interface FileRouteTypes {
     | '/records'
     | '/guides/$slug'
     | '/programs/$slug'
+    | '/programs/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -281,7 +281,6 @@ export interface FileRouteTypes {
     | '/guides'
     | '/level-test'
     | '/privacy-policy'
-    | '/programs'
     | '/recovery'
     | '/reset-password'
     | '/sitemap.xml'
@@ -295,6 +294,7 @@ export interface FileRouteTypes {
     | '/records'
     | '/guides/$slug'
     | '/programs/$slug'
+    | '/programs'
   id:
     | '__root__'
     | '/'
@@ -308,7 +308,6 @@ export interface FileRouteTypes {
     | '/guides'
     | '/level-test'
     | '/privacy-policy'
-    | '/programs'
     | '/recovery'
     | '/reset-password'
     | '/sitemap.xml'
@@ -322,6 +321,7 @@ export interface FileRouteTypes {
     | '/_authenticated/records'
     | '/guides/$slug'
     | '/programs/$slug'
+    | '/programs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -336,11 +336,12 @@ export interface RootRouteChildren {
   GuidesRoute: typeof GuidesRouteWithChildren
   LevelTestRoute: typeof LevelTestRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  ProgramsRoute: typeof ProgramsRouteWithChildren
   RecoveryRoute: typeof RecoveryRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  ProgramsSlugRoute: typeof ProgramsSlugRoute
+  ProgramsIndexRoute: typeof ProgramsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -371,13 +372,6 @@ declare module '@tanstack/react-router' {
       path: '/recovery'
       fullPath: '/recovery'
       preLoaderRoute: typeof RecoveryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/programs': {
-      id: '/programs'
-      path: '/programs'
-      fullPath: '/programs'
-      preLoaderRoute: typeof ProgramsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -457,12 +451,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/programs/': {
+      id: '/programs/'
+      path: '/programs'
+      fullPath: '/programs/'
+      preLoaderRoute: typeof ProgramsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/programs/$slug': {
       id: '/programs/$slug'
-      path: '/$slug'
+      path: '/programs/$slug'
       fullPath: '/programs/$slug'
       preLoaderRoute: typeof ProgramsSlugRouteImport
-      parentRoute: typeof ProgramsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/guides/$slug': {
       id: '/guides/$slug'
@@ -557,18 +558,6 @@ const GuidesRouteChildren: GuidesRouteChildren = {
 const GuidesRouteWithChildren =
   GuidesRoute._addFileChildren(GuidesRouteChildren)
 
-interface ProgramsRouteChildren {
-  ProgramsSlugRoute: typeof ProgramsSlugRoute
-}
-
-const ProgramsRouteChildren: ProgramsRouteChildren = {
-  ProgramsSlugRoute: ProgramsSlugRoute,
-}
-
-const ProgramsRouteWithChildren = ProgramsRoute._addFileChildren(
-  ProgramsRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -581,11 +570,12 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesRoute: GuidesRouteWithChildren,
   LevelTestRoute: LevelTestRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
-  ProgramsRoute: ProgramsRouteWithChildren,
   RecoveryRoute: RecoveryRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  ProgramsSlugRoute: ProgramsSlugRoute,
+  ProgramsIndexRoute: ProgramsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
