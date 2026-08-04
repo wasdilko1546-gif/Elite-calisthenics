@@ -112,6 +112,51 @@ export type Database = {
           },
         ]
       }
+      duels: {
+        Row: {
+          accepted_at: string | null
+          challenger_id: string
+          created_at: string
+          days: number
+          ends_at: string | null
+          exercise_slug: string
+          id: string
+          opponent_id: string
+          stake_calists: number
+          status: string
+          target_reps: number
+          winner_id: string | null
+        }
+        Insert: {
+          accepted_at?: string | null
+          challenger_id: string
+          created_at?: string
+          days?: number
+          ends_at?: string | null
+          exercise_slug: string
+          id?: string
+          opponent_id: string
+          stake_calists?: number
+          status?: string
+          target_reps?: number
+          winner_id?: string | null
+        }
+        Update: {
+          accepted_at?: string | null
+          challenger_id?: string
+          created_at?: string
+          days?: number
+          ends_at?: string | null
+          exercise_slug?: string
+          id?: string
+          opponent_id?: string
+          stake_calists?: number
+          status?: string
+          target_reps?: number
+          winner_id?: string | null
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount_usd: number
@@ -328,9 +373,11 @@ export type Database = {
         Row: {
           created_at: string
           description: string | null
+          description_ru: string | null
           ends_at: string
           id: string
           name: string
+          name_ru: string | null
           point_goal: number
           reward_calists: number
           starts_at: string
@@ -338,9 +385,11 @@ export type Database = {
         Insert: {
           created_at?: string
           description?: string | null
+          description_ru?: string | null
           ends_at: string
           id?: string
           name: string
+          name_ru?: string | null
           point_goal?: number
           reward_calists?: number
           starts_at: string
@@ -348,9 +397,11 @@ export type Database = {
         Update: {
           created_at?: string
           description?: string | null
+          description_ru?: string | null
           ends_at?: string
           id?: string
           name?: string
+          name_ru?: string | null
           point_goal?: number
           reward_calists?: number
           starts_at?: string
@@ -515,6 +566,7 @@ export type Database = {
           calists_awarded: number
         }[]
       }
+      claim_season_reward: { Args: { _season_id: string }; Returns: number }
       claim_share_reward: {
         Args: never
         Returns: {
@@ -524,6 +576,14 @@ export type Database = {
       }
       complete_workout: { Args: { _workout_id: string }; Returns: number }
       current_effective_plan: { Args: never; Returns: string }
+      duel_scores: {
+        Args: { _duel_id: string }
+        Returns: {
+          challenger_score: number
+          opponent_score: number
+        }[]
+      }
+      finish_duel: { Args: { _duel_id: string }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -587,6 +647,13 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      sync_season_progress: {
+        Args: never
+        Returns: {
+          points: number
+          season_id: string
+        }[]
       }
       upgrade_plan_with_calists: {
         Args: { _cost: number; _days: number; _plan: string }

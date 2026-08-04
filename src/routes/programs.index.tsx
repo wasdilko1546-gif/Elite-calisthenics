@@ -7,7 +7,7 @@ import { programs } from "@/data/training";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
 
-export const Route = createFileRoute("/programs")({
+export const Route = createFileRoute("/programs/")({
   head: () => ({
     meta: [
       { title: "Training Programs — Calisthenics Pro" },
