@@ -4,6 +4,7 @@ import { LogOut, Save, User as UserIcon, Coins, Trophy, Dumbbell } from "lucide-
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
+import { titleFor, titleName, nextTitle, strengthProgress, strengthTitleName, strengthRequirement, fmtNum, type StrengthProgress } from "@/lib/titles";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/profile")({
@@ -27,6 +28,7 @@ function ProfilePage() {
   const [plan, setPlan] = useState("starter");
   const [balance, setBalance] = useState(0);
   const [stats, setStats] = useState({ workouts: 0, reps: 0, achievements: 0 });
+  const [strength, setStrength] = useState<StrengthProgress[]>([]);
   const [saving, setSaving] = useState(false);
 
   const load = async () => {
@@ -51,6 +53,11 @@ function ProfilePage() {
       reps: (s.data ?? []).reduce((acc: number, row: any) => acc + (row.reps ?? 0), 0),
       achievements: a.count ?? 0,
     });
+    const { data: allSets } = await supabase
+      .from("workout_sets")
+      .select("exercise_slug,reps")
+      .eq("user_id", u.user.id);
+    setStrength(strengthProgress((allSets ?? []) as any[]));
   };
 
   useEffect(() => { load(); }, []);
