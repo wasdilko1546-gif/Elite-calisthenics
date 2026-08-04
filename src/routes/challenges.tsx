@@ -4,7 +4,8 @@ import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { useI18n } from "@/i18n/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { Trophy, Zap, Users, Target, CheckCircle2, Crown } from "lucide-react";
-import { TITLES, titleFor, titleName, nextTitle } from "@/lib/titles";
+import { TITLES, titleFor, titleName, nextTitle, fmtNum } from "@/lib/titles";
+import { DuelsSection } from "@/components/site/DuelsSection";
 
 export const Route = createFileRoute("/challenges")({
   head: () => ({
@@ -167,7 +168,7 @@ function ChallengesPage() {
                   {L("Balance", "Баланс")}
                 </p>
                 <p className="mt-1 text-xl font-bold text-accent">
-                  {(myCalists ?? 0).toLocaleString()} Calists
+                  {fmtNum(myCalists ?? 0)} Calists
                 </p>
               </div>
             </div>
@@ -178,7 +179,7 @@ function ChallengesPage() {
                     {L("Next title", "Следующий титул")}: <strong className="text-foreground">{titleName(upcoming, lang)}</strong>
                   </span>
                   <span>
-                    {(myCalists ?? 0).toLocaleString()} / {upcoming.min.toLocaleString()}
+                    {fmtNum(myCalists ?? 0)} / {fmtNum(upcoming.min)}
                   </span>
                 </div>
                 <div className="mt-2 h-2 overflow-hidden rounded-full bg-secondary">
@@ -238,7 +239,7 @@ function ChallengesPage() {
                       />
                     </div>
                     <p className="mt-2 text-xs text-muted-foreground">
-                      {value.toLocaleString()} / {c.target.toLocaleString()}{" "}
+                      {fmtNum(value)} / {fmtNum(c.target)}{" "}
                       {L(c.unitEn, c.unitRu)}
                       {done && (
                         <span className="ml-2 font-bold text-accent">
@@ -258,6 +259,8 @@ function ChallengesPage() {
             )}
           </p>
         </section>
+
+        <DuelsSection />
 
         <section>
           <div className="flex items-end justify-between">
@@ -290,7 +293,7 @@ function ChallengesPage() {
                       </span>
                     </span>
                   </div>
-                  <span className="shrink-0 font-bold text-accent">{r.total.toLocaleString()} Calists</span>
+                  <span className="shrink-0 font-bold text-accent">{fmtNum(r.total)} Calists</span>
                 </li>
               );
             })}
