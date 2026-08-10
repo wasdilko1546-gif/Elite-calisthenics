@@ -614,11 +614,14 @@ function SeasonsTab() {
 /* ---------- PLAN ---------- */
 
 import { CALISTS_PLANS as _P, ELITE_CONTACT, usdToUzs, type BillingPeriod } from "@/lib/plans";
+import { fmtNum } from "@/lib/titles";
+import { CheckoutDialog } from "@/components/site/CheckoutDialog";
 
 function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () => void }) {
   const { lang } = useI18n();
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const [period, setPeriod] = useState<BillingPeriod>("1m");
+  const [checkout, setCheckout] = useState<"pro" | "elite" | null>(null);
 
   const isEliteActive =
     profile?.plan === "elite" &&
