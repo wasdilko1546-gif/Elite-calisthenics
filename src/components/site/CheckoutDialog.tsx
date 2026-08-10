@@ -76,9 +76,12 @@ export function CheckoutDialog({
       toast.error(L("Please sign in first.", "Сначала войдите в аккаунт."));
       return;
     }
+    const id = crypto.randomUUID();
     const { data, error } = await supabase
       .from("payments")
       .insert({
+        id,
+        merchant_trans_id: id,
         user_id: auth.user.id,
         plan,
         period,
@@ -93,7 +96,6 @@ export function CheckoutDialog({
       toast.error(error?.message ?? L("Could not create the order.", "Не удалось создать заказ."));
       return;
     }
-    await supabase.from("payments").update({ merchant_trans_id: data.id }).eq("id", data.id);
     setOrderId(data.id);
     setPayUrl(
       buildClickPayUrl({
