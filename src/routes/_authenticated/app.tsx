@@ -844,6 +844,15 @@ function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () 
           "Получай Calists за тренировки (1 повт = 1 Calist, минимум 10 за сессию), награды сезонов и репосты. Пробный период — 7 дней Pro бесплатно.",
         )}
       </div>
+
+      {checkout && (
+        <CheckoutDialog
+          open
+          onOpenChange={(v) => !v && setCheckout(null)}
+          plan={checkout}
+          period={period}
+        />
+      )}
     </div>
   );
 }
