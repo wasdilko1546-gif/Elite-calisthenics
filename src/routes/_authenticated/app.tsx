@@ -614,11 +614,14 @@ function SeasonsTab() {
 /* ---------- PLAN ---------- */
 
 import { CALISTS_PLANS as _P, ELITE_CONTACT, usdToUzs, type BillingPeriod } from "@/lib/plans";
+import { fmtNum } from "@/lib/titles";
+import { CheckoutDialog } from "@/components/site/CheckoutDialog";
 
 function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () => void }) {
   const { lang } = useI18n();
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const [period, setPeriod] = useState<BillingPeriod>("1m");
+  const [checkout, setCheckout] = useState<"pro" | "elite" | null>(null);
 
   const isEliteActive =
     profile?.plan === "elite" &&
@@ -811,15 +814,23 @@ function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () 
                   {L("Current plan", "Текущий")}
                 </div>
               ) : p.id === "starter" ? null : (
-                <button
-                  disabled={!canAfford}
-                  onClick={() => purchase(p.id as "pro" | "elite")}
-                  className="mt-5 w-full rounded-full bg-gradient-primary px-4 py-2.5 text-xs font-bold text-primary-foreground disabled:opacity-40"
-                >
-                  {canAfford
-                    ? L(`Unlock for ${cfg!.calists.toLocaleString()} Calists`, `Открыть за ${cfg!.calists.toLocaleString()} Calists`)
-                    : L("Not enough Calists", "Недостаточно Calists")}
-                </button>
+                <div className="mt-5 space-y-2">
+                  <button
+                    onClick={() => setCheckout(p.id as "pro" | "elite")}
+                    className="w-full rounded-full bg-gradient-primary px-4 py-2.5 text-xs font-bold text-primary-foreground"
+                  >
+                    {L(`Pay ${fmtNum(usdToUzs(cfg!.usd))} UZS via Click`, `Оплатить ${fmtNum(usdToUzs(cfg!.usd))} UZS через Click`)}
+                  </button>
+                  <button
+                    disabled={!canAfford}
+                    onClick={() => purchase(p.id as "pro" | "elite")}
+                    className="w-full rounded-full border border-border-strong px-4 py-2.5 text-xs font-semibold hover:bg-secondary disabled:opacity-40"
+                  >
+                    {canAfford
+                      ? L(`Unlock for ${fmtNum(cfg!.calists)} Calists`, `Открыть за ${fmtNum(cfg!.calists)} Calists`)
+                      : L("Not enough Calists", "Недостаточно Calists")}
+                  </button>
+                </div>
               )}
             </div>
           );
@@ -833,6 +844,15 @@ function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () 
           "Получай Calists за тренировки (1 повт = 1 Calist, минимум 10 за сессию), награды сезонов и репосты. Пробный период — 7 дней Pro бесплатно.",
         )}
       </div>
+
+      {checkout && (
+        <CheckoutDialog
+          open
+          onOpenChange={(v) => !v && setCheckout(null)}
+          plan={checkout}
+          period={period}
+        />
+      )}
     </div>
   );
 }
