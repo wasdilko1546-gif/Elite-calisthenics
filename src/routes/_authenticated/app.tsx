@@ -811,15 +811,23 @@ function PlanTab({ profile, onChange }: { profile: Profile | null; onChange: () 
                   {L("Current plan", "Текущий")}
                 </div>
               ) : p.id === "starter" ? null : (
-                <button
-                  disabled={!canAfford}
-                  onClick={() => purchase(p.id as "pro" | "elite")}
-                  className="mt-5 w-full rounded-full bg-gradient-primary px-4 py-2.5 text-xs font-bold text-primary-foreground disabled:opacity-40"
-                >
-                  {canAfford
-                    ? L(`Unlock for ${cfg!.calists.toLocaleString()} Calists`, `Открыть за ${cfg!.calists.toLocaleString()} Calists`)
-                    : L("Not enough Calists", "Недостаточно Calists")}
-                </button>
+                <div className="mt-5 space-y-2">
+                  <button
+                    onClick={() => setCheckout(p.id as "pro" | "elite")}
+                    className="w-full rounded-full bg-gradient-primary px-4 py-2.5 text-xs font-bold text-primary-foreground"
+                  >
+                    {L(`Pay ${fmtNum(usdToUzs(cfg!.usd))} UZS via Click`, `Оплатить ${fmtNum(usdToUzs(cfg!.usd))} UZS через Click`)}
+                  </button>
+                  <button
+                    disabled={!canAfford}
+                    onClick={() => purchase(p.id as "pro" | "elite")}
+                    className="w-full rounded-full border border-border-strong px-4 py-2.5 text-xs font-semibold hover:bg-secondary disabled:opacity-40"
+                  >
+                    {canAfford
+                      ? L(`Unlock for ${fmtNum(cfg!.calists)} Calists`, `Открыть за ${fmtNum(cfg!.calists)} Calists`)
+                      : L("Not enough Calists", "Недостаточно Calists")}
+                  </button>
+                </div>
               )}
             </div>
           );

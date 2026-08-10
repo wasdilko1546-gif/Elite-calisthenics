@@ -35,6 +35,7 @@ import { Route as AuthenticatedCoachRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
 import { Route as ApiPublicClickPrepareRouteImport } from './routes/api/public/click/prepare'
+import { Route as ApiPublicClickCompleteRouteImport } from './routes/api/public/click/complete'
 
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
@@ -167,6 +168,11 @@ const ApiPublicClickPrepareRoute = ApiPublicClickPrepareRouteImport.update({
   path: '/api/public/click/prepare',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicClickCompleteRoute = ApiPublicClickCompleteRouteImport.update({
+  id: '/api/public/click/complete',
+  path: '/api/public/click/complete',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -193,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/programs/': typeof ProgramsIndexRoute
+  '/api/public/click/complete': typeof ApiPublicClickCompleteRoute
   '/api/public/click/prepare': typeof ApiPublicClickPrepareRoute
 }
 export interface FileRoutesByTo {
@@ -220,6 +227,7 @@ export interface FileRoutesByTo {
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/programs': typeof ProgramsIndexRoute
+  '/api/public/click/complete': typeof ApiPublicClickCompleteRoute
   '/api/public/click/prepare': typeof ApiPublicClickPrepareRoute
 }
 export interface FileRoutesById {
@@ -249,6 +257,7 @@ export interface FileRoutesById {
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/programs/': typeof ProgramsIndexRoute
+  '/api/public/click/complete': typeof ApiPublicClickCompleteRoute
   '/api/public/click/prepare': typeof ApiPublicClickPrepareRoute
 }
 export interface FileRouteTypes {
@@ -278,6 +287,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/programs/$slug'
     | '/programs/'
+    | '/api/public/click/complete'
     | '/api/public/click/prepare'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -305,6 +315,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/programs/$slug'
     | '/programs'
+    | '/api/public/click/complete'
     | '/api/public/click/prepare'
   id:
     | '__root__'
@@ -333,6 +344,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/programs/$slug'
     | '/programs/'
+    | '/api/public/click/complete'
     | '/api/public/click/prepare'
   fileRoutesById: FileRoutesById
 }
@@ -354,6 +366,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ProgramsSlugRoute: typeof ProgramsSlugRoute
   ProgramsIndexRoute: typeof ProgramsIndexRoute
+  ApiPublicClickCompleteRoute: typeof ApiPublicClickCompleteRoute
   ApiPublicClickPrepareRoute: typeof ApiPublicClickPrepareRoute
 }
 
@@ -541,6 +554,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicClickPrepareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/click/complete': {
+      id: '/api/public/click/complete'
+      path: '/api/public/click/complete'
+      fullPath: '/api/public/click/complete'
+      preLoaderRoute: typeof ApiPublicClickCompleteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -596,6 +616,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ProgramsSlugRoute: ProgramsSlugRoute,
   ProgramsIndexRoute: ProgramsIndexRoute,
+  ApiPublicClickCompleteRoute: ApiPublicClickCompleteRoute,
   ApiPublicClickPrepareRoute: ApiPublicClickPrepareRoute,
 }
 export const routeTree = rootRouteImport
