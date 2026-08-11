@@ -13,7 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
 import { CALISTS_PLANS, usdToUzs, type BillingPeriod } from "@/lib/plans";
-import { buildClickPayUrl, CLICK_CONFIGURED } from "@/lib/click";
+import { buildClickPayUrl, CLICK_CONFIGURED, CLICK_DIRECT_PAY_URL } from "@/lib/click";
 import { fmtNum } from "@/lib/titles";
 
 type Plan = "pro" | "elite";
