@@ -166,8 +166,8 @@ export function CheckoutDialog({
             {!CLICK_CONFIGURED && (
               <div className="rounded-2xl border border-accent/40 bg-accent/10 p-3 text-[11px] text-muted-foreground">
                 {L(
-                  "Click merchant details are not configured yet, so this QR code is a test link.",
-                  "Реквизиты Click ещё не подключены — QR-код пока тестовый.",
+                  `This QR code opens the merchant Click payment page. Pay ${fmtNum(amountUzs)} UZS and your plan is enabled after confirmation.`,
+                  `QR-код открывает страницу оплаты Click. Оплати ${fmtNum(amountUzs)} UZS — тариф включим после подтверждения.`,
                 )}
               </div>
             )}
