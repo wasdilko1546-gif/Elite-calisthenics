@@ -210,7 +210,40 @@ function ProfilePage() {
                 {goals.map((g) => <option key={g.v} value={g.v}>{g.l}</option>)}
               </select>
             </div>
+            <div className="grid grid-cols-3 gap-2">
+              {([
+                { k: "age", l: L("Age", "Возраст"), max: 100 },
+                { k: "height_cm", l: L("Height, cm", "Рост, см"), max: 250 },
+                { k: "weight_kg", l: L("Weight, kg", "Вес, кг"), max: 300 },
+                { k: "max_pullups", l: L("Pull-ups", "Подтягивания"), max: 100 },
+                { k: "max_dips", l: L("Dips", "Брусья"), max: 200 },
+                { k: "max_pushups", l: L("Push-ups", "Отжимания"), max: 300 },
+              ] as const).map((f) => (
+                <div key={f.k}>
+                  <label className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{f.l}</label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={f.max}
+                    value={body[f.k]}
+                    onChange={(e) => setBody((b) => ({ ...b, [f.k]: e.target.value }))}
+                    className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
+
+          {userId && (
+            <a
+              href={`/athletes/${userId}`}
+              className="mt-4 inline-flex text-xs font-semibold text-accent underline"
+            >
+              {L("View my public profile", "Посмотреть мой публичный профиль")}
+            </a>
+          )}
+
+
 
           <div className="mt-6 flex gap-3">
             <button onClick={save} disabled={saving} className="flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50">
