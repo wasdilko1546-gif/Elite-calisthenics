@@ -157,6 +157,33 @@ export type Database = {
         }
         Relationships: []
       }
+      friendships: {
+        Row: {
+          addressee_id: string
+          created_at: string
+          id: string
+          requester_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          addressee_id: string
+          created_at?: string
+          id?: string
+          requester_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          addressee_id?: string
+          created_at?: string
+          id?: string
+          requester_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount_usd: number
@@ -215,12 +242,17 @@ export type Database = {
         Row: {
           active_program_name: string | null
           active_program_text: string | null
+          age: number | null
           calists_balance: number
           created_at: string
           display_name: string | null
           goal: string | null
           goal_progress: number
+          height_cm: number | null
           level: string | null
+          max_dips: number | null
+          max_pullups: number | null
+          max_pushups: number | null
           onboarded: boolean
           plan: string
           plan_expires_at: string | null
@@ -230,16 +262,22 @@ export type Database = {
           user_goal: string | null
           user_id: string
           user_level: string | null
+          weight_kg: number | null
         }
         Insert: {
           active_program_name?: string | null
           active_program_text?: string | null
+          age?: number | null
           calists_balance?: number
           created_at?: string
           display_name?: string | null
           goal?: string | null
           goal_progress?: number
+          height_cm?: number | null
           level?: string | null
+          max_dips?: number | null
+          max_pullups?: number | null
+          max_pushups?: number | null
           onboarded?: boolean
           plan?: string
           plan_expires_at?: string | null
@@ -249,16 +287,22 @@ export type Database = {
           user_goal?: string | null
           user_id: string
           user_level?: string | null
+          weight_kg?: number | null
         }
         Update: {
           active_program_name?: string | null
           active_program_text?: string | null
+          age?: number | null
           calists_balance?: number
           created_at?: string
           display_name?: string | null
           goal?: string | null
           goal_progress?: number
+          height_cm?: number | null
           level?: string | null
+          max_dips?: number | null
+          max_pullups?: number | null
+          max_pushups?: number | null
           onboarded?: boolean
           plan?: string
           plan_expires_at?: string | null
@@ -268,6 +312,7 @@ export type Database = {
           user_goal?: string | null
           user_id?: string
           user_level?: string | null
+          weight_kg?: number | null
         }
         Relationships: []
       }
@@ -596,12 +641,17 @@ export type Database = {
         Returns: {
           active_program_name: string | null
           active_program_text: string | null
+          age: number | null
           calists_balance: number
           created_at: string
           display_name: string | null
           goal: string | null
           goal_progress: number
+          height_cm: number | null
           level: string | null
+          max_dips: number | null
+          max_pullups: number | null
+          max_pushups: number | null
           onboarded: boolean
           plan: string
           plan_expires_at: string | null
@@ -611,6 +661,7 @@ export type Database = {
           user_goal: string | null
           user_id: string
           user_level: string | null
+          weight_kg: number | null
         }
         SetofOptions: {
           from: "*"
@@ -625,12 +676,17 @@ export type Database = {
         Returns: {
           active_program_name: string | null
           active_program_text: string | null
+          age: number | null
           calists_balance: number
           created_at: string
           display_name: string | null
           goal: string | null
           goal_progress: number
+          height_cm: number | null
           level: string | null
+          max_dips: number | null
+          max_pullups: number | null
+          max_pushups: number | null
           onboarded: boolean
           plan: string
           plan_expires_at: string | null
@@ -640,6 +696,7 @@ export type Database = {
           user_goal: string | null
           user_id: string
           user_level: string | null
+          weight_kg: number | null
         }
         SetofOptions: {
           from: "*"
@@ -660,12 +717,17 @@ export type Database = {
         Returns: {
           active_program_name: string | null
           active_program_text: string | null
+          age: number | null
           calists_balance: number
           created_at: string
           display_name: string | null
           goal: string | null
           goal_progress: number
+          height_cm: number | null
           level: string | null
+          max_dips: number | null
+          max_pullups: number | null
+          max_pushups: number | null
           onboarded: boolean
           plan: string
           plan_expires_at: string | null
@@ -675,6 +737,7 @@ export type Database = {
           user_goal: string | null
           user_id: string
           user_level: string | null
+          weight_kg: number | null
         }
         SetofOptions: {
           from: "*"
