@@ -80,6 +80,12 @@ function ProfilePage() {
     if (!u.user) return;
     const { error } = await supabase.from("profiles").update({
       display_name: name, level, goal, onboarded: true,
+      age: numOrNull(body.age, 100),
+      height_cm: numOrNull(body.height_cm, 250),
+      weight_kg: numOrNull(body.weight_kg, 300),
+      max_pullups: numOrNull(body.max_pullups, 100),
+      max_dips: numOrNull(body.max_dips, 200),
+      max_pushups: numOrNull(body.max_pushups, 300),
     }).eq("user_id", u.user.id);
     setSaving(false);
     if (error) return toast.error(error.message);
