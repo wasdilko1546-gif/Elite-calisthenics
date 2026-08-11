@@ -17,6 +17,12 @@ export const Route = createFileRoute("/_authenticated/profile")({
   component: ProfilePage,
 });
 
+function numOrNull(v: string, max: number): number | null {
+  const n = Math.round(Number(v));
+  if (!v.trim() || !Number.isFinite(n) || n <= 0) return null;
+  return Math.min(n, max);
+}
+
 function ProfilePage() {
   const { lang } = useI18n();
   const navigate = useNavigate();
