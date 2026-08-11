@@ -12,7 +12,20 @@ export function OnboardingDialog({ onDone }: { onDone?: () => void }) {
   const [name, setName] = useState("");
   const [level, setLevel] = useState("beginner");
   const [goal, setGoal] = useState("first-pullup");
+  const [age, setAge] = useState("");
+  const [height, setHeight] = useState("");
+  const [weight, setWeight] = useState("");
+  const [pullups, setPullups] = useState("");
+  const [dips, setDips] = useState("");
+  const [pushups, setPushups] = useState("");
   const [saving, setSaving] = useState(false);
+
+  const num = (v: string, max: number) => {
+    const n = Math.round(Number(v));
+    if (!Number.isFinite(n) || n <= 0) return null;
+    return Math.min(n, max);
+  };
+
 
   useEffect(() => {
     (async () => {

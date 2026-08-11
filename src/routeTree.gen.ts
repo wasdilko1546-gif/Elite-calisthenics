@@ -35,6 +35,7 @@ import { Route as AuthenticatedCoachRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedAthletesRouteImport } from './routes/_authenticated/athletes'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
+import { Route as AuthenticatedAthletesIdRouteImport } from './routes/_authenticated/athletes.$id'
 import { Route as ApiPublicClickPrepareRouteImport } from './routes/api/public/click/prepare'
 import { Route as ApiPublicClickCompleteRouteImport } from './routes/api/public/click/complete'
 
@@ -169,6 +170,11 @@ const AuthenticatedAchievementsRoute =
     path: '/achievements',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAthletesIdRoute = AuthenticatedAthletesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AuthenticatedAthletesRoute,
+} as any)
 const ApiPublicClickPrepareRoute = ApiPublicClickPrepareRouteImport.update({
   id: '/api/public/click/prepare',
   path: '/api/public/click/prepare',
@@ -197,7 +203,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/app': typeof AuthenticatedAppRoute
-  '/athletes': typeof AuthenticatedAthletesRoute
+  '/athletes': typeof AuthenticatedAthletesRouteWithChildren
   '/coach': typeof AuthenticatedCoachRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/menu': typeof AuthenticatedMenuRoute
@@ -206,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/programs/': typeof ProgramsIndexRoute
+  '/athletes/$id': typeof AuthenticatedAthletesIdRoute
   '/api/public/click/complete': typeof ApiPublicClickCompleteRoute
   '/api/public/click/prepare': typeof ApiPublicClickPrepareRoute
 }
@@ -226,7 +233,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/app': typeof AuthenticatedAppRoute
-  '/athletes': typeof AuthenticatedAthletesRoute
+  '/athletes': typeof AuthenticatedAthletesRouteWithChildren
   '/coach': typeof AuthenticatedCoachRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/menu': typeof AuthenticatedMenuRoute
@@ -235,6 +242,7 @@ export interface FileRoutesByTo {
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/programs': typeof ProgramsIndexRoute
+  '/athletes/$id': typeof AuthenticatedAthletesIdRoute
   '/api/public/click/complete': typeof ApiPublicClickCompleteRoute
   '/api/public/click/prepare': typeof ApiPublicClickPrepareRoute
 }
@@ -257,7 +265,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
   '/_authenticated/app': typeof AuthenticatedAppRoute
-  '/_authenticated/athletes': typeof AuthenticatedAthletesRoute
+  '/_authenticated/athletes': typeof AuthenticatedAthletesRouteWithChildren
   '/_authenticated/coach': typeof AuthenticatedCoachRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/_authenticated/menu': typeof AuthenticatedMenuRoute
@@ -266,6 +274,7 @@ export interface FileRoutesById {
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
   '/programs/': typeof ProgramsIndexRoute
+  '/_authenticated/athletes/$id': typeof AuthenticatedAthletesIdRoute
   '/api/public/click/complete': typeof ApiPublicClickCompleteRoute
   '/api/public/click/prepare': typeof ApiPublicClickPrepareRoute
 }
@@ -297,6 +306,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/programs/$slug'
     | '/programs/'
+    | '/athletes/$id'
     | '/api/public/click/complete'
     | '/api/public/click/prepare'
   fileRoutesByTo: FileRoutesByTo
@@ -326,6 +336,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/programs/$slug'
     | '/programs'
+    | '/athletes/$id'
     | '/api/public/click/complete'
     | '/api/public/click/prepare'
   id:
@@ -356,6 +367,7 @@ export interface FileRouteTypes {
     | '/guides/$slug'
     | '/programs/$slug'
     | '/programs/'
+    | '/_authenticated/athletes/$id'
     | '/api/public/click/complete'
     | '/api/public/click/prepare'
   fileRoutesById: FileRoutesById
@@ -566,6 +578,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAchievementsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/athletes/$id': {
+      id: '/_authenticated/athletes/$id'
+      path: '/$id'
+      fullPath: '/athletes/$id'
+      preLoaderRoute: typeof AuthenticatedAthletesIdRouteImport
+      parentRoute: typeof AuthenticatedAthletesRoute
+    }
     '/api/public/click/prepare': {
       id: '/api/public/click/prepare'
       path: '/api/public/click/prepare'
@@ -583,10 +602,23 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAthletesRouteChildren {
+  AuthenticatedAthletesIdRoute: typeof AuthenticatedAthletesIdRoute
+}
+
+const AuthenticatedAthletesRouteChildren: AuthenticatedAthletesRouteChildren = {
+  AuthenticatedAthletesIdRoute: AuthenticatedAthletesIdRoute,
+}
+
+const AuthenticatedAthletesRouteWithChildren =
+  AuthenticatedAthletesRoute._addFileChildren(
+    AuthenticatedAthletesRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAchievementsRoute: typeof AuthenticatedAchievementsRoute
   AuthenticatedAppRoute: typeof AuthenticatedAppRoute
-  AuthenticatedAthletesRoute: typeof AuthenticatedAthletesRoute
+  AuthenticatedAthletesRoute: typeof AuthenticatedAthletesRouteWithChildren
   AuthenticatedCoachRoute: typeof AuthenticatedCoachRoute
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
   AuthenticatedMenuRoute: typeof AuthenticatedMenuRoute
@@ -597,7 +629,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAchievementsRoute: AuthenticatedAchievementsRoute,
   AuthenticatedAppRoute: AuthenticatedAppRoute,
-  AuthenticatedAthletesRoute: AuthenticatedAthletesRoute,
+  AuthenticatedAthletesRoute: AuthenticatedAthletesRouteWithChildren,
   AuthenticatedCoachRoute: AuthenticatedCoachRoute,
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
   AuthenticatedMenuRoute: AuthenticatedMenuRoute,
