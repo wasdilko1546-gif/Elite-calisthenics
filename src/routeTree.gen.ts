@@ -32,6 +32,7 @@ import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedMenuRouteImport } from './routes/_authenticated/menu'
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
 import { Route as AuthenticatedCoachRouteImport } from './routes/_authenticated/coach'
+import { Route as AuthenticatedAthletesRouteImport } from './routes/_authenticated/athletes'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
 import { Route as ApiPublicClickPrepareRouteImport } from './routes/api/public/click/prepare'
@@ -152,6 +153,11 @@ const AuthenticatedCoachRoute = AuthenticatedCoachRouteImport.update({
   path: '/coach',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAthletesRoute = AuthenticatedAthletesRouteImport.update({
+  id: '/athletes',
+  path: '/athletes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAppRoute = AuthenticatedAppRouteImport.update({
   id: '/app',
   path: '/app',
@@ -191,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/app': typeof AuthenticatedAppRoute
+  '/athletes': typeof AuthenticatedAthletesRoute
   '/coach': typeof AuthenticatedCoachRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/menu': typeof AuthenticatedMenuRoute
@@ -219,6 +226,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/app': typeof AuthenticatedAppRoute
+  '/athletes': typeof AuthenticatedAthletesRoute
   '/coach': typeof AuthenticatedCoachRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/menu': typeof AuthenticatedMenuRoute
@@ -249,6 +257,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
   '/_authenticated/app': typeof AuthenticatedAppRoute
+  '/_authenticated/athletes': typeof AuthenticatedAthletesRoute
   '/_authenticated/coach': typeof AuthenticatedCoachRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/_authenticated/menu': typeof AuthenticatedMenuRoute
@@ -279,6 +288,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/achievements'
     | '/app'
+    | '/athletes'
     | '/coach'
     | '/leaderboard'
     | '/menu'
@@ -307,6 +317,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/achievements'
     | '/app'
+    | '/athletes'
     | '/coach'
     | '/leaderboard'
     | '/menu'
@@ -336,6 +347,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/_authenticated/achievements'
     | '/_authenticated/app'
+    | '/_authenticated/athletes'
     | '/_authenticated/coach'
     | '/_authenticated/leaderboard'
     | '/_authenticated/menu'
@@ -533,6 +545,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCoachRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/athletes': {
+      id: '/_authenticated/athletes'
+      path: '/athletes'
+      fullPath: '/athletes'
+      preLoaderRoute: typeof AuthenticatedAthletesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/app': {
       id: '/_authenticated/app'
       path: '/app'
@@ -567,6 +586,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAchievementsRoute: typeof AuthenticatedAchievementsRoute
   AuthenticatedAppRoute: typeof AuthenticatedAppRoute
+  AuthenticatedAthletesRoute: typeof AuthenticatedAthletesRoute
   AuthenticatedCoachRoute: typeof AuthenticatedCoachRoute
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
   AuthenticatedMenuRoute: typeof AuthenticatedMenuRoute
@@ -577,6 +597,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAchievementsRoute: AuthenticatedAchievementsRoute,
   AuthenticatedAppRoute: AuthenticatedAppRoute,
+  AuthenticatedAthletesRoute: AuthenticatedAthletesRoute,
   AuthenticatedCoachRoute: AuthenticatedCoachRoute,
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
   AuthenticatedMenuRoute: AuthenticatedMenuRoute,
@@ -622,13 +643,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
