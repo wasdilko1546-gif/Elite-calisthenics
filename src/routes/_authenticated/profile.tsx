@@ -44,6 +44,15 @@ function ProfilePage() {
       setGoal((p as any).goal ?? "");
       setPlan(p.plan ?? "starter");
       setBalance(p.calists_balance ?? 0);
+      const s = (v: unknown) => (v === null || v === undefined ? "" : String(v));
+      setBody({
+        age: s((p as any).age),
+        height_cm: s((p as any).height_cm),
+        weight_kg: s((p as any).weight_kg),
+        max_pullups: s((p as any).max_pullups),
+        max_dips: s((p as any).max_dips),
+        max_pushups: s((p as any).max_pushups),
+      });
     }
     const [w, s, a] = await Promise.all([
       supabase.from("workouts").select("id", { count: "exact", head: true }).eq("user_id", u.user.id).not("ended_at", "is", null),
