@@ -29,6 +29,8 @@ function ProfilePage() {
   const [balance, setBalance] = useState(0);
   const [stats, setStats] = useState({ workouts: 0, reps: 0, achievements: 0 });
   const [strength, setStrength] = useState<StrengthProgress[]>([]);
+  const [userId, setUserId] = useState<string>("");
+  const [body, setBody] = useState({ age: "", height_cm: "", weight_kg: "", max_pullups: "", max_dips: "", max_pushups: "" });
   const [saving, setSaving] = useState(false);
 
   const load = async () => {
