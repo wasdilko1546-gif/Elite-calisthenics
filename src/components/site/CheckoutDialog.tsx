@@ -98,11 +98,13 @@ export function CheckoutDialog({
     }
     setOrderId(data.id);
     setPayUrl(
-      buildClickPayUrl({
-        amountUzs,
-        merchantTransId: data.id,
-        returnUrl: typeof window !== "undefined" ? `${window.location.origin}/app` : undefined,
-      }),
+      CLICK_CONFIGURED
+        ? buildClickPayUrl({
+            amountUzs,
+            merchantTransId: data.id,
+            returnUrl: typeof window !== "undefined" ? `${window.location.origin}/app` : undefined,
+          })
+        : CLICK_DIRECT_PAY_URL,
     );
   };
 
