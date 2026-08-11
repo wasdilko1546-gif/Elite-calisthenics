@@ -50,7 +50,21 @@ export function OnboardingDialog({ onDone }: { onDone?: () => void }) {
     setSaving(true);
     const { data: u } = await supabase.auth.getUser();
     if (!u.user) return;
-    await supabase.from("profiles").update({ display_name: name || undefined, level, goal, onboarded: true }).eq("user_id", u.user.id);
+    await supabase
+      .from("profiles")
+      .update({
+        display_name: name || undefined,
+        level,
+        goal,
+        onboarded: true,
+        age: num(age, 100),
+        height_cm: num(height, 250),
+        weight_kg: num(weight, 300),
+        max_pullups: num(pullups, 100),
+        max_dips: num(dips, 200),
+        max_pushups: num(pushups, 300),
+      })
+      .eq("user_id", u.user.id);
     setSaving(false);
     setOpen(false);
     toast.success(L("Welcome aboard!", "Добро пожаловать!"));
