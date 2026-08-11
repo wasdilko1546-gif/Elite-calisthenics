@@ -17,6 +17,12 @@ export const Route = createFileRoute("/_authenticated/profile")({
   component: ProfilePage,
 });
 
+function numOrNull(v: string, max: number): number | null {
+  const n = Math.round(Number(v));
+  if (!v.trim() || !Number.isFinite(n) || n <= 0) return null;
+  return Math.min(n, max);
+}
+
 function ProfilePage() {
   const { lang } = useI18n();
   const navigate = useNavigate();
@@ -29,12 +35,15 @@ function ProfilePage() {
   const [balance, setBalance] = useState(0);
   const [stats, setStats] = useState({ workouts: 0, reps: 0, achievements: 0 });
   const [strength, setStrength] = useState<StrengthProgress[]>([]);
+  const [userId, setUserId] = useState<string>("");
+  const [body, setBody] = useState({ age: "", height_cm: "", weight_kg: "", max_pullups: "", max_dips: "", max_pushups: "" });
   const [saving, setSaving] = useState(false);
 
   const load = async () => {
     const { data: u } = await supabase.auth.getUser();
     if (!u.user) return;
     setEmail(u.user.email ?? "");
+    setUserId(u.user.id);
     const { data: p } = await supabase.from("profiles").select("*").eq("user_id", u.user.id).maybeSingle();
     if (p) {
       setName(p.display_name ?? "");
@@ -42,6 +51,15 @@ function ProfilePage() {
       setGoal((p as any).goal ?? "");
       setPlan(p.plan ?? "starter");
       setBalance(p.calists_balance ?? 0);
+      const s = (v: unknown) => (v === null || v === undefined ? "" : String(v));
+      setBody({
+        age: s((p as any).age),
+        height_cm: s((p as any).height_cm),
+        weight_kg: s((p as any).weight_kg),
+        max_pullups: s((p as any).max_pullups),
+        max_dips: s((p as any).max_dips),
+        max_pushups: s((p as any).max_pushups),
+      });
     }
     const [w, s, a] = await Promise.all([
       supabase.from("workouts").select("id", { count: "exact", head: true }).eq("user_id", u.user.id).not("ended_at", "is", null),
@@ -68,6 +86,12 @@ function ProfilePage() {
     if (!u.user) return;
     const { error } = await supabase.from("profiles").update({
       display_name: name, level, goal, onboarded: true,
+      age: numOrNull(body.age, 100),
+      height_cm: numOrNull(body.height_cm, 250),
+      weight_kg: numOrNull(body.weight_kg, 300),
+      max_pullups: numOrNull(body.max_pullups, 100),
+      max_dips: numOrNull(body.max_dips, 200),
+      max_pushups: numOrNull(body.max_pushups, 300),
     }).eq("user_id", u.user.id);
     setSaving(false);
     if (error) return toast.error(error.message);
@@ -186,7 +210,40 @@ function ProfilePage() {
                 {goals.map((g) => <option key={g.v} value={g.v}>{g.l}</option>)}
               </select>
             </div>
+            <div className="grid grid-cols-3 gap-2">
+              {([
+                { k: "age", l: L("Age", "Возраст"), max: 100 },
+                { k: "height_cm", l: L("Height, cm", "Рост, см"), max: 250 },
+                { k: "weight_kg", l: L("Weight, kg", "Вес, кг"), max: 300 },
+                { k: "max_pullups", l: L("Pull-ups", "Подтягивания"), max: 100 },
+                { k: "max_dips", l: L("Dips", "Брусья"), max: 200 },
+                { k: "max_pushups", l: L("Push-ups", "Отжимания"), max: 300 },
+              ] as const).map((f) => (
+                <div key={f.k}>
+                  <label className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{f.l}</label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={f.max}
+                    value={body[f.k]}
+                    onChange={(e) => setBody((b) => ({ ...b, [f.k]: e.target.value }))}
+                    className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
+
+          {userId && (
+            <a
+              href={`/athletes/${userId}`}
+              className="mt-4 inline-flex text-xs font-semibold text-accent underline"
+            >
+              {L("View my public profile", "Посмотреть мой публичный профиль")}
+            </a>
+          )}
+
+
 
           <div className="mt-6 flex gap-3">
             <button onClick={save} disabled={saving} className="flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50">

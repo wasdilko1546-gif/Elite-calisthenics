@@ -153,3 +153,24 @@ export function fmtNum(n: number) {
     .toString()
     .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
+
+/* ---------- Strength titles from self-reported profile maxes ---------- */
+
+export type ProfileMaxes = {
+  max_pullups?: number | null;
+  max_dips?: number | null;
+  max_pushups?: number | null;
+};
+
+/** Titles a public profile can prove with its declared maxes (pull-ups / dips / push-ups). */
+export function strengthFromProfile(p: ProfileMaxes): StrengthProgress[] {
+  const byId: Record<string, number> = {
+    "bar-master": p.max_pullups ?? 0,
+    "dip-king": p.max_dips ?? 0,
+    "steel-chest": p.max_pushups ?? 0,
+  };
+  return STRENGTH_TITLES.filter((t) => t.id in byId).map((title) => {
+    const best = byId[title.id] ?? 0;
+    return { title, best, earned: best >= title.target };
+  });
+}

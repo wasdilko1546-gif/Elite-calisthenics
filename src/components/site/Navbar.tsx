@@ -30,6 +30,7 @@ export function Navbar() {
     { to: "/records", label: t("nav.records") },
     { to: "/menu", label: t("nav.menu") },
     { to: "/leaderboard", label: t("nav.leaderboard") },
+    { to: "/athletes", label: L("Athletes", "Атлеты") },
     { to: "/#pricing", label: t("nav.pricing") },
   ];
 

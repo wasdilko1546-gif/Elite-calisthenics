@@ -9,6 +9,9 @@ export const CLICK = {
 
 export const CLICK_CONFIGURED = Boolean(CLICK.serviceId && CLICK.merchantId);
 
+/** Direct Click payment page provided by the merchant (works without API credentials). */
+export const CLICK_DIRECT_PAY_URL = "https://indoor.click.uz/pay?id=0109709t=0";
+
 /** Build the my.click.uz payment link that the QR code encodes. */
 export function buildClickPayUrl(opts: {
   amountUzs: number;
