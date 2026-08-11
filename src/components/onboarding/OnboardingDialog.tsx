@@ -115,6 +115,47 @@ export function OnboardingDialog({ onDone }: { onDone?: () => void }) {
             </select>
           </div>
 
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { l: L("Age", "Возраст"), v: age, set: setAge, max: 100 },
+              { l: L("Height, cm", "Рост, см"), v: height, set: setHeight, max: 250 },
+              { l: L("Weight, kg", "Вес, кг"), v: weight, set: setWeight, max: 300 },
+            ].map((f) => (
+              <div key={f.l}>
+                <label className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{f.l}</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={f.max}
+                  value={f.v}
+                  onChange={(e) => f.set(e.target.value)}
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { l: L("Pull-ups", "Подтягивания"), v: pullups, set: setPullups, max: 100 },
+              { l: L("Dips", "Брусья"), v: dips, set: setDips, max: 200 },
+              { l: L("Push-ups", "Отжимания"), v: pushups, set: setPushups, max: 300 },
+            ].map((f) => (
+              <div key={f.l}>
+                <label className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{f.l}</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={f.max}
+                  value={f.v}
+                  onChange={(e) => f.set(e.target.value)}
+                  placeholder="0"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
+                />
+              </div>
+            ))}
+          </div>
+
           <div className="rounded-xl border border-accent/30 bg-accent/10 p-3 text-xs">
             {L("Recommended program:", "Рекомендуем программу:")}{" "}
             <a href={`/programs/${slug}`} className="font-bold text-accent underline">{slug}</a>
