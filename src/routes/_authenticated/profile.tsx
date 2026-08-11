@@ -37,6 +37,7 @@ function ProfilePage() {
     const { data: u } = await supabase.auth.getUser();
     if (!u.user) return;
     setEmail(u.user.email ?? "");
+    setUserId(u.user.id);
     const { data: p } = await supabase.from("profiles").select("*").eq("user_id", u.user.id).maybeSingle();
     if (p) {
       setName(p.display_name ?? "");
