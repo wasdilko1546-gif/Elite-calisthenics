@@ -112,9 +112,24 @@ export function Pricing() {
               </button>
             ))}
           </div>
+
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            {(["1m", "6m", "12m"] as const).map((p) => (
+              <button
+                key={p}
+                onClick={() => setPeriod(p)}
+                aria-pressed={period === p}
+                className={`rounded-full border px-4 py-1.5 text-xs font-bold transition-colors ${
+                  period === p
+                    ? "border-primary bg-gradient-primary text-primary-foreground"
+                    : "border-border text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {p === "1m" ? L("1 month", "1 месяц") : p === "6m" ? L("6 months", "6 месяцев") : L("12 months", "12 месяцев")}
+              </button>
+            ))}
+          </div>
         </div>
-
-
 
         <div className="mt-16 grid gap-6 lg:grid-cols-3 lg:items-stretch">
           {plans.map((plan, i) => (
