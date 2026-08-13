@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useI18n } from "@/i18n/i18n";
-import { formatPrice, type Currency, type BillingPeriod } from "@/lib/plans";
+import { formatPrice, CALISTS_PLANS, type Currency, type BillingPeriod } from "@/lib/plans";
 import { supabase } from "@/integrations/supabase/client";
 import { CheckoutDialog } from "@/components/site/CheckoutDialog";
 
@@ -26,6 +26,10 @@ export function Pricing() {
     }
     setCheckout(plan);
   };
+
+  const periodSuffix =
+    period === "1m" ? L("/ month", "/ месяц") : period === "6m" ? L("/ 6 months", "/ 6 месяцев") : L("/ 12 months", "/ 12 месяцев");
+
   const plans = [
     {
       slug: "starter",
