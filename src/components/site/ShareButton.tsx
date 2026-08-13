@@ -3,6 +3,7 @@ import { Share2, Check, Coins } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useI18n } from "@/i18n/i18n";
+import { SITE_URL } from "@/lib/site";
 
 type Props = { compact?: boolean; className?: string };
 
