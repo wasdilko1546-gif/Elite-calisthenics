@@ -161,7 +161,7 @@ const dictionaries: Dictionaries = {
     "cta.title1": "Your first pull-up is",
     "cta.title2": "8 weeks away.",
     "cta.lead":
-      "Join the early-access athletes training smarter on the bar. Free to start, cancel anytime.",
+      "Join the early-access athletes training smarter on the bar. Free to start. Paid plans are non-refundable.",
     "cta.btn1": "Start free",
     "cta.btn2": "See pricing",
 
@@ -322,7 +322,7 @@ const dictionaries: Dictionaries = {
     "cta.title1": "Твоё первое подтягивание —",
     "cta.title2": "через 8 недель.",
     "cta.lead":
-      "Присоединяйся к атлетам раннего доступа, которые тренируются умнее. Бесплатный старт, отмена в любой момент.",
+      "Присоединяйся к атлетам раннего доступа, которые тренируются умнее. Бесплатный старт. Оплаченные тарифы возврату не подлежат.",
     "cta.btn1": "Начать бесплатно",
     "cta.btn2": "Смотреть тарифы",
 
