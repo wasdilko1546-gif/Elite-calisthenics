@@ -140,9 +140,9 @@ const dictionaries: Dictionaries = {
     "faq.q3": "How is this different from a generic fitness app?",
     "faq.a3":
       "Calisthenics Pro is built specifically for bodyweight strength on bars. Every program, exercise and progression is designed by elite calisthenics coaches — not repurposed gym content.",
-    "faq.q4": "Can I cancel anytime?",
+    "faq.q4": "Are payments refundable?",
     "faq.a4":
-      "Yes, with one tap. Your trial is 7 days, no card required up front, and there are no hidden fees if you decide to pause or cancel later.",
+      "No. Subscription payments are final — there are no refunds, and a paid plan cannot be cancelled with a refund or transferred. There are no hidden fees and no auto-renewal: when the paid period ends you simply return to the free Starter plan. The 7-day trial requires no card.",
     "faq.q5": "Does it work offline?",
     "faq.a5":
       "Workouts cache locally so you can train without signal. Everything syncs to your dashboard the moment you're back online.",
@@ -301,9 +301,9 @@ const dictionaries: Dictionaries = {
     "faq.q3": "Чем это отличается от обычного фитнес-приложения?",
     "faq.a3":
       "Calisthenics Pro сделан именно под силу собственного тела на турнике. Каждая программа — от элитных тренеров калистеники, а не переделанный контент из зала.",
-    "faq.q4": "Можно отменить в любой момент?",
+    "faq.q4": "Возвращаются ли деньги?",
     "faq.a4":
-      "Да, в одно касание. Пробный период 7 дней, без карты на старте, без скрытых платежей.",
+      "Нет. Платежи за подписку окончательные — возврата денег нет, оплаченный тариф нельзя отменить с возвратом или перенести. Скрытых платежей и автопродления тоже нет: по окончании срока аккаунт возвращается на бесплатный Starter. Пробные 7 дней — без карты.",
     "faq.q5": "Работает ли офлайн?",
     "faq.a5":
       "Тренировки кэшируются на устройстве — можно тренироваться без сети. Всё синхронизируется, как только появится интернет.",
