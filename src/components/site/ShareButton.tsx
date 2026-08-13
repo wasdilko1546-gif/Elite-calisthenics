@@ -16,7 +16,8 @@ export function ShareButton({ compact = false, className = "" }: Props) {
     if (busy) return;
     setBusy(true);
 
-    const url = typeof window !== "undefined" ? window.location.origin : "https://cali-flow-elite.lovable.app";
+    // Always share the public production URL — preview URLs are not accessible to other people.
+    const url = SITE_URL;
     const title = "Calisthenics Pro";
     const text = L(
       "Train calisthenics on bars with adaptive programs, recovery tracking and seasons. Join me:",
