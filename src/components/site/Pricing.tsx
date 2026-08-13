@@ -46,8 +46,8 @@ export function Pricing() {
     {
       slug: "pro",
       name: t("price.pro"),
-      price: formatPrice(4.99, currency),
-      period: t("price.month"),
+      price: formatPrice(CALISTS_PLANS.pro[period].usd, currency),
+      period: periodSuffix,
       desc: t("price.pro.d"),
       features: [
         t("price.f.pro.1"),
@@ -63,8 +63,8 @@ export function Pricing() {
     {
       slug: "elite",
       name: t("price.elite"),
-      price: formatPrice(12.99, currency),
-      period: t("price.month"),
+      price: formatPrice(CALISTS_PLANS.elite[period].usd, currency),
+      period: periodSuffix,
       desc: t("price.elite.d"),
       features: [
         t("price.f.elite.1"),
