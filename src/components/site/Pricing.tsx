@@ -179,21 +179,45 @@ export function Pricing() {
                 ))}
               </ul>
 
-              <a
-                href={`/auth?plan=${plan.slug}`}
-                className={`mt-8 inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:scale-[1.02] ${
-                  plan.highlight
-                    ? "bg-gradient-primary text-primary-foreground shadow-[var(--shadow-glow-primary)]"
-                    : "border border-border-strong text-foreground hover:bg-secondary"
-                }`}
-              >
-                {plan.cta}
-              </a>
+              {plan.slug === "starter" ? (
+                <a
+                  href="/auth"
+                  className="mt-8 inline-flex w-full items-center justify-center rounded-full border border-border-strong px-6 py-3.5 text-sm font-semibold text-foreground transition-all hover:scale-[1.02] hover:bg-secondary"
+                >
+                  {plan.cta}
+                </a>
+              ) : (
+                <div className="mt-8 space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => startCheckout(plan.slug as "pro" | "elite")}
+                    className={`inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:scale-[1.02] ${
+                      plan.highlight
+                        ? "bg-gradient-primary text-primary-foreground shadow-[var(--shadow-glow-primary)]"
+                        : "border border-border-strong text-foreground hover:bg-secondary"
+                    }`}
+                  >
+                    {L("Pay with Click", "Оплатить через Click")} · {formatPrice(CALISTS_PLANS[plan.slug as "pro" | "elite"][period].usd, "UZS")}
+                  </button>
+                  <p className="text-center text-[11px] text-muted-foreground">
+                    {L("QR-code payment · no refunds", "Оплата по QR-коду · возврата денег нет")}
+                  </p>
+                </div>
+              )}
 
             </motion.div>
           ))}
         </div>
       </div>
+
+      {checkout && (
+        <CheckoutDialog
+          open={Boolean(checkout)}
+          onOpenChange={(v) => !v && setCheckout(null)}
+          plan={checkout}
+          period={period}
+        />
+      )}
     </section>
   );
 }
