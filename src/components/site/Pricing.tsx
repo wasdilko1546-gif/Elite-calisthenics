@@ -1,12 +1,35 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useI18n } from "@/i18n/i18n";
-import { formatPrice, type Currency } from "@/lib/plans";
+import { formatPrice, CALISTS_PLANS, type Currency, type BillingPeriod } from "@/lib/plans";
+import { supabase } from "@/integrations/supabase/client";
+import { CheckoutDialog } from "@/components/site/CheckoutDialog";
 
 export function Pricing() {
   const { t, lang } = useI18n();
+  const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const [currency, setCurrency] = useState<Currency>(lang === "ru" ? "UZS" : "USD");
+  const [period, setPeriod] = useState<BillingPeriod>("1m");
+  const [signedIn, setSignedIn] = useState(false);
+  const [checkout, setCheckout] = useState<"pro" | "elite" | null>(null);
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setSignedIn(Boolean(data.user)));
+  }, []);
+
+  const startCheckout = (plan: "pro" | "elite") => {
+    if (!signedIn) {
+      sessionStorage.setItem("pending_plan", plan);
+      window.location.href = `/auth?plan=${plan}`;
+      return;
+    }
+    setCheckout(plan);
+  };
+
+  const periodSuffix =
+    period === "1m" ? L("/ month", "/ месяц") : period === "6m" ? L("/ 6 months", "/ 6 месяцев") : L("/ 12 months", "/ 12 месяцев");
+
   const plans = [
     {
       slug: "starter",
@@ -27,8 +50,8 @@ export function Pricing() {
     {
       slug: "pro",
       name: t("price.pro"),
-      price: formatPrice(4.99, currency),
-      period: t("price.month"),
+      price: formatPrice(CALISTS_PLANS.pro[period].usd, currency),
+      period: periodSuffix,
       desc: t("price.pro.d"),
       features: [
         t("price.f.pro.1"),
@@ -44,8 +67,8 @@ export function Pricing() {
     {
       slug: "elite",
       name: t("price.elite"),
-      price: formatPrice(12.99, currency),
-      period: t("price.month"),
+      price: formatPrice(CALISTS_PLANS.elite[period].usd, currency),
+      period: periodSuffix,
       desc: t("price.elite.d"),
       features: [
         t("price.f.elite.1"),
@@ -89,9 +112,24 @@ export function Pricing() {
               </button>
             ))}
           </div>
+
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            {(["1m", "6m", "12m"] as const).map((p) => (
+              <button
+                key={p}
+                onClick={() => setPeriod(p)}
+                aria-pressed={period === p}
+                className={`rounded-full border px-4 py-1.5 text-xs font-bold transition-colors ${
+                  period === p
+                    ? "border-primary bg-gradient-primary text-primary-foreground"
+                    : "border-border text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {p === "1m" ? L("1 month", "1 месяц") : p === "6m" ? L("6 months", "6 месяцев") : L("12 months", "12 месяцев")}
+              </button>
+            ))}
+          </div>
         </div>
-
-
 
         <div className="mt-16 grid gap-6 lg:grid-cols-3 lg:items-stretch">
           {plans.map((plan, i) => (
@@ -141,21 +179,45 @@ export function Pricing() {
                 ))}
               </ul>
 
-              <a
-                href={`/auth?plan=${plan.slug}`}
-                className={`mt-8 inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:scale-[1.02] ${
-                  plan.highlight
-                    ? "bg-gradient-primary text-primary-foreground shadow-[var(--shadow-glow-primary)]"
-                    : "border border-border-strong text-foreground hover:bg-secondary"
-                }`}
-              >
-                {plan.cta}
-              </a>
+              {plan.slug === "starter" ? (
+                <a
+                  href="/auth"
+                  className="mt-8 inline-flex w-full items-center justify-center rounded-full border border-border-strong px-6 py-3.5 text-sm font-semibold text-foreground transition-all hover:scale-[1.02] hover:bg-secondary"
+                >
+                  {plan.cta}
+                </a>
+              ) : (
+                <div className="mt-8 space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => startCheckout(plan.slug as "pro" | "elite")}
+                    className={`inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:scale-[1.02] ${
+                      plan.highlight
+                        ? "bg-gradient-primary text-primary-foreground shadow-[var(--shadow-glow-primary)]"
+                        : "border border-border-strong text-foreground hover:bg-secondary"
+                    }`}
+                  >
+                    {L("Pay with Click", "Оплатить через Click")} · {formatPrice(CALISTS_PLANS[plan.slug as "pro" | "elite"][period].usd, "UZS")}
+                  </button>
+                  <p className="text-center text-[11px] text-muted-foreground">
+                    {L("QR-code payment · no refunds", "Оплата по QR-коду · возврата денег нет")}
+                  </p>
+                </div>
+              )}
 
             </motion.div>
           ))}
         </div>
       </div>
+
+      {checkout && (
+        <CheckoutDialog
+          open={Boolean(checkout)}
+          onOpenChange={(v) => !v && setCheckout(null)}
+          plan={checkout}
+          period={period}
+        />
+      )}
     </section>
   );
 }

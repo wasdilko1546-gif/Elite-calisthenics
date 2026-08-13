@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, LogOut } from "lucide-react";
+import { Menu, X, LogOut, HelpCircle } from "lucide-react";
 import { LanguageToggle, useI18n } from "@/i18n/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -24,7 +24,10 @@ export function Navbar() {
     { to: "/level-test", label: L("Level test", "Тест уровня") },
     { to: "/challenges", label: L("Challenges", "Вызовы") },
     { to: "/app", label: L("Training", "Тренировка") },
+    { to: "/calendar", label: L("Calendar", "Календарь") },
     { to: "/dashboard", label: L("Dashboard", "Дашборд") },
+    { to: "/how-to-use", label: L("How to use the site", "Как пользоваться сайтом") },
+
 
     { to: "/coach", label: t("nav.coach") },
     { to: "/records", label: t("nav.records") },
@@ -96,6 +99,13 @@ export function Navbar() {
           <div />
 
           <div className="flex items-center gap-1.5 sm:gap-2">
+            <a
+              href="/how-to-use"
+              className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent transition hover:bg-accent/20"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">{L("How to use", "Как пользоваться")}</span>
+            </a>
             <ShareButton compact />
             <ThemeToggle />
             <LanguageToggle />

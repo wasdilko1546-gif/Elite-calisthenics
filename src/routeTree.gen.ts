@@ -15,6 +15,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RecoveryRouteImport } from './routes/recovery'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as LevelTestRouteImport } from './routes/level-test'
+import { Route as HowToUseRouteImport } from './routes/how-to-use'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as ExercisesRouteImport } from './routes/exercises'
 import { Route as DashboardRouteImport } from './routes/dashboard'
@@ -32,6 +33,7 @@ import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedMenuRouteImport } from './routes/_authenticated/menu'
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
 import { Route as AuthenticatedCoachRouteImport } from './routes/_authenticated/coach'
+import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
 import { Route as AuthenticatedAthletesRouteImport } from './routes/_authenticated/athletes'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
@@ -67,6 +69,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
 const LevelTestRoute = LevelTestRouteImport.update({
   id: '/level-test',
   path: '/level-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowToUseRoute = HowToUseRouteImport.update({
+  id: '/how-to-use',
+  path: '/how-to-use',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuidesRoute = GuidesRouteImport.update({
@@ -154,6 +161,11 @@ const AuthenticatedCoachRoute = AuthenticatedCoachRouteImport.update({
   path: '/coach',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCalendarRoute = AuthenticatedCalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAthletesRoute = AuthenticatedAthletesRouteImport.update({
   id: '/athletes',
   path: '/athletes',
@@ -195,6 +207,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
   '/guides': typeof GuidesRouteWithChildren
+  '/how-to-use': typeof HowToUseRoute
   '/level-test': typeof LevelTestRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/recovery': typeof RecoveryRoute
@@ -204,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/app': typeof AuthenticatedAppRoute
   '/athletes': typeof AuthenticatedAthletesRouteWithChildren
+  '/calendar': typeof AuthenticatedCalendarRoute
   '/coach': typeof AuthenticatedCoachRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/menu': typeof AuthenticatedMenuRoute
@@ -225,6 +239,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
   '/guides': typeof GuidesRouteWithChildren
+  '/how-to-use': typeof HowToUseRoute
   '/level-test': typeof LevelTestRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/recovery': typeof RecoveryRoute
@@ -234,6 +249,7 @@ export interface FileRoutesByTo {
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/app': typeof AuthenticatedAppRoute
   '/athletes': typeof AuthenticatedAthletesRouteWithChildren
+  '/calendar': typeof AuthenticatedCalendarRoute
   '/coach': typeof AuthenticatedCoachRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/menu': typeof AuthenticatedMenuRoute
@@ -257,6 +273,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
   '/guides': typeof GuidesRouteWithChildren
+  '/how-to-use': typeof HowToUseRoute
   '/level-test': typeof LevelTestRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/recovery': typeof RecoveryRoute
@@ -266,6 +283,7 @@ export interface FileRoutesById {
   '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
   '/_authenticated/app': typeof AuthenticatedAppRoute
   '/_authenticated/athletes': typeof AuthenticatedAthletesRouteWithChildren
+  '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
   '/_authenticated/coach': typeof AuthenticatedCoachRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/_authenticated/menu': typeof AuthenticatedMenuRoute
@@ -289,6 +307,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/exercises'
     | '/guides'
+    | '/how-to-use'
     | '/level-test'
     | '/privacy-policy'
     | '/recovery'
@@ -298,6 +317,7 @@ export interface FileRouteTypes {
     | '/achievements'
     | '/app'
     | '/athletes'
+    | '/calendar'
     | '/coach'
     | '/leaderboard'
     | '/menu'
@@ -319,6 +339,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/exercises'
     | '/guides'
+    | '/how-to-use'
     | '/level-test'
     | '/privacy-policy'
     | '/recovery'
@@ -328,6 +349,7 @@ export interface FileRouteTypes {
     | '/achievements'
     | '/app'
     | '/athletes'
+    | '/calendar'
     | '/coach'
     | '/leaderboard'
     | '/menu'
@@ -350,6 +372,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/exercises'
     | '/guides'
+    | '/how-to-use'
     | '/level-test'
     | '/privacy-policy'
     | '/recovery'
@@ -359,6 +382,7 @@ export interface FileRouteTypes {
     | '/_authenticated/achievements'
     | '/_authenticated/app'
     | '/_authenticated/athletes'
+    | '/_authenticated/calendar'
     | '/_authenticated/coach'
     | '/_authenticated/leaderboard'
     | '/_authenticated/menu'
@@ -382,6 +406,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   ExercisesRoute: typeof ExercisesRoute
   GuidesRoute: typeof GuidesRouteWithChildren
+  HowToUseRoute: typeof HowToUseRoute
   LevelTestRoute: typeof LevelTestRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RecoveryRoute: typeof RecoveryRoute
@@ -436,6 +461,13 @@ declare module '@tanstack/react-router' {
       path: '/level-test'
       fullPath: '/level-test'
       preLoaderRoute: typeof LevelTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-to-use': {
+      id: '/how-to-use'
+      path: '/how-to-use'
+      fullPath: '/how-to-use'
+      preLoaderRoute: typeof HowToUseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides': {
@@ -557,6 +589,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCoachRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/calendar': {
+      id: '/_authenticated/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof AuthenticatedCalendarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/athletes': {
       id: '/_authenticated/athletes'
       path: '/athletes'
@@ -619,6 +658,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAchievementsRoute: typeof AuthenticatedAchievementsRoute
   AuthenticatedAppRoute: typeof AuthenticatedAppRoute
   AuthenticatedAthletesRoute: typeof AuthenticatedAthletesRouteWithChildren
+  AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
   AuthenticatedCoachRoute: typeof AuthenticatedCoachRoute
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
   AuthenticatedMenuRoute: typeof AuthenticatedMenuRoute
@@ -630,6 +670,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAchievementsRoute: AuthenticatedAchievementsRoute,
   AuthenticatedAppRoute: AuthenticatedAppRoute,
   AuthenticatedAthletesRoute: AuthenticatedAthletesRouteWithChildren,
+  AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
   AuthenticatedCoachRoute: AuthenticatedCoachRoute,
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
   AuthenticatedMenuRoute: AuthenticatedMenuRoute,
@@ -661,6 +702,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   ExercisesRoute: ExercisesRoute,
   GuidesRoute: GuidesRouteWithChildren,
+  HowToUseRoute: HowToUseRoute,
   LevelTestRoute: LevelTestRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RecoveryRoute: RecoveryRoute,
@@ -675,3 +717,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

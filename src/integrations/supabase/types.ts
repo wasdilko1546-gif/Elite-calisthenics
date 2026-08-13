@@ -518,6 +518,48 @@ export type Database = {
         }
         Relationships: []
       }
+      workout_plans: {
+        Row: {
+          created_at: string
+          done: boolean
+          id: string
+          notes: string | null
+          notified_at: string | null
+          plan_date: string
+          plan_time: string | null
+          program_slug: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          done?: boolean
+          id?: string
+          notes?: string | null
+          notified_at?: string | null
+          plan_date: string
+          plan_time?: string | null
+          program_slug?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          done?: boolean
+          id?: string
+          notes?: string | null
+          notified_at?: string | null
+          plan_date?: string
+          plan_time?: string | null
+          program_slug?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       workout_sets: {
         Row: {
           created_at: string

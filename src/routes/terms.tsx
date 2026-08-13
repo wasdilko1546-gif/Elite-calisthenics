@@ -28,10 +28,18 @@ function TermsPage() {
           "Calisthenics training involves physical risk. Calisthenics Pro provides programming and educational content but is not a substitute for professional medical advice. Consult a qualified professional before starting any new training program. You assume all risk of injury.",
           "Калистеника связана с физическим риском. Calisthenics Pro предоставляет программы и образовательный контент, но не заменяет консультацию врача. Перед началом любой новой программы проконсультируйтесь с врачом. Все риски травм вы принимаете на себя."
         )}</p>
-        <h2 className="pt-4 text-base font-bold text-foreground">{L("Subscriptions", "Подписки")}</h2>
+        <h2 className="pt-4 text-base font-bold text-foreground">{L("Subscriptions and payments", "Подписки и оплата")}</h2>
         <p>{L(
-          "Pro and Elite plans can be cancelled at any time from your profile. Calists earned in-app are non-refundable and have no cash value.",
-          "Тарифы Pro и Elite можно отменить в любой момент из профиля. Заработанные Calists не возвращаются деньгами и не имеют денежной стоимости."
+          "Pro and Elite subscriptions are digital products. Access is granted immediately after the payment is confirmed.",
+          "Тарифы Pro и Elite — цифровые продукты. Доступ открывается сразу после подтверждения оплаты."
+        )}</p>
+        <p className="rounded-2xl border border-destructive/40 bg-destructive/5 p-4 font-semibold text-foreground">{L(
+          "NO REFUNDS. All payments are final. A paid subscription cannot be refunded, cancelled retroactively, exchanged or transferred to another account — including cases of partial use or unused time. By completing the payment you confirm that you agree to this condition.",
+          "ВОЗВРАТА ДЕНЕГ НЕТ. Все платежи окончательные. Оплаченная подписка не подлежит возврату, отмене с возвратом средств, обмену или переносу на другой аккаунт — в том числе при частичном или неиспользованном сроке. Совершая оплату, вы подтверждаете согласие с этим условием."
+        )}</p>
+        <p>{L(
+          "A subscription does not renew automatically: when the paid period ends, the account returns to the free Starter plan. Calists earned in-app are virtual points — they are non-refundable and have no cash value.",
+          "Подписка не продлевается автоматически: по окончании оплаченного срока аккаунт возвращается на бесплатный тариф Starter. Заработанные Calists — виртуальные баллы, они не обмениваются на деньги и не имеют денежной стоимости."
         )}</p>
       </article>
     </SiteLayout>

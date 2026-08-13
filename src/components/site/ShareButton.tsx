@@ -3,6 +3,7 @@ import { Share2, Check, Coins } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useI18n } from "@/i18n/i18n";
+import { SITE_URL } from "@/lib/site";
 
 type Props = { compact?: boolean; className?: string };
 
@@ -16,7 +17,8 @@ export function ShareButton({ compact = false, className = "" }: Props) {
     if (busy) return;
     setBusy(true);
 
-    const url = typeof window !== "undefined" ? window.location.origin : "https://cali-flow-elite.lovable.app";
+    // Always share the public production URL — preview URLs are not accessible to other people.
+    const url = SITE_URL;
     const title = "Calisthenics Pro";
     const text = L(
       "Train calisthenics on bars with adaptive programs, recovery tracking and seasons. Join me:",
