@@ -214,6 +214,94 @@ export const programs: Program[] = [
     ],
     requiredPlan: "elite",
   },
+  {
+    slug: "pro-hypertrophy-bars",
+    name: "PRO Bar Hypertrophy",
+    nameRu: "PRO Гипертрофия на брусьях",
+    tagline: "Pro-only 12-week mass block on bars.",
+    taglineRu: "12-недельный блок массы только для PRO.",
+    difficulty: "Intermediate",
+    weeks: 12,
+    sessionsPerWeek: 4,
+    category: "Strength",
+    description:
+      "A PRO-exclusive hypertrophy block: weighted pull-ups and dips, tempo work, mechanical drop sets and a deload every fourth week.",
+    descriptionRu:
+      "Эксклюзивный для PRO блок гипертрофии: подтягивания и брусья с весом, темповая работа, механические дроп-сеты и разгрузка каждую 4-ю неделю.",
+    schedule: [
+      { day: "Mon", focus: "Heavy weighted pull", focusRu: "Тяжёлая тяга с весом" },
+      { day: "Tue", focus: "Weighted dips + chest", focusRu: "Брусья с весом + грудь" },
+      { day: "Thu", focus: "Volume pull + rows", focusRu: "Объёмная тяга + тяги" },
+      { day: "Sat", focus: "Push volume + core", focusRu: "Объём жима + кор" },
+    ],
+    requiredPlan: "pro",
+  },
+  {
+    slug: "pro-explosive-power",
+    name: "PRO Explosive Power",
+    nameRu: "PRO Взрывная сила",
+    tagline: "Pro-only power block for clean muscle-ups.",
+    taglineRu: "Силовой блок для чистых выходов — только PRO.",
+    difficulty: "Intermediate",
+    weeks: 10,
+    sessionsPerWeek: 3,
+    category: "Pull",
+    description:
+      "PRO-exclusive plyometric pulling: explosive pull-ups, high pulls, transition drills and jump dips to build rate of force development.",
+    descriptionRu:
+      "Эксклюзивный для PRO плиометрический блок: взрывные подтягивания, высокие тяги, отработка перехода и прыжковые брусья для скорости развития усилия.",
+    schedule: [
+      { day: "Mon", focus: "Explosive pull-ups", focusRu: "Взрывные подтягивания" },
+      { day: "Wed", focus: "Transition + high pull", focusRu: "Переход + высокая тяга" },
+      { day: "Fri", focus: "Jump dips + core", focusRu: "Прыжковые брусья + кор" },
+    ],
+    requiredPlan: "pro",
+  },
+  {
+    slug: "elite-planche",
+    name: "ELITE Planche Road",
+    nameRu: "ELITE Дорога к планше",
+    tagline: "Elite-only 24-week straight-arm strength road.",
+    taglineRu: "24 недели прямой руки — только ELITE.",
+    difficulty: "Advanced",
+    weeks: 24,
+    sessionsPerWeek: 4,
+    category: "Skill",
+    description:
+      "The full ELITE planche progression: planche leans, tuck and advanced tuck holds, straddle work, plus dedicated wrist and scapula prep.",
+    descriptionRu:
+      "Полная ELITE-прогрессия планша: наклоны, тук и продвинутый тук, работа в straddle, а также отдельная подготовка кистей и лопаток.",
+    schedule: [
+      { day: "Mon", focus: "Planche lean + presses", focusRu: "Наклон планша + жимы" },
+      { day: "Tue", focus: "Tuck holds", focusRu: "Удержания тук" },
+      { day: "Thu", focus: "Straddle work", focusRu: "Работа straddle" },
+      { day: "Sat", focus: "Wrist + scapula prep", focusRu: "Кисти + лопатки" },
+    ],
+    requiredPlan: "elite",
+  },
+  {
+    slug: "elite-total-athlete",
+    name: "ELITE Total Athlete",
+    nameRu: "ELITE Полный атлет",
+    tagline: "Elite-only 16-week strength, skill and conditioning fusion.",
+    taglineRu: "16 недель силы, скилла и кондиции — только ELITE.",
+    difficulty: "Advanced",
+    weeks: 16,
+    sessionsPerWeek: 5,
+    category: "Strength",
+    description:
+      "The most complete ELITE block on the platform: weighted strength, static skills, legs, conditioning circuits and structured recovery days.",
+    descriptionRu:
+      "Самый полный ELITE-блок на платформе: сила с весом, статические элементы, ноги, кондиционные круги и структурированные дни восстановления.",
+    schedule: [
+      { day: "Mon", focus: "Max strength pull", focusRu: "Максимальная тяга" },
+      { day: "Tue", focus: "Static skills", focusRu: "Статические элементы" },
+      { day: "Wed", focus: "Legs + posterior chain", focusRu: "Ноги + задняя цепь" },
+      { day: "Fri", focus: "Max strength push", focusRu: "Максимальный жим" },
+      { day: "Sun", focus: "Conditioning circuit", focusRu: "Кондиционный круг" },
+    ],
+    requiredPlan: "elite",
+  },
 ];
 
 /** Build week-by-week breakdown from a program's schedule, with simple progression notes. */
