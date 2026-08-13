@@ -1,12 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useI18n } from "@/i18n/i18n";
-import { formatPrice, type Currency } from "@/lib/plans";
+import { formatPrice, type Currency, type BillingPeriod } from "@/lib/plans";
+import { supabase } from "@/integrations/supabase/client";
+import { CheckoutDialog } from "@/components/site/CheckoutDialog";
 
 export function Pricing() {
   const { t, lang } = useI18n();
+  const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const [currency, setCurrency] = useState<Currency>(lang === "ru" ? "UZS" : "USD");
+  const [period, setPeriod] = useState<BillingPeriod>("1m");
+  const [signedIn, setSignedIn] = useState(false);
+  const [checkout, setCheckout] = useState<"pro" | "elite" | null>(null);
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setSignedIn(Boolean(data.user)));
+  }, []);
+
+  const startCheckout = (plan: "pro" | "elite") => {
+    if (!signedIn) {
+      sessionStorage.setItem("pending_plan", plan);
+      window.location.href = `/auth?plan=${plan}`;
+      return;
+    }
+    setCheckout(plan);
+  };
   const plans = [
     {
       slug: "starter",
