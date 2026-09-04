@@ -390,7 +390,7 @@ function RecoveryTab() {
           </div>
         </div>
         <div className="mt-6 space-y-5">
-          <Slider icon={Bed} label={L("Sleep", "Сон")} value={sleep} set={setSleep} min={0} max={12} step={0.5} suffix="h" />
+          <Slider icon={Bed} label={L("Sleep", "Сон")} value={sleep} set={setSleep} min={0} max={12} step={0.5} suffix={L("h", " ч")} />
           <Slider icon={Apple} label={L("Nutrition", "Питание")} value={nutrition} set={setNutrition} suffix="/5" />
           <Slider icon={Activity} label={L("Wellbeing", "Самочувствие")} value={wellbeing} set={setWellbeing} suffix="/5" />
           <Slider icon={Battery} label={L("Muscle fatigue", "Усталость мышц")} value={fatigue} set={setFatigue} suffix="/5" />
@@ -417,7 +417,7 @@ function RecoveryTab() {
             {recent.map((r) => (
               <li key={r.id} className="flex items-center justify-between py-2 text-xs">
                 <span>{r.log_date}</span>
-                <span className="text-muted-foreground">{L("Sleep", "Сон")} {r.sleep_hours}h · {L("Well", "Самоч")} {r.wellbeing}/5</span>
+                <span className="text-muted-foreground">{L("Sleep", "Сон")} {r.sleep_hours}{L("h", " ч")} · {L("Well", "Самоч")} {r.wellbeing}/5</span>
               </li>
             ))}
           </ul>

@@ -30,13 +30,15 @@ import catMobility from "@/assets/cat-mobility.jpg";
 export const Route = createFileRoute("/exercises")({
   head: () => ({
     meta: [
-      { title: "Exercise Library — Elite Calisthenics" },
-      { name: "description", content: "Searchable library of bodyweight exercises for bars: pull-ups, dips, core, grip, mobility and more." },
-      { property: "og:title", content: "Exercise Library — Elite Calisthenics" },
-      { property: "og:description", content: "Every bodyweight movement you need, documented with form cues and common mistakes." },
-      { property: "og:url", content: "/exercises" },
+      { title: "Упражнения по калистенике — Elite Calisthenics" },
+      { name: "description", content: "Библиотека упражнений по калистенике: подтягивания, брусья, кор, хват, мобильность и техника выполнения." },
+      { property: "og:title", content: "Упражнения по калистенике — Elite Calisthenics" },
+      { property: "og:description", content: "Упражнения с подсказками по технике, частыми ошибками и видео." },
+      { property: "og:url", content: "https://elite-calisthenics.lovable.app/exercises" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/exercises" }],
+    links: [{ rel: "canonical", href: "https://elite-calisthenics.lovable.app/exercises" }],
   }),
   component: ExercisesPage,
 });
@@ -122,11 +124,11 @@ function ExercisesPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={L("Search exercises, muscles, cues…", "Поиск: упражнения, мышцы, техника…")}
-              aria-label="Search exercises"
+              aria-label={L("Search exercises", "Поиск упражнений")}
               className="w-full rounded-full border border-border bg-surface py-3.5 pl-11 pr-11 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
             {query && (
-              <button onClick={() => setQuery("")} aria-label="Clear" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:bg-secondary hover:text-foreground">
+              <button onClick={() => setQuery("")} aria-label={L("Clear", "Очистить поиск")} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:bg-secondary hover:text-foreground">
                 <X className="h-4 w-4" />
               </button>
             )}
@@ -233,9 +235,9 @@ function ExercisesPage() {
 
                 {!locked && (
                   <div className="space-y-2">
-                    <div className="aspect-video overflow-hidden rounded-xl border border-border bg-black">
+                    <div className="aspect-video overflow-hidden rounded-xl border border-border bg-background">
                       {selected.videoUrl ? (
-                        <iframe src={selected.videoUrl} title={selected.name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="h-full w-full" />
+                        <iframe src={selected.videoUrl} title={tx(selected).name} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="h-full w-full" />
                       ) : (
                         <img src={categoryImage[selected.category]} alt={`${tCat(selected.category)} — ${tx(selected).name}`} className="h-full w-full object-cover" />
                       )}

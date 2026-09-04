@@ -352,15 +352,15 @@ const LanguageContext = createContext<Ctx | null>(null);
 const STORAGE_KEY = "cali.lang";
 
 function getInitial(): Lang {
-  if (typeof window === "undefined") return "en";
+  if (typeof window === "undefined") return "ru";
   const stored = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
   if (stored === "en" || stored === "ru") return stored;
   const nav = window.navigator?.language?.toLowerCase() ?? "";
-  return nav.startsWith("ru") ? "ru" : "en";
+  return nav.startsWith("en") ? "en" : "ru";
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const [lang, setLangState] = useState<Lang>("ru");
 
   useEffect(() => {
     setLangState(getInitial());
