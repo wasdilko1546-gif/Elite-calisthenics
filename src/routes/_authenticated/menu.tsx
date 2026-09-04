@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/_authenticated/menu")({
   head: () => ({
     meta: [
-      { title: "Nutrition — Calisthenics Pro" },
+      { title: "Nutrition — Elite Calisthenics" },
       { name: "robots", content: "noindex" },
     ],
   }),

@@ -5,8 +5,8 @@ import { useI18n } from "@/i18n/i18n";
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — Calisthenics Pro" },
-      { name: "description", content: "How Calisthenics Pro collects, uses and protects your data." },
+      { title: "Privacy Policy — Elite Calisthenics" },
+      { name: "description", content: "How Elite Calisthenics collects, uses and protects your data." },
     ],
   }),
   component: PrivacyPage,

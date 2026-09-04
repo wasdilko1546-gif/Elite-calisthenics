@@ -6,7 +6,7 @@ const quotes = {
   en: [
     { q: "The body achieves what the mind believes.", a: "Napoleon Hill" },
     { q: "Strength does not come from winning. Your struggles develop your strengths.", a: "Arnold Schwarzenegger" },
-    { q: "You don't have to be extreme — just consistent.", a: "Calisthenics Pro" },
+    { q: "You don't have to be extreme — just consistent.", a: "Elite Calisthenics" },
     { q: "Every pull-up is a victory over the version of you who couldn't.", a: "Hannibal For King" },
     { q: "Discipline is choosing what you want most over what you want now.", a: "Abraham Lincoln" },
     { q: "Your only limit is the story you keep telling yourself.", a: "Frank Medrano" },
@@ -14,7 +14,7 @@ const quotes = {
   ru: [
     { q: "Тело делает то, во что верит разум.", a: "Наполеон Хилл" },
     { q: "Сила приходит не из побед — а из борьбы, которая делает тебя сильнее.", a: "Арнольд Шварценеггер" },
-    { q: "Не нужно быть экстремальным — нужно быть постоянным.", a: "Calisthenics Pro" },
+    { q: "Не нужно быть экстремальным — нужно быть постоянным.", a: "Elite Calisthenics" },
     { q: "Каждое подтягивание — победа над тем, кем ты был вчера.", a: "Ганнибал Кинг" },
     { q: "Дисциплина — это выбор главного над сиюминутным.", a: "Авраам Линкольн" },
     { q: "Твой единственный предел — история, которую ты себе рассказываешь.", a: "Фрэнк Медрано" },

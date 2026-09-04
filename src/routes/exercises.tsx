@@ -30,9 +30,9 @@ import catMobility from "@/assets/cat-mobility.jpg";
 export const Route = createFileRoute("/exercises")({
   head: () => ({
     meta: [
-      { title: "Exercise Library — Calisthenics Pro" },
+      { title: "Exercise Library — Elite Calisthenics" },
       { name: "description", content: "Searchable library of bodyweight exercises for bars: pull-ups, dips, core, grip, mobility and more." },
-      { property: "og:title", content: "Exercise Library — Calisthenics Pro" },
+      { property: "og:title", content: "Exercise Library — Elite Calisthenics" },
       { property: "og:description", content: "Every bodyweight movement you need, documented with form cues and common mistakes." },
       { property: "og:url", content: "/exercises" },
     ],

@@ -9,7 +9,7 @@ import { achievementIcons, runAchievementCheck, type Achievement } from "@/lib/a
 export const Route = createFileRoute("/_authenticated/achievements")({
   head: () => ({
     meta: [
-      { title: "Achievements — Calisthenics Pro" },
+      { title: "Achievements — Elite Calisthenics" },
       { name: "robots", content: "noindex" },
     ],
   }),

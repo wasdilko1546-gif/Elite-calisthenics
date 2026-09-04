@@ -79,14 +79,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Calisthenics Pro — Elite Bodyweight Training" },
+      { title: "Elite Calisthenics — Elite Bodyweight Training" },
       {
         name: "description",
         content:
           "The premium calisthenics platform for pull-up bars and parallel bars.",
       },
       { name: "theme-color", content: "#0a0f1a" },
-      { property: "og:site_name", content: "Calisthenics Pro" },
+      { property: "og:site_name", content: "Elite Calisthenics" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -117,8 +117,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "Calisthenics Pro",
-          url: "https://cali-flow-elite.lovable.app",
+          name: "Elite Calisthenics",
+          url: "https://elite-calisthenics.lovable.app",
           description:
             "Elite calisthenics training platform for pull-up bars and parallel bars — adaptive programs, AI coach, and progress tracking.",
         }),
@@ -128,8 +128,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "Calisthenics Pro",
-          url: "https://cali-flow-elite.lovable.app",
+          name: "Elite Calisthenics",
+          url: "https://elite-calisthenics.lovable.app",
           inLanguage: ["en", "ru"],
         }),
       },

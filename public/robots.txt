@@ -11,4 +11,4 @@ Disallow: /leaderboard
 Disallow: /auth
 Disallow: /reset-password
 
-Sitemap: https://cali-flow-elite.lovable.app/sitemap.xml
+Sitemap: https://elite-calisthenics.lovable.app/sitemap.xml

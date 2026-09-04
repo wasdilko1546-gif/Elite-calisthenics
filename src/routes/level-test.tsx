@@ -10,9 +10,9 @@ import { GOALS } from "@/data/training";
 export const Route = createFileRoute("/level-test")({
   head: () => ({
     meta: [
-      { title: "Test Your Level — Calisthenics Pro" },
+      { title: "Test Your Level — Elite Calisthenics" },
       { name: "description", content: "Answer 4 quick questions and get a personalized calisthenics program with your level." },
-      { property: "og:title", content: "Test Your Level — Calisthenics Pro" },
+      { property: "og:title", content: "Test Your Level — Elite Calisthenics" },
       { property: "og:description", content: "A 60-second test that generates a personal calisthenics plan." },
     ],
     links: [{ rel: "canonical", href: "/level-test" }],

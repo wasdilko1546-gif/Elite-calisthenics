@@ -10,9 +10,9 @@ import { useI18n } from "@/i18n/i18n";
 export const Route = createFileRoute("/programs/")({
   head: () => ({
     meta: [
-      { title: "Training Programs — Calisthenics Pro" },
+      { title: "Training Programs — Elite Calisthenics" },
       { name: "description", content: "Structured calisthenics programs from your first pull-up to the front lever, designed by elite coaches." },
-      { property: "og:title", content: "Training Programs — Calisthenics Pro" },
+      { property: "og:title", content: "Training Programs — Elite Calisthenics" },
       { property: "og:description", content: "Beginner to advanced bodyweight strength programs for bars." },
       { property: "og:url", content: "/programs" },
     ],

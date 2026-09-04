@@ -31,7 +31,7 @@ export const programs: Program[] = [
     description:
       "A structured 8-week progression using negatives, scapular pulls, and band-assisted reps to build the strength for your first unassisted pull-up.",
     descriptionRu:
-      "Программа на 8 недель: негативы, скапулярные подтягивания и работа с резинкой — чтобы дойти до первого подтягивания без помощи.",
+      "Пошаговая программа: негативы, скапулярные подтягивания и работа с резинкой для постепенного освоения первого подтягивания.",
     schedule: [
       { day: "Mon", focus: "Scapular strength + negatives", focusRu: "Скапулярные + негативы" },
       { day: "Wed", focus: "Band-assisted pulls", focusRu: "Подтягивания с резинкой" },

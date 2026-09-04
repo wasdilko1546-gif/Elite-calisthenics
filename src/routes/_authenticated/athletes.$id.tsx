@@ -18,7 +18,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/_authenticated/athletes/$id")({
   head: () => ({
     meta: [
-      { title: "Athlete profile — Calisthenics Pro" },
+      { title: "Athlete profile — Elite Calisthenics" },
       { name: "description", content: "Athlete body stats, strength titles and friend requests." },
       { name: "robots", content: "noindex" },
     ],

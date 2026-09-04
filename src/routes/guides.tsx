@@ -7,9 +7,9 @@ import { BookOpen, ArrowRight } from "lucide-react";
 export const Route = createFileRoute("/guides")({
   head: () => ({
     meta: [
-      { title: "Guides — Calisthenics Pro" },
+      { title: "Guides — Elite Calisthenics" },
       { name: "description", content: "Practical calisthenics guides: pull-ups from zero, muscle-up, front lever, grip strength, teen training." },
-      { property: "og:title", content: "Guides — Calisthenics Pro" },
+      { property: "og:title", content: "Guides — Elite Calisthenics" },
       { property: "og:description", content: "Practical calisthenics guides with text, video and programs." },
     ],
     links: [{ rel: "canonical", href: "/guides" }],

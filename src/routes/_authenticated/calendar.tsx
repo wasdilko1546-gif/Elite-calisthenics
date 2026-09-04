@@ -10,12 +10,12 @@ import { programs } from "@/data/training";
 export const Route = createFileRoute("/_authenticated/calendar")({
   head: () => ({
     meta: [
-      { title: "Training calendar — Calisthenics Pro" },
+      { title: "Training calendar — Elite Calisthenics" },
       {
         name: "description",
         content: "Plan your training sessions on a calendar and get a reminder on your phone on training days.",
       },
-      { property: "og:title", content: "Training calendar — Calisthenics Pro" },
+      { property: "og:title", content: "Training calendar — Elite Calisthenics" },
       { property: "og:description", content: "Plan sessions and get reminders on training days." },
       { name: "robots", content: "noindex" },
     ],

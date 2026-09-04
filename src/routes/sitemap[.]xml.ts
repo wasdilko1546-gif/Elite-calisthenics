@@ -3,7 +3,7 @@ import type {} from "@tanstack/react-start";
 import { programs } from "@/data/training";
 import { GUIDES } from "@/data/guides";
 
-const BASE_URL = "https://cali-flow-elite.lovable.app";
+const BASE_URL = "https://elite-calisthenics.lovable.app";
 
 interface SitemapEntry {
   path: string;

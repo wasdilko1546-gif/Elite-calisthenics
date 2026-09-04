@@ -16,7 +16,7 @@ import { OnboardingDialog } from "@/components/onboarding/OnboardingDialog";
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => ({
     meta: [
-      { title: "Training App — Calisthenics Pro" },
+      { title: "Training App — Elite Calisthenics" },
       { name: "robots", content: "noindex" },
     ],
   }),
