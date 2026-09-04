@@ -78,35 +78,6 @@ export function Testimonials() {
     load();
   };
 
-  const demo: (Review & { demo?: true })[] = [
-    {
-      id: "demo-1", user_id: "demo", display_name: "Ruslan", rating: 5, demo: true,
-      created_at: new Date(Date.now() - 6 * 86400000).toISOString(),
-      content: L(
-        "Went from 2 to 9 strict pull-ups in seven weeks. The program schedule and the rep log keep me honest.",
-        "За семь недель вырос с 2 до 9 строгих подтягиваний. Расписание программы и лог повторений реально дисциплинируют.",
-      ),
-    },
-    {
-      id: "demo-2", user_id: "demo", display_name: "Nika", rating: 5, demo: true,
-      created_at: new Date(Date.now() - 12 * 86400000).toISOString(),
-      content: L(
-        "The level test built a plan that actually matched my level, and the AI coach fixed my dip technique.",
-        "Тест уровня собрал программу точно под меня, а AI-коуч поправил технику на брусьях.",
-      ),
-    },
-    {
-      id: "demo-3", user_id: "demo", display_name: "Timur", rating: 4, demo: true,
-      created_at: new Date(Date.now() - 20 * 86400000).toISOString(),
-      content: L(
-        "Streaks and Calists make training addictive. Still early access, but everything I need already works.",
-        "Серии и Calists затягивают. Пока ранний доступ, но всё нужное уже работает.",
-      ),
-    },
-  ];
-
-  const shown: (Review & { demo?: true })[] = reviews.length > 0 ? reviews : demo;
-
   const initials = (n: string) =>
     n.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
@@ -118,15 +89,15 @@ export function Testimonials() {
             <MessageSquare className="h-3 w-3" /> {L("Reviews", "Отзывы")}
           </div>
           <h2 className="mt-5 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
-            {L("Real athletes,", "Реальные атлеты,")}{" "}
+            {L("Built for athletes", "Создано для спортсменов,")}{" "}
             <span className="bg-gradient-primary bg-clip-text text-transparent">
-              {L("real reviews.", "реальные отзывы.")}
+              {L("who track real progress.", "которые хотят видеть свой реальный прогресс.")}
             </span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground">
             {L(
-              "Every review comes from a verified account on the platform.",
-              "Каждый отзыв — от подтверждённого аккаунта на платформе.",
+              "Elite Calisthenics is in beta. Become one of the first athletes to track your progress.",
+              "Elite Calisthenics находится в beta. Стань одним из первых спортсменов, которые отслеживают свой прогресс.",
             )}
           </p>
         </div>
@@ -179,12 +150,12 @@ export function Testimonials() {
           {reviews.length === 0 && (
             <div className="md:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-accent/40 bg-accent/5 p-4 text-center text-xs text-muted-foreground">
               {L(
-                "Early access — the reviews below are demo examples. Yours will replace them.",
-                "Ранний доступ — отзывы ниже демонстрационные. Твой отзыв заменит их.",
+                "No reviews yet. Be the first to share an honest experience.",
+                "Отзывов пока нет. Стань первым, кто поделится честным опытом.",
               )}
             </div>
           )}
-          {shown.map((r, i) => (
+          {reviews.map((r, i) => (
             <motion.article
               key={r.id}
               initial={{ opacity: 0, y: 16 }}
@@ -200,11 +171,6 @@ export function Testimonials() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className="truncate text-sm font-bold">@{r.display_name}</span>
-                    {r.demo && (
-                      <span className="rounded-full border border-accent/40 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-accent">
-                        {L("Demo", "Демо")}
-                      </span>
-                    )}
                   </div>
                   <div className="flex items-center gap-1">
                     {Array.from({ length: 5 }).map((_, idx) => (
