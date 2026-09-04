@@ -10,9 +10,9 @@ import { DuelsSection } from "@/components/site/DuelsSection";
 export const Route = createFileRoute("/challenges")({
   head: () => ({
     meta: [
-      { title: "Challenges & Leaderboards — Calisthenics Pro" },
+      { title: "Challenges & Leaderboards — Elite Calisthenics" },
       { name: "description", content: "Join community challenges, earn athlete titles and climb the global calisthenics leaderboard." },
-      { property: "og:title", content: "Challenges & Leaderboards — Calisthenics Pro" },
+      { property: "og:title", content: "Challenges & Leaderboards — Elite Calisthenics" },
       { property: "og:description", content: "Weekly calisthenics challenges, athlete titles and global ranking." },
     ],
     links: [{ rel: "canonical", href: "/challenges" }],

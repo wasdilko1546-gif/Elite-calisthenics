@@ -10,13 +10,15 @@ import { useI18n } from "@/i18n/i18n";
 export const Route = createFileRoute("/programs/")({
   head: () => ({
     meta: [
-      { title: "Training Programs — Calisthenics Pro" },
-      { name: "description", content: "Structured calisthenics programs from your first pull-up to the front lever, designed by elite coaches." },
-      { property: "og:title", content: "Training Programs — Calisthenics Pro" },
-      { property: "og:description", content: "Beginner to advanced bodyweight strength programs for bars." },
-      { property: "og:url", content: "/programs" },
+      { title: "Программы тренировок — Elite Calisthenics" },
+      { name: "description", content: "Структурированные программы по калистенике для турника и брусьев — от начального до продвинутого уровня." },
+      { property: "og:title", content: "Программы тренировок — Elite Calisthenics" },
+      { property: "og:description", content: "Пошаговые программы по калистенике для любого уровня подготовки." },
+      { property: "og:url", content: "https://elite-calisthenics.lovable.app/programs" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/programs" }],
+    links: [{ rel: "canonical", href: "https://elite-calisthenics.lovable.app/programs" }],
   }),
   component: ProgramsPage,
 });

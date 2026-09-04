@@ -7,7 +7,7 @@ import { ArrowLeft, Play, Check } from "lucide-react";
 export const Route = createFileRoute("/guides/$slug")({
   head: ({ params }) => {
     const g = GUIDES.find((x) => x.slug === params.slug);
-    const title = g ? `${g.title} — Calisthenics Pro` : "Guide — Calisthenics Pro";
+    const title = g ? `${g.title} — Elite Calisthenics` : "Guide — Elite Calisthenics";
     const desc = g?.intro ?? "Calisthenics guide.";
     return {
       meta: [

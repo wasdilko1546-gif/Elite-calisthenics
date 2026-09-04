@@ -12,13 +12,13 @@ import { useI18n } from "@/i18n/i18n";
 export const Route = createFileRoute("/recovery")({
   head: () => ({
     meta: [
-      { title: "Recovery — Sleep, Nutrition & Rest | Calisthenics Pro" },
+      { title: "Recovery — Sleep, Nutrition & Rest | Elite Calisthenics" },
       {
         name: "description",
         content:
           "How to recover like an athlete — sleep, nutrition and muscle recovery for calisthenics.",
       },
-      { property: "og:title", content: "Recovery — Calisthenics Pro" },
+      { property: "og:title", content: "Recovery — Elite Calisthenics" },
       {
         property: "og:description",
         content:

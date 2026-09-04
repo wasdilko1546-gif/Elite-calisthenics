@@ -31,7 +31,7 @@ export const programs: Program[] = [
     description:
       "A structured 8-week progression using negatives, scapular pulls, and band-assisted reps to build the strength for your first unassisted pull-up.",
     descriptionRu:
-      "Программа на 8 недель: негативы, скапулярные подтягивания и работа с резинкой — чтобы дойти до первого подтягивания без помощи.",
+      "Пошаговая программа: негативы, скапулярные подтягивания и работа с резинкой для постепенного освоения первого подтягивания.",
     schedule: [
       { day: "Mon", focus: "Scapular strength + negatives", focusRu: "Скапулярные + негативы" },
       { day: "Wed", focus: "Band-assisted pulls", focusRu: "Подтягивания с резинкой" },
@@ -431,13 +431,13 @@ export const GOALS: Goal[] = [
   {
     slug: "front-lever",
     name: "Front Lever",
-    nameRu: "Front Lever",
+    nameRu: "Передний вис",
     stages: [
       { title: "Tuck front lever 10s", titleRu: "Группировка 10с" },
       { title: "Advanced tuck 10s", titleRu: "Продвинутая группировка 10с" },
-      { title: "One-leg front lever 5s", titleRu: "Одноногий FL 5с" },
-      { title: "Straddle front lever 5s", titleRu: "Straddle FL 5с" },
-      { title: "Full front lever 5s", titleRu: "Полный Front Lever 5с" },
+      { title: "One-leg front lever 5s", titleRu: "Передний вис на одной ноге 5с" },
+      { title: "Straddle front lever 5s", titleRu: "Передний вис ноги врозь 5с" },
+      { title: "Full front lever 5s", titleRu: "Полный передний вис 5с" },
     ],
   },
 ];

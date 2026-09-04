@@ -8,7 +8,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Reset password — Calisthenics Pro" },
+      { title: "Reset password — Elite Calisthenics" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -51,7 +51,7 @@ function ResetPasswordPage() {
           <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-primary shadow-[var(--shadow-glow-primary)]">
             <Dumbbell className="h-5 w-5 text-primary-foreground" strokeWidth={2.5} />
           </div>
-          <span className="text-sm font-bold tracking-tight">CALISTHENICS PRO</span>
+          <span className="text-sm font-bold tracking-tight">ELITE CALISTHENICS</span>
         </Link>
         <div className="w-full rounded-3xl border border-border bg-card p-8">
           <h1 className="text-2xl font-bold">{L("Set a new password", "Новый пароль")}</h1>

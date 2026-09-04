@@ -15,7 +15,7 @@ import { achievementIcons, type Achievement } from "@/lib/achievements";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — Calisthenics Pro" },
+      { title: "Dashboard — Elite Calisthenics" },
       { name: "robots", content: "noindex" },
     ],
   }),

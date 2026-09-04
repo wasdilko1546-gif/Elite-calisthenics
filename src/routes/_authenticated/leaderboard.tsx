@@ -9,7 +9,7 @@ import { titleFor, titleName } from "@/lib/titles";
 export const Route = createFileRoute("/_authenticated/leaderboard")({
   head: () => ({
     meta: [
-      { title: "Leaderboard — Calisthenics Pro" },
+      { title: "Leaderboard — Elite Calisthenics" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -54,8 +54,8 @@ function LeaderboardPage() {
         eyebrow={L("Season ranking", "Рейтинг сезона")}
         title={L("Leaderboard", "Лидерборд")}
         subtitle={L(
-          "Real athletes, real Calists. Train more, climb higher.",
-          "Реальные атлеты, реальные Calists. Тренируйся больше — поднимайся выше.",
+          "The season ranking is based on Calists earned in completed workouts.",
+          "Рейтинг сезона основан на Calists, заработанных в завершённых тренировках.",
         )}
       />
       <section className="pb-24">

@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
 import { type PlanTier } from "@/lib/plans";
 import { exercises } from "@/data/training";
+import { exerciseRu } from "@/data/exercises.ru";
 import { toast } from "sonner";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { OnboardingDialog } from "@/components/onboarding/OnboardingDialog";
@@ -15,7 +16,7 @@ import { OnboardingDialog } from "@/components/onboarding/OnboardingDialog";
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => ({
     meta: [
-      { title: "Training App — Calisthenics Pro" },
+      { title: "Training App — Elite Calisthenics" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -254,7 +255,7 @@ function TrainTab({ onChange, profile }: { onChange: () => void; profile: Profil
             <div className="text-sm font-semibold">{L("Add set", "Добавить подход")}</div>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_auto]">
               <select value={exSlug} onChange={(e) => setExSlug(e.target.value)} className="rounded-lg border border-border bg-background px-3 py-2.5 text-sm">
-                {exercises.map((e) => <option key={e.slug} value={e.slug}>{e.name}</option>)}
+                {exercises.map((e) => <option key={e.slug} value={e.slug}>{lang === "ru" ? exerciseRu[e.slug]?.name ?? e.name : e.name}</option>)}
               </select>
               <input
                 type="number"
@@ -282,7 +283,7 @@ function TrainTab({ onChange, profile }: { onChange: () => void; profile: Profil
                 return (
                   <li key={s.id} className="flex items-center justify-between px-5 py-3">
                     <div>
-                      <div className="text-sm font-medium">{i + 1}. {ex?.name ?? s.exercise_slug}</div>
+                      <div className="text-sm font-medium">{i + 1}. {ex ? (lang === "ru" ? exerciseRu[ex.slug]?.name ?? ex.name : ex.name) : s.exercise_slug}</div>
                     </div>
                     <div className="text-sm font-bold text-accent">{s.reps} {L("reps", "повт")}</div>
                   </li>
@@ -389,7 +390,7 @@ function RecoveryTab() {
           </div>
         </div>
         <div className="mt-6 space-y-5">
-          <Slider icon={Bed} label={L("Sleep", "Сон")} value={sleep} set={setSleep} min={0} max={12} step={0.5} suffix="h" />
+          <Slider icon={Bed} label={L("Sleep", "Сон")} value={sleep} set={setSleep} min={0} max={12} step={0.5} suffix={L("h", " ч")} />
           <Slider icon={Apple} label={L("Nutrition", "Питание")} value={nutrition} set={setNutrition} suffix="/5" />
           <Slider icon={Activity} label={L("Wellbeing", "Самочувствие")} value={wellbeing} set={setWellbeing} suffix="/5" />
           <Slider icon={Battery} label={L("Muscle fatigue", "Усталость мышц")} value={fatigue} set={setFatigue} suffix="/5" />
@@ -416,7 +417,7 @@ function RecoveryTab() {
             {recent.map((r) => (
               <li key={r.id} className="flex items-center justify-between py-2 text-xs">
                 <span>{r.log_date}</span>
-                <span className="text-muted-foreground">{L("Sleep", "Сон")} {r.sleep_hours}h · {L("Well", "Самоч")} {r.wellbeing}/5</span>
+                <span className="text-muted-foreground">{L("Sleep", "Сон")} {r.sleep_hours}{L("h", " ч")} · {L("Well", "Самоч")} {r.wellbeing}/5</span>
               </li>
             ))}
           </ul>

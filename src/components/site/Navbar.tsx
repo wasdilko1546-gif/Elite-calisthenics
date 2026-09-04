@@ -84,15 +84,15 @@ export function Navbar() {
             <div className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white shadow-[0_0_20px_-4px_rgba(59,130,246,0.5)] ring-1 ring-white/80">
               <img
                 src={logoAsset.url}
-                alt="Calisthenics Pro"
+                alt="Elite Calisthenics"
                 width={44}
                 height={44}
                 className="h-9 w-9 object-contain"
               />
             </div>
             <div className="hidden min-w-0 flex-col leading-none sm:flex">
-              <span className="truncate text-sm font-bold tracking-tight">CALISTHENICS</span>
-              <span className="text-[10px] font-semibold tracking-[0.3em] text-accent">PRO</span>
+              <span className="truncate text-sm font-bold tracking-tight">ELITE</span>
+              <span className="text-[10px] font-semibold tracking-[0.3em] text-accent">CALISTHENICS</span>
             </div>
           </Link>
 

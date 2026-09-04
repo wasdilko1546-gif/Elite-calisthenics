@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/i18n";
 export const Route = createFileRoute("/coming-soon")({
   head: () => ({
     meta: [
-      { title: "Coming soon — Calisthenics Pro" },
+      { title: "Coming soon — Elite Calisthenics" },
       { name: "robots", content: "noindex" },
     ],
   }),

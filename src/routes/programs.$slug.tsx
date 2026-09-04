@@ -11,7 +11,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/programs/$slug")({
   head: ({ params }) => {
     const p = programs.find((x) => x.slug === params.slug);
-    const title = p ? `${p.name} — Calisthenics Pro` : "Program — Calisthenics Pro";
+    const title = p ? `${p.name} — Elite Calisthenics` : "Program — Elite Calisthenics";
     const desc = p?.description ?? "Calisthenics training program.";
     return {
       meta: [

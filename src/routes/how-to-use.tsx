@@ -17,19 +17,19 @@ import { useI18n } from "@/i18n/i18n";
 export const Route = createFileRoute("/how-to-use")({
   head: () => ({
     meta: [
-      { title: "How to use Calisthenics Pro — step-by-step guide" },
+      { title: "How to use Elite Calisthenics — step-by-step guide" },
       {
         name: "description",
         content:
-          "A step-by-step guide to Calisthenics Pro: sign up, take the level test, follow a program, plan sessions in the calendar, earn Calists and upgrade your plan.",
+          "A step-by-step guide to Elite Calisthenics: sign up, take the level test, follow a program, plan sessions in the calendar, earn Calists and upgrade your plan.",
       },
-      { property: "og:title", content: "How to use Calisthenics Pro" },
+      { property: "og:title", content: "How to use Elite Calisthenics" },
       {
         property: "og:description",
         content: "Step-by-step: registration, level test, programs, training calendar, AI coach, Calists and plans.",
       },
       { property: "og:type", content: "article" },
-      { name: "twitter:title", content: "How to use Calisthenics Pro" },
+      { name: "twitter:title", content: "How to use Elite Calisthenics" },
       { name: "twitter:description", content: "Everything you need to start training on the platform." },
     ],
   }),

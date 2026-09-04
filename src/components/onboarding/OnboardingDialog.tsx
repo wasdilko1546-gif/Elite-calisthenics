@@ -82,7 +82,7 @@ export function OnboardingDialog({ onDone }: { onDone?: () => void }) {
           <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-primary">
             <Sparkles className="h-6 w-6 text-primary-foreground" />
           </div>
-          <DialogTitle className="text-2xl">{L("Welcome to Calisthenics Pro", "Добро пожаловать!")}</DialogTitle>
+          <DialogTitle className="text-2xl">{L("Welcome to Elite Calisthenics", "Добро пожаловать!")}</DialogTitle>
           <DialogDescription>{L("Tell us about yourself — we'll recommend a program.", "Расскажите о себе — подберём программу.")}</DialogDescription>
         </DialogHeader>
 

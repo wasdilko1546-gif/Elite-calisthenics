@@ -1,37 +1,13 @@
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, PlayCircle, Sparkles } from "lucide-react";
+import { ArrowRight, PlayCircle, Sparkles, Check } from "lucide-react";
 import heroImage from "@/assets/hero-athlete.jpg";
 import { useI18n } from "@/i18n/i18n";
-import { supabase } from "@/integrations/supabase/client";
 
 export function Hero() {
   const { t, lang } = useI18n();
-  const [authed, setAuthed] = useState(false);
-  const [athleteCount, setAthleteCount] = useState<number | null>(null);
-
-  useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => setAuthed(!!data.user));
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setAuthed(!!s?.user));
-    supabase
-      .from("profiles")
-      .select("id", { count: "exact", head: true })
-      .then(({ count }) => setAthleteCount(count ?? 0));
-    return () => sub.subscription.unsubscribe();
-  }, []);
-
-  const fmt = (n: number | null) => (n == null ? "0" : n < 1000 ? String(n) : `${(n / 1000).toFixed(1)}K`);
-  const stats = [
-    { value: fmt(athleteCount), label: t("hero.stat1") },
-    { value: lang === "ru" ? "Бета" : "Beta", label: t("hero.stat2") },
-    { value: "1:1", label: t("hero.stat3") },
-    { value: "8", label: t("hero.stat4") },
-  ];
-
-  const primaryHref = authed ? "/dashboard" : "/auth";
-  const primaryLabel = authed
-    ? lang === "ru" ? "Открыть дашборд" : "Go to dashboard"
-    : t("hero.cta1");
+  const skills = lang === "ru"
+    ? ["Подтягивания", "Отжимания на брусьях", "Выход силой", "Передний вис", "Стойка на руках"]
+    : ["Pull-ups", "Parallel bar dips", "Muscle-up", "Front lever", "Handstand"];
 
   return (
     <section className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
@@ -64,16 +40,27 @@ export function Hero() {
               {t("hero.badge")}
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 text-5xl font-bold tracking-[-0.04em] sm:text-6xl lg:text-7xl"
-            >
-              <span className="text-gradient">{t("hero.title1")}</span>
-              <br />
-              <span className="text-gradient-primary">{t("hero.title2")}</span>
-            </motion.h1>
+            <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 3, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+                className="text-5xl font-bold sm:text-6xl lg:text-7xl"
+              >
+                <span className="text-gradient">{t("hero.title1")}</span>
+                <br />
+                <span className="text-gradient-primary">{t("hero.title2")}</span>
+              </motion.h1>
+              <motion.a
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 3, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                href="/level-test"
+                className="cali-quiz-float inline-flex shrink-0 items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-bold text-accent shadow-[var(--shadow-glow-primary)] transition hover:scale-105 hover:bg-accent/20"
+              >
+                <Sparkles className="h-4 w-4" /> Cali Quiz
+              </motion.a>
+            </div>
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -91,14 +78,14 @@ export function Hero() {
               className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
             >
               <a
-                href={primaryHref}
+                href="/level-test"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-primary px-7 py-4 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow-primary)] transition-transform hover:scale-[1.02]"
               >
-                {primaryLabel}
+                {t("hero.cta1")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href="#features"
+                href="/programs"
                 className="group inline-flex items-center justify-center gap-2 rounded-full border border-border-strong px-6 py-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
               >
                 <PlayCircle className="h-4 w-4 text-accent" />
@@ -106,23 +93,28 @@ export function Hero() {
               </a>
             </motion.div>
 
-            <motion.dl
+            <motion.ul
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-              className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4"
+              transition={{ duration: 3, delay: 0.4 }}
+              className="mt-10 flex flex-wrap gap-x-5 gap-y-3"
             >
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dt className="text-2xl font-bold tracking-tight sm:text-3xl">
-                    <span className="text-gradient-primary">{s.value}</span>
-                  </dt>
-                  <dd className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
-                    {s.label}
-                  </dd>
-                </div>
+              {skills.map((skill) => (
+                <li key={skill} className="inline-flex items-center gap-2 text-sm font-medium text-foreground/90">
+                  <span className="grid h-5 w-5 place-items-center rounded-full bg-accent/15 text-accent"><Check className="h-3 w-3" /></span>
+                  {skill}
+                </li>
               ))}
-            </motion.dl>
+            </motion.ul>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 3, delay: 0.55 }}
+              className="mt-8 border-l-2 border-accent pl-4"
+            >
+              <div className="text-xs font-bold uppercase tracking-[0.25em] text-accent">{t("hero.stat2")}</div>
+              <p className="mt-2 text-sm text-muted-foreground">{t("hero.betaLead")}</p>
+            </motion.div>
           </div>
 
           <motion.div

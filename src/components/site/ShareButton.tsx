@@ -19,7 +19,7 @@ export function ShareButton({ compact = false, className = "" }: Props) {
 
     // Always share the public production URL — preview URLs are not accessible to other people.
     const url = SITE_URL;
-    const title = "Calisthenics Pro";
+    const title = "Elite Calisthenics";
     const text = L(
       "Train calisthenics on bars with adaptive programs, recovery tracking and seasons. Join me:",
       "Тренируйся на турнике с адаптивными программами, восстановлением и сезонами. Заходи:",

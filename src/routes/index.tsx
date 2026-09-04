@@ -14,24 +14,24 @@ import { Footer } from "@/components/site/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Calisthenics Pro — Elite Bodyweight Training Platform" },
+      { title: "Elite Calisthenics — Elite Bodyweight Training Platform" },
       {
         name: "description",
         content:
           "The premium calisthenics platform for pull-up bars and parallel bars. Adaptive AI programs from your first pull-up to the front lever.",
       },
-      { property: "og:title", content: "Calisthenics Pro — Elite Bodyweight Training" },
+      { property: "og:title", content: "Elite Calisthenics — Elite Bodyweight Training" },
       {
         property: "og:description",
         content:
           "Adaptive AI programs, rep-by-rep tracking, and elite progressions for athletes who train on bars.",
       },
-      { property: "og:url", content: "https://cali-flow-elite.lovable.app/" },
+      { property: "og:url", content: "https://elite-calisthenics.lovable.app/" },
       { property: "og:type", content: "website" },
-      { name: "twitter:title", content: "Calisthenics Pro — Elite Bodyweight Training" },
+      { name: "twitter:title", content: "Elite Calisthenics — Elite Bodyweight Training" },
       { name: "twitter:description", content: "Adaptive AI programs, rep-by-rep tracking, and elite progressions for athletes who train on bars." },
     ],
-    links: [{ rel: "canonical", href: "https://cali-flow-elite.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://elite-calisthenics.lovable.app/" }],
   }),
   component: LandingPage,
 });

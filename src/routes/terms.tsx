@@ -5,8 +5,8 @@ import { useI18n } from "@/i18n/i18n";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Service — Calisthenics Pro" },
-      { name: "description", content: "Terms of using the Calisthenics Pro training platform." },
+      { title: "Terms of Service — Elite Calisthenics" },
+      { name: "description", content: "Terms of using the Elite Calisthenics training platform." },
     ],
   }),
   component: TermsPage,
@@ -20,13 +20,13 @@ function TermsPage() {
       <PageHeader eyebrow={L("Legal", "Юридическое")} title={L("Terms of Service", "Условия использования")} />
       <article className="mx-auto max-w-3xl space-y-4 px-4 pb-24 text-sm leading-relaxed text-muted-foreground sm:px-6 lg:px-8">
         <p>{L(
-          "By creating an account you agree to use Calisthenics Pro for personal training purposes. You are responsible for keeping your login credentials secure.",
-          "Создавая аккаунт, вы соглашаетесь использовать Calisthenics Pro для личных тренировок. Вы несёте ответственность за безопасность своих учётных данных."
+          "By creating an account you agree to use Elite Calisthenics for personal training purposes. You are responsible for keeping your login credentials secure.",
+          "Создавая аккаунт, вы соглашаетесь использовать Elite Calisthenics для личных тренировок. Вы несёте ответственность за безопасность своих учётных данных."
         )}</p>
         <h2 className="pt-4 text-base font-bold text-foreground">{L("Health disclaimer", "Отказ от ответственности")}</h2>
         <p>{L(
-          "Calisthenics training involves physical risk. Calisthenics Pro provides programming and educational content but is not a substitute for professional medical advice. Consult a qualified professional before starting any new training program. You assume all risk of injury.",
-          "Калистеника связана с физическим риском. Calisthenics Pro предоставляет программы и образовательный контент, но не заменяет консультацию врача. Перед началом любой новой программы проконсультируйтесь с врачом. Все риски травм вы принимаете на себя."
+          "Calisthenics training involves physical risk. Elite Calisthenics provides programming and educational content but is not a substitute for professional medical advice. Consult a qualified professional before starting any new training program. You assume all risk of injury.",
+          "Калистеника связана с физическим риском. Elite Calisthenics предоставляет программы и образовательный контент, но не заменяет консультацию врача. Перед началом любой новой программы проконсультируйтесь с врачом. Все риски травм вы принимаете на себя."
         )}</p>
         <h2 className="pt-4 text-base font-bold text-foreground">{L("Subscriptions and payments", "Подписки и оплата")}</h2>
         <p>{L(
