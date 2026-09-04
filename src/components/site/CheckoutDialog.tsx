@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import QRCode from "react-qr-code";
+import paymentQrAsset from "@/assets/click-payment-qr.jpg.asset.json";
 import { Loader2, ShieldAlert, ExternalLink, Copy, Check } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -171,8 +171,14 @@ export function CheckoutDialog({
                 )}
               </div>
             )}
-            <div className="mx-auto w-fit rounded-3xl border border-border bg-white p-4">
-              <QRCode value={payUrl} size={196} />
+            <div className="mx-auto w-fit rounded-3xl border border-border bg-background p-2 shadow-[var(--shadow-card)] sm:p-3">
+              <img
+                src={paymentQrAsset.url}
+                alt={L("Click payment QR code", "QR-код для оплаты через Click")}
+                width={470}
+                height={470}
+                className="h-auto w-[min(72vw,250px)] object-contain sm:w-[270px]"
+              />
             </div>
             <p className="text-center text-xs text-muted-foreground">
               {L(

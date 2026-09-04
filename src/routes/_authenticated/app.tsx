@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/i18n/i18n";
 import { type PlanTier } from "@/lib/plans";
 import { exercises } from "@/data/training";
+import { exerciseRu } from "@/data/exercises.ru";
 import { toast } from "sonner";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { OnboardingDialog } from "@/components/onboarding/OnboardingDialog";
@@ -254,7 +255,7 @@ function TrainTab({ onChange, profile }: { onChange: () => void; profile: Profil
             <div className="text-sm font-semibold">{L("Add set", "Добавить подход")}</div>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_auto]">
               <select value={exSlug} onChange={(e) => setExSlug(e.target.value)} className="rounded-lg border border-border bg-background px-3 py-2.5 text-sm">
-                {exercises.map((e) => <option key={e.slug} value={e.slug}>{e.name}</option>)}
+                {exercises.map((e) => <option key={e.slug} value={e.slug}>{lang === "ru" ? exerciseRu[e.slug]?.name ?? e.name : e.name}</option>)}
               </select>
               <input
                 type="number"
@@ -282,7 +283,7 @@ function TrainTab({ onChange, profile }: { onChange: () => void; profile: Profil
                 return (
                   <li key={s.id} className="flex items-center justify-between px-5 py-3">
                     <div>
-                      <div className="text-sm font-medium">{i + 1}. {ex?.name ?? s.exercise_slug}</div>
+                      <div className="text-sm font-medium">{i + 1}. {ex ? (lang === "ru" ? exerciseRu[ex.slug]?.name ?? ex.name : ex.name) : s.exercise_slug}</div>
                     </div>
                     <div className="text-sm font-bold text-accent">{s.reps} {L("reps", "повт")}</div>
                   </li>

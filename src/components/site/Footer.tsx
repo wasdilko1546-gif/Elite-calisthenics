@@ -1,5 +1,5 @@
-import { Dumbbell } from "lucide-react";
 import { useI18n } from "@/i18n/i18n";
+import logoAsset from "@/assets/logo.png.asset.json";
 
 export function Footer() {
   const { t, lang } = useI18n();
@@ -48,13 +48,13 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
-            <div className="flex items-center gap-2">
-              <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-primary">
-                <Dumbbell className="h-5 w-5 text-primary-foreground" strokeWidth={2.5} />
+            <div className="flex items-center gap-3">
+              <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-background ring-1 ring-border">
+                <img src={logoAsset.url} alt="Elite Calisthenics" width={48} height={48} className="h-10 w-10 object-contain" />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="text-sm font-bold tracking-tight">CALISTHENICS</span>
-                <span className="text-[10px] font-semibold tracking-[0.3em] text-accent">PRO</span>
+                <span className="text-sm font-bold tracking-tight">ELITE</span>
+                <span className="text-[10px] font-semibold tracking-[0.3em] text-accent">CALISTHENICS</span>
               </div>
             </div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">

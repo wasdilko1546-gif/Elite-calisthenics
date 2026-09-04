@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
- * CALISTHENICS PRO — Design System
+ * ELITE CALISTHENICS — Design System
  * Premium dark, luxury sports atmosphere.
  * Primary: Electric Blue. Accent: Neon Green. Deep Black base.
  * All colors in oklch. Never hardcode colors in components.
@@ -365,6 +365,20 @@ html.light {
   .reveal { animation: none; }
   .hover-lift:hover { transform: none; }
   .page-enter, .enter-up, .enter-stagger > * { animation: none !important; }
+}
+
+@keyframes cali-quiz-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  35% { transform: translate3d(4px, -7px, 0); }
+  70% { transform: translate3d(-2px, -3px, 0); }
+}
+
+.cali-quiz-float {
+  animation: cali-quiz-float 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cali-quiz-float { animation: none; }
 }
 
 
