@@ -31,6 +31,9 @@ function ProgramDetail() {
   const navigate = useNavigate();
   const { lang } = useI18n();
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
+  const categoryLabel = (category: string) => lang === "ru" ? ({ Pull: "Тяга", Push: "Жим", Skill: "Навык", Strength: "Сила" }[category] ?? category) : category;
+  const difficultyLabel = (difficulty: string) => lang === "ru" ? ({ Beginner: "Начинающий", Intermediate: "Средний", Advanced: "Продвинутый" }[difficulty] ?? difficulty) : difficulty;
+  const phaseLabel = (phase: string) => lang === "ru" ? ({ Foundation: "Основа", Volume: "Объём", Intensity: "Интенсивность", Peak: "Пик", Deload: "Разгрузка", Test: "Проверка" }[phase] ?? phase) : phase;
   const program = programs.find((p) => p.slug === slug);
   const [userPlan, setUserPlan] = useState<string>("starter");
   const [userId, setUserId] = useState<string | null>(null);
@@ -88,8 +91,8 @@ function ProgramDetail() {
             <ArrowLeft className="h-3.5 w-3.5" /> {L("All programs", "Все программы")}
           </Link>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span className={difficultyBadge(program.difficulty)}>{program.category}</span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{program.difficulty}</span>
+            <span className={difficultyBadge(program.difficulty)}>{categoryLabel(program.category)}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{difficultyLabel(program.difficulty)}</span>
             {req !== "starter" && (
               <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
                 <Lock className="h-3 w-3" /> {req.toUpperCase()}
@@ -115,7 +118,7 @@ function ProgramDetail() {
                   <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5">
                     <div className="flex items-center gap-3">
                       <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">{L("Week", "Неделя")} {w.week}</span>
-                      <span className="text-sm font-semibold">{w.phase}</span>
+                      <span className="text-sm font-semibold">{phaseLabel(w.phase)}</span>
                     </div>
                     <span className="text-xs text-muted-foreground transition group-open:rotate-180">▾</span>
                   </summary>
@@ -124,7 +127,7 @@ function ProgramDetail() {
                       <li key={d.day} className="grid grid-cols-[60px_1fr_auto] items-center gap-3 px-5 py-3 text-sm">
                         <span className="text-xs font-semibold uppercase tracking-wider text-accent">{d.day}</span>
                         <span className="text-foreground/90">{lang === "ru" ? d.focusRu : d.focus}</span>
-                        <span className="text-xs font-mono text-muted-foreground">{d.sets}</span>
+                        <span className="text-xs font-mono text-muted-foreground">{lang === "ru" ? d.setsRu : d.sets}</span>
                       </li>
                     ))}
                   </ul>
@@ -168,7 +171,7 @@ function ProgramDetail() {
               </button>
             )}
             <p className="text-center text-xs text-muted-foreground">
-              {L("Tracks in your dashboard. Cancel anytime.", "Сохраняется в кабинете. Отмена в любой момент.")}
+              {L("Tracks in your dashboard. Paid plans are non-refundable.", "Сохраняется в кабинете. Оплаченные тарифы возврату не подлежат.")}
             </p>
           </aside>
         </div>

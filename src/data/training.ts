@@ -305,7 +305,7 @@ export const programs: Program[] = [
 ];
 
 /** Build week-by-week breakdown from a program's schedule, with simple progression notes. */
-export function buildWeeks(program: Program): { week: number; phase: string; days: { day: string; focus: string; focusRu: string; sets: string }[] }[] {
+export function buildWeeks(program: Program): { week: number; phase: string; days: { day: string; focus: string; focusRu: string; sets: string; setsRu: string }[] }[] {
   const phases = ["Foundation", "Volume", "Intensity", "Peak", "Deload", "Test"];
   return Array.from({ length: program.weeks }).map((_, idx) => {
     const w = idx + 1;
@@ -316,7 +316,7 @@ export function buildWeeks(program: Program): { week: number; phase: string; day
     return {
       week: w,
       phase,
-      days: program.schedule.map((d) => ({ day: d.day, focus: d.focus, focusRu: d.focusRu, sets: `${baseSets} × ${reps}` })),
+      days: program.schedule.map((d) => ({ day: d.day, focus: d.focus, focusRu: d.focusRu, sets: `${baseSets} × ${reps}`, setsRu: `${baseSets} × ${reps.replace("reps", "повт")}` })),
     };
   });
 }

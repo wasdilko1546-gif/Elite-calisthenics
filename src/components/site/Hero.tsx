@@ -140,43 +140,10 @@ export function Hero() {
                 }}
               />
 
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="glass-strong absolute left-5 top-5 rounded-xl p-3"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="h-2 w-2 animate-pulse-glow rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
-                  <div>
-                    <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                      {t("hero.live")}
-                    </p>
-                    <p className="text-sm font-semibold">{t("hero.liveSet")}</p>
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="glass-strong absolute right-5 bottom-5 rounded-xl p-4"
-              >
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                  {t("hero.weekly")}
-                </p>
-                <p className="mt-1 text-2xl font-bold tracking-tight">
-                  <span className="text-gradient-primary">+24%</span>
-                </p>
-                <div className="mt-2 flex items-end gap-1">
-                  {[40, 60, 35, 75, 55, 90, 70].map((h, i) => (
-                    <div
-                      key={i}
-                      style={{ height: `${h * 0.3}px` }}
-                      className="w-1.5 rounded-full bg-primary/40 last:bg-accent"
-                    />
-                  ))}
-                </div>
-              </motion.div>
+              <div className="glass-strong absolute bottom-5 left-5 right-5 rounded-xl p-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-accent">{t("hero.stat2")}</p>
+                <p className="mt-1 text-sm text-foreground">{t("hero.betaLead")}</p>
+              </div>
             </div>
 
             <div
