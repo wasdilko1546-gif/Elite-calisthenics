@@ -45,6 +45,7 @@ function ProgramsPage() {
     t === "Beginner" ? L("Beginner", "Начинающий")
       : t === "Intermediate" ? L("Intermediate", "Средний")
       : L("Advanced", "Продвинутый");
+  const categoryLabel = (category: string) => ({ Pull: "Тяга", Push: "Жим", Skill: "Навык", Strength: "Сила" }[category] ?? category);
 
   return (
     <SiteLayout>
@@ -85,7 +86,7 @@ function ProgramsPage() {
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className={difficultyBadge(p.difficulty)}>{p.category}</span>
+                           <span className={difficultyBadge(p.difficulty)}>{lang === "ru" ? categoryLabel(p.category) : p.category}</span>
                           <div className="flex items-center gap-1.5">
                             {req !== "starter" && (
                               <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-accent">

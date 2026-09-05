@@ -14,22 +14,22 @@ import { Footer } from "@/components/site/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Elite Calisthenics — Elite Bodyweight Training Platform" },
+      { title: "Elite Calisthenics — тренировки на турнике" },
       {
         name: "description",
         content:
-          "The premium calisthenics platform for pull-up bars and parallel bars. Adaptive AI programs from your first pull-up to the front lever.",
+          "Определи свой уровень, получи подходящий путь тренировок по калистенике и отслеживай реальный прогресс.",
       },
-      { property: "og:title", content: "Elite Calisthenics — Elite Bodyweight Training" },
+      { property: "og:title", content: "Elite Calisthenics — тренировки на турнике" },
       {
         property: "og:description",
         content:
-          "Adaptive AI programs, rep-by-rep tracking, and elite progressions for athletes who train on bars.",
+          "Структурированные программы, учёт повторений и отслеживание прогресса в калистенике.",
       },
       { property: "og:url", content: "https://elite-calisthenics.lovable.app/" },
       { property: "og:type", content: "website" },
-      { name: "twitter:title", content: "Elite Calisthenics — Elite Bodyweight Training" },
-      { name: "twitter:description", content: "Adaptive AI programs, rep-by-rep tracking, and elite progressions for athletes who train on bars." },
+      { name: "twitter:title", content: "Elite Calisthenics — тренировки на турнике" },
+      { name: "twitter:description", content: "Структурированные программы и отслеживание прогресса в калистенике." },
     ],
     links: [{ rel: "canonical", href: "https://elite-calisthenics.lovable.app/" }],
   }),

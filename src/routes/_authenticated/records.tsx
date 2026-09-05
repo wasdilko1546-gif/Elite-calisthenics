@@ -5,6 +5,7 @@ import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { useI18n } from "@/i18n/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { exercises } from "@/data/training";
+import { exerciseRu } from "@/data/exercises.ru";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 
 export const Route = createFileRoute("/_authenticated/records")({
@@ -35,7 +36,7 @@ function RecordsPage() {
       const map = new Map<string, PR>();
       rows.forEach((r) => {
         const ex = exercises.find((e) => e.slug === r.exercise_slug);
-        const name = ex?.name ?? r.exercise_slug;
+        const name = ex ? (lang === "ru" ? exerciseRu[ex.slug]?.name ?? ex.name : ex.name) : r.exercise_slug;
         const cur = map.get(r.exercise_slug);
         const w = r.weight ?? 0;
         if (!cur) {
@@ -62,7 +63,7 @@ function RecordsPage() {
       });
       setWeekly([...weeks.entries()].map(([week, reps]) => ({ week: week.split("-W")[1], reps })));
     })();
-  }, []);
+  }, [lang]);
 
   return (
     <SiteLayout>
@@ -110,7 +111,7 @@ function RecordsPage() {
                     </div>
                     {p.bestWeight > 0 && (
                       <div className="text-right">
-                        <div className="text-lg font-bold">+{p.bestWeight}kg</div>
+                        <div className="text-lg font-bold">+{p.bestWeight} {L("kg", "кг")}</div>
                         <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{L("weight", "вес")}</div>
                       </div>
                     )}
