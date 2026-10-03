@@ -112,6 +112,119 @@ export type Database = {
           },
         ]
       }
+      cali_quiz_answers: {
+        Row: {
+          answered_at: string
+          id: string
+          is_correct: boolean
+          question_id: string
+          response_seconds: number
+          selected_answer: string | null
+          session_id: string
+          user_id: string
+          xp_awarded: number
+        }
+        Insert: {
+          answered_at?: string
+          id?: string
+          is_correct: boolean
+          question_id: string
+          response_seconds: number
+          selected_answer?: string | null
+          session_id: string
+          user_id: string
+          xp_awarded?: number
+        }
+        Update: {
+          answered_at?: string
+          id?: string
+          is_correct?: boolean
+          question_id?: string
+          response_seconds?: number
+          selected_answer?: string | null
+          session_id?: string
+          user_id?: string
+          xp_awarded?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cali_quiz_answers_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "cali_quiz_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cali_quiz_sessions: {
+        Row: {
+          completed_at: string | null
+          correct_answers: number
+          current_index: number
+          id: string
+          question_ids: string[]
+          question_started_at: string
+          started_at: string
+          status: string
+          total_xp: number
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          correct_answers?: number
+          current_index?: number
+          id?: string
+          question_ids: string[]
+          question_started_at?: string
+          started_at?: string
+          status?: string
+          total_xp?: number
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          correct_answers?: number
+          current_index?: number
+          id?: string
+          question_ids?: string[]
+          question_started_at?: string
+          started_at?: string
+          status?: string
+          total_xp?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      cali_quiz_stats: {
+        Row: {
+          achieved_at: string
+          correct_answers: number
+          quiz_completed: number
+          total_answers: number
+          total_xp: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          achieved_at?: string
+          correct_answers?: number
+          quiz_completed?: number
+          total_answers?: number
+          total_xp?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          achieved_at?: string
+          correct_answers?: number
+          quiz_completed?: number
+          total_answers?: number
+          total_xp?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       duels: {
         Row: {
           accepted_at: string | null
@@ -671,6 +784,27 @@ export type Database = {
         }[]
       }
       finish_duel: { Args: { _duel_id: string }; Returns: string }
+      get_cali_quiz_leaderboard: {
+        Args: never
+        Returns: {
+          correct_answers: number
+          display_name: string
+          place: number
+          quiz_completed: number
+          total_xp: number
+          user_id: string
+        }[]
+      }
+      get_my_cali_quiz_stats: {
+        Args: never
+        Returns: {
+          correct_answers: number
+          quiz_completed: number
+          quiz_rank: number
+          total_answers: number
+          total_xp: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -711,6 +845,18 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      record_cali_quiz_answer: {
+        Args: {
+          _is_correct: boolean
+          _question_id: string
+          _response_seconds: number
+          _selected_answer: string
+          _session_id: string
+          _user_id: string
+          _xp: number
+        }
+        Returns: Json
       }
       reset_achievements_cycle: { Args: never; Returns: number }
       start_trial: {
