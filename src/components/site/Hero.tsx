@@ -55,7 +55,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 3, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                href="/level-test"
+                href="/cali-quiz"
                 className="cali-quiz-float inline-flex shrink-0 items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-bold text-accent shadow-[var(--shadow-glow-primary)] transition hover:scale-105 hover:bg-accent/20"
               >
                 <Sparkles className="h-4 w-4" /> Cali Quiz
