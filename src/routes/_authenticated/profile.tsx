@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { LogOut, Save, User as UserIcon, Coins, Trophy, Dumbbell } from "lucide-react";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
@@ -38,6 +38,7 @@ function ProfilePage() {
   const [userId, setUserId] = useState<string>("");
   const [body, setBody] = useState({ age: "", height_cm: "", weight_kg: "", max_pullups: "", max_dips: "", max_pushups: "" });
   const [saving, setSaving] = useState(false);
+  const [quizStats, setQuizStats] = useState<{ total_xp: number; quiz_completed: number; correct_answers: number; total_answers: number; quiz_rank: number } | null>(null);
 
   const load = async () => {
     const { data: u } = await supabase.auth.getUser();
@@ -76,6 +77,8 @@ function ProfilePage() {
       .select("exercise_slug,reps")
       .eq("user_id", u.user.id);
     setStrength(strengthProgress((allSets ?? []) as any[]));
+    const { data: quiz } = await supabase.rpc("get_my_cali_quiz_stats");
+    setQuizStats(quiz?.[0] ?? null);
   };
 
   useEffect(() => { load(); }, []);
@@ -132,6 +135,19 @@ function ProfilePage() {
             </div>
           ))}
         </div>
+
+        <section className="border-y border-border py-6">
+          <div className="flex items-center justify-between gap-4"><h2 className="text-lg font-bold">Cali Quiz</h2><Link to="/cali-quiz/leaderboard" className="text-xs font-semibold text-accent hover:underline">Рейтинг Quiz →</Link></div>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {[
+              { label: "XP", value: quizStats?.total_xp ?? 0 },
+              { label: "Quiz completed", value: quizStats?.quiz_completed ?? 0 },
+              { label: "Correct answers", value: quizStats?.correct_answers ?? 0 },
+              { label: "Quiz accuracy", value: quizStats?.total_answers ? `${Math.round(quizStats.correct_answers / quizStats.total_answers * 100)}%` : "0%" },
+              { label: "Quiz rank", value: quizStats?.quiz_rank ? `#${quizStats.quiz_rank}` : "—" },
+            ].map((item) => <div key={item.label} className="rounded-lg border border-border bg-card p-3 text-center"><div className="text-xl font-bold text-accent">{item.value}</div><div className="mt-1 text-[11px] text-muted-foreground">{item.label === "Quiz completed" ? "Пройдено Quiz" : item.label === "Correct answers" ? "Верных ответов" : item.label === "Quiz accuracy" ? "Точность" : item.label === "Quiz rank" ? "Место" : item.label}</div></div>)}
+          </div>
+        </section>
 
         {/* TITLES */}
         <div className="rounded-3xl border border-border bg-card p-6">
