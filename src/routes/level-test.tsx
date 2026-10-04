@@ -1,197 +1,99 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
-import { useI18n } from "@/i18n/i18n";
-import { supabase } from "@/integrations/supabase/client";
+import { ArrowLeft, ArrowRight, CheckCircle2, Dumbbell, Target, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
-import { CheckCircle2, ArrowRight } from "lucide-react";
-import { GOALS } from "@/data/training";
+import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/level-test")({
-  head: () => ({
-    meta: [
-      { title: "Test Your Level — Elite Calisthenics" },
-      { name: "description", content: "Answer 4 quick questions and get a personalized calisthenics program with your level." },
-      { property: "og:title", content: "Test Your Level — Elite Calisthenics" },
-      { property: "og:description", content: "A 60-second test that generates a personal calisthenics plan." },
-    ],
-    links: [{ rel: "canonical", href: "/level-test" }],
-  }),
+  head: () => ({ meta: [
+    { title: "Тест уровня калистеники — Elite Calisthenics" },
+    { name: "description", content: "Пять вопросов о подтягиваниях, брусьях и навыках помогут определить примерный уровень и следующую цель." },
+    { property: "og:title", content: "Какой у тебя уровень в калистенике? — Elite Calisthenics" },
+    { property: "og:description", content: "Пройди тест из пяти вопросов и узнай свой примерный уровень в калистенике." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
+  ], links: [{ rel: "canonical", href: "https://elite-calisthenics.lovable.app/level-test" }] }),
   component: LevelTest,
 });
 
-type Answers = { pullups: number; dips: number; hasBar: "yes" | "no"; goal: string };
+const questions = [
+  { title: "Сколько чистых подтягиваний ты можешь выполнить?", choices: ["0", "1–5", "6–10", "11–20", "21+"] },
+  { title: "Сколько чистых отжиманий на брусьях ты можешь выполнить?", choices: ["0", "1–5", "6–10", "11–20", "21+", "Не могу выполнять"] },
+  { title: "Можешь ли ты выполнить выход силой?", choices: ["Нет", "Почти", "Да"] },
+  { title: "Сколько ты можешь удерживать стойку на руках?", choices: ["Нет", "До 10 секунд", "10–30 секунд", "Более 30 секунд"] },
+  { title: "Какая твоя главная цель?", choices: ["Больше подтягиваний", "Выход силой", "Передний вис", "Стойка на руках", "Общая сила"] },
+] as const;
 
-function buildProgram(a: Answers, lang: "en" | "ru") {
-  let level: "Beginner" | "Intermediate" | "Advanced" = "Beginner";
-  if (a.pullups >= 10 && a.dips >= 15) level = "Advanced";
-  else if (a.pullups >= 5) level = "Intermediate";
-
-  const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
-  const goal = GOALS.find((g) => g.slug === a.goal) ?? GOALS[0];
-  const goalName = lang === "ru" ? goal.nameRu : goal.name;
-
-  const header = L(
-    `Personal ${level} plan for goal: ${goalName}.`,
-    `Персональный план (${level === "Beginner" ? "Начинающий" : level === "Intermediate" ? "Средний" : "Продвинутый"}) под цель: ${goalName}.`,
-  );
-
-  const barNote = a.hasBar === "yes"
-    ? L("You have a bar — full pull work is included.", "Турник есть — полная тяговая работа включена.")
-    : L("No bar — start with door/table rows and towel pulls, then find a bar ASAP.", "Без турника — начни с горизонтальных тяг (стол/дверь) с полотенцем, потом найди турник как можно скорее.");
-
-  const week = level === "Beginner"
-    ? L(
-        "Mon: Scapular pulls 3×8, negatives 4×3 (5s), push-ups 3×max\nWed: Dead hang 3×30s, band pull-ups 3×5, dips (assisted) 3×5\nFri: Rows 3×8, planks 3×30s, mobility 10 min",
-        "Пн: Скапулярные 3×8, негативы 4×3 (5с), отжимания 3×макс\nСр: Вис 3×30с, подтягивания с резинкой 3×5, брусья с помощью 3×5\nПт: Тяги 3×8, планка 3×30с, мобильность 10 мин",
-      )
-    : level === "Intermediate"
-    ? L(
-        "Mon: Pull-ups 5×6, dips 5×8, hollow 3×30s\nWed: Weighted pull-ups 4×5, push-ups 4×15, L-sit tuck 3×15s\nFri: Pull-ups pyramid 1-2-3-4-5-4-3-2-1, dips 4×10",
-        "Пн: Подтягивания 5×6, брусья 5×8, hollow 3×30с\nСр: Подтягивания с весом 4×5, отжимания 4×15, L-sit 3×15с\nПт: Пирамида 1-2-3-4-5-4-3-2-1, брусья 4×10",
-      )
-    : L(
-        "Mon: Weighted pull-ups 6×3, weighted dips 6×5, tuck FL 4×10s\nWed: Explosive pull-ups 5×3, muscle-up drills 5×3, planche lean 4×15s\nFri: Advanced tuck FL 4×10s, one-arm pull-up progressions, HS holds",
-        "Пн: Подтягивания с весом 6×3, брусья с весом 6×5, tuck FL 4×10с\nСр: Взрывные подтягивания 5×3, отработка выхода 5×3, planche lean 4×15с\nПт: Продвинутая группировка FL 4×10с, прогрессии OAPU, стойка",
-      );
-
-  return `${header}\n\n${barNote}\n\n${L("Weekly plan:", "Недельный план:")}\n${week}\n\n${L("Sessions per week:", "Тренировок в неделю:")} 3\n${L("Progress checks every 4 weeks.", "Проверка прогресса каждые 4 недели.")}`;
+function assess(answers: string[]) {
+  const strengthScore = ["0", "1–5", "6–10", "11–20", "21+"].indexOf(answers[0]);
+  const dipScore = Math.max(0, ["0", "1–5", "6–10", "11–20", "21+"].indexOf(answers[1]));
+  const skillScore = answers[2] === "Да" ? 3 : answers[2] === "Почти" ? 1 : 0;
+  const handstandScore = Math.max(0, ["Нет", "До 10 секунд", "10–30 секунд", "Более 30 секунд"].indexOf(answers[3]));
+  const score = strengthScore * 2 + dipScore * 2 + skillScore + handstandScore;
+  const level = score >= 15 ? "ПРОДВИНУТЫЙ" : score >= 7 ? "СРЕДНИЙ" : "НАЧИНАЮЩИЙ";
+  const levelKey = level === "ПРОДВИНУТЫЙ" ? "advanced" : level === "СРЕДНИЙ" ? "intermediate" : "beginner";
+  const strengths = [
+    strengthScore >= 2 ? "Хорошая база в подтягиваниях" : null,
+    dipScore >= 2 ? "Уверенная работа на брусьях" : null,
+    skillScore >= 3 ? "Освоен выход силой" : null,
+    handstandScore >= 2 ? "Контроль стойки на руках" : null,
+  ].filter(Boolean);
+  const improvements = [
+    strengthScore < 2 ? "Тяговая сила и чистые подтягивания" : null,
+    dipScore < 2 ? "Жимовая сила на брусьях" : null,
+    skillScore < 3 ? "Техника выхода силой" : null,
+    handstandScore < 2 ? "Баланс в стойке на руках" : null,
+  ].filter(Boolean);
+  const goal = answers[4];
+  const focus: Record<string, string> = {
+    "Больше подтягиваний": "Постепенно наращивай объём строгих подтягиваний и работай над контролем лопаток.",
+    "Выход силой": "Развивай высокую тягу, переход над перекладиной и стабильный жим в упоре.",
+    "Передний вис": "Укрепляй корпус и плечевой пояс, переходя от группировки к более длинным удержаниям.",
+    "Стойка на руках": "Работай над устойчивостью плеч, положением корпуса и балансом у стены.",
+    "Общая сила": "Сочетай тягу, жим, упражнения для ног и корпуса с постепенной нагрузкой.",
+  };
+  return { level, levelKey, strengths: strengths.length ? strengths : ["Ты определил отправную точку"], improvements: improvements.length ? improvements : ["Поддержание техники и контроль нагрузки"], focus: focus[goal] ?? "Развивай силу постепенно.", goal };
 }
 
 function LevelTest() {
-  const { lang } = useI18n();
-  const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const navigate = useNavigate();
-  const [step, setStep] = useState(0);
-  const [a, setA] = useState<Answers>({ pullups: 0, dips: 0, hasBar: "yes", goal: "first-pull-up" });
-  const [result, setResult] = useState<string | null>(null);
+  const [step, setStep] = useState(-1);
+  const [answers, setAnswers] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
+  const finished = step === questions.length;
+  const result = finished ? assess(answers) : null;
 
-  const next = () => setStep((s) => s + 1);
-  const back = () => setStep((s) => Math.max(0, s - 1));
-
-  const finish = () => {
-    setResult(buildProgram(a, lang));
-    setStep(5);
-  };
-
-  const saveAsProgram = async () => {
+  const savePlan = async () => {
     if (!result) return;
     setSaving(true);
-    const { data: u } = await supabase.auth.getUser();
-    if (!u.user) { navigate({ to: "/auth" }); return; }
-    const level = a.pullups >= 10 && a.dips >= 15 ? "advanced" : a.pullups >= 5 ? "intermediate" : "beginner";
-    const goal = GOALS.find((g) => g.slug === a.goal);
-    const name = L(`Personal plan · ${goal?.name}`, `Персональный план · ${goal?.nameRu}`);
-    const { error } = await supabase
-      .from("profiles")
-      .update({
-        active_program_text: result,
-        active_program_name: name,
-        user_goal: a.goal,
-        user_level: level,
-        goal_progress: 0,
-      } as any)
-      .eq("user_id", u.user.id);
+    const { data } = await supabase.auth.getUser();
+    if (!data.user) { setSaving(false); navigate({ to: "/auth" }); return; }
+    const planText = `Уровень: ${result.level}\nЦель: ${result.goal}\nТренировочный фокус: ${result.focus}\nОбласти для улучшения: ${result.improvements.join(", ")}.`;
+    const { error } = await supabase.from("profiles").update({ active_program_text: planText, active_program_name: `План · ${result.goal}`, user_goal: result.goal, user_level: result.levelKey, goal_progress: 0 }).eq("user_id", data.user.id);
     setSaving(false);
-    if (error) return toast.error(error.message);
-    toast.success(L("Program saved to your training tab!", "Программа сохранена во вкладке тренировки!"));
+    if (error) { toast.error("Не удалось сохранить план"); return; }
+    toast.success("План сохранён");
     navigate({ to: "/app" });
   };
 
-  return (
-    <SiteLayout>
-      <PageHeader
-        eyebrow={L("Level test", "Тест уровня")}
-        title={L("Get your personal plan.", "Получи свой план.")}
-        subtitle={L("4 questions, then a full program.", "4 вопроса — и готовая программа.")}
-      />
-      <div className="mx-auto max-w-2xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-border bg-card p-6 sm:p-8">
-          {step === 0 && (
-            <div>
-              <h2 className="text-lg font-bold">{L("How many strict pull-ups can you do?", "Сколько строгих подтягиваний ты делаешь?")}</h2>
-              <input
-                type="number" min={0} max={50}
-                value={a.pullups}
-                onChange={(e) => setA({ ...a, pullups: Math.max(0, parseInt(e.target.value) || 0) })}
-                className="mt-4 w-full rounded-xl border border-border bg-background px-4 py-3 text-lg"
-              />
-              <button onClick={next} className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground">
-                {L("Next", "Дальше")} <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-          )}
-          {step === 1 && (
-            <div>
-              <h2 className="text-lg font-bold">{L("How many strict dips can you do?", "Сколько строгих брусьев ты делаешь?")}</h2>
-              <input
-                type="number" min={0} max={100}
-                value={a.dips}
-                onChange={(e) => setA({ ...a, dips: Math.max(0, parseInt(e.target.value) || 0) })}
-                className="mt-4 w-full rounded-xl border border-border bg-background px-4 py-3 text-lg"
-              />
-              <div className="mt-6 flex gap-2">
-                <button onClick={back} className="flex-1 rounded-full border border-border-strong px-6 py-3 text-sm font-semibold">{L("Back", "Назад")}</button>
-                <button onClick={next} className="flex-1 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground">{L("Next", "Дальше")}</button>
-              </div>
-            </div>
-          )}
-          {step === 2 && (
-            <div>
-              <h2 className="text-lg font-bold">{L("Do you have access to a pull-up bar?", "Есть ли у тебя доступ к турнику?")}</h2>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                {(["yes", "no"] as const).map((v) => (
-                  <button key={v} onClick={() => setA({ ...a, hasBar: v })}
-                    className={`rounded-2xl border px-4 py-4 text-sm font-semibold ${a.hasBar === v ? "border-accent bg-accent/10 text-accent" : "border-border"}`}>
-                    {v === "yes" ? L("Yes", "Да") : L("No", "Нет")}
-                  </button>
-                ))}
-              </div>
-              <div className="mt-6 flex gap-2">
-                <button onClick={back} className="flex-1 rounded-full border border-border-strong px-6 py-3 text-sm font-semibold">{L("Back", "Назад")}</button>
-                <button onClick={next} className="flex-1 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground">{L("Next", "Дальше")}</button>
-              </div>
-            </div>
-          )}
-          {step === 3 && (
-            <div>
-              <h2 className="text-lg font-bold">{L("Pick your main goal:", "Выбери главную цель:")}</h2>
-              <div className="mt-4 grid gap-2">
-                {GOALS.map((g) => (
-                  <button
-                    key={g.slug}
-                    onClick={() => setA({ ...a, goal: g.slug })}
-                    className={`rounded-2xl border px-4 py-3 text-left text-sm font-semibold ${a.goal === g.slug ? "border-accent bg-accent/10 text-accent" : "border-border"}`}
-                  >
-                    {lang === "ru" ? g.nameRu : g.name}
-                  </button>
-                ))}
-              </div>
-              <div className="mt-6 flex gap-2">
-                <button onClick={back} className="flex-1 rounded-full border border-border-strong px-6 py-3 text-sm font-semibold">{L("Back", "Назад")}</button>
-                <button onClick={finish} className="flex-1 rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground">{L("Generate program", "Сгенерировать программу")}</button>
-              </div>
-            </div>
-          )}
-          {step === 5 && result && (
-            <div>
-              <div className="flex items-center gap-2 text-accent">
-                <CheckCircle2 className="h-5 w-5" />
-                <span className="text-xs font-bold uppercase tracking-wider">{L("Your program", "Твоя программа")}</span>
-              </div>
-              <pre className="mt-3 whitespace-pre-wrap rounded-2xl border border-border bg-background p-4 text-sm">{result}</pre>
-              <button
-                onClick={saveAsProgram}
-                disabled={saving}
-                className="mt-5 w-full rounded-full bg-gradient-primary px-6 py-3 text-sm font-bold text-primary-foreground disabled:opacity-50"
-              >
-                {saving ? L("Saving…", "Сохраняю…") : L("Save as my active program", "Сохранить как активную программу")}
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-    </SiteLayout>
-  );
+  return <SiteLayout>
+    <PageHeader eyebrow="Тест уровня" title="КАКОЙ У ТЕБЯ УРОВЕНЬ В КАЛИСТЕНИКЕ?" subtitle="Пять вопросов помогут оценить отправную точку и выбрать тренировочный фокус." />
+    <main className="mx-auto max-w-2xl px-4 pb-24 sm:px-6 lg:px-8">
+      {step === -1 && <section className="rounded-2xl border border-border bg-card p-6 sm:p-8"><Dumbbell className="h-10 w-10 text-accent" /><h2 className="mt-5 text-2xl font-bold">Начнём с твоей базы</h2><p className="mt-3 text-muted-foreground">Отвечай исходя из чистой техники. Результат приблизительный и не является медицинской рекомендацией.</p><Button size="lg" className="mt-7 w-full rounded-full" onClick={() => setStep(0)}>НАЧАТЬ ТЕСТ <ArrowRight /></Button></section>}
+      {step >= 0 && step < questions.length && <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <div className="text-xs font-bold uppercase text-accent">Вопрос {step + 1} из {questions.length}</div>
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-secondary"><div className="h-full bg-primary transition-[width]" style={{ width: `${((step + 1) / questions.length) * 100}%` }} /></div>
+        <h2 className="mt-7 text-xl font-bold sm:text-2xl">{questions[step].title}</h2>
+        <div className="mt-6 grid gap-3">{questions[step].choices.map((choice) => <Button key={choice} variant="outline" className={`h-auto min-h-12 justify-start whitespace-normal rounded-lg px-4 py-3 text-left ${answers[step] === choice ? "border-accent bg-accent/10 text-accent" : ""}`} onClick={() => setAnswers((previous) => { const next = [...previous]; next[step] = choice; return next; })}>{choice}</Button>)}</div>
+        <div className="mt-6 flex gap-3"><Button variant="outline" className="rounded-full" onClick={() => setStep((value) => value - 1)}><ArrowLeft /> Назад</Button><Button className="flex-1 rounded-full" disabled={!answers[step]} onClick={() => setStep((value) => value + 1)}>{step === 4 ? "УЗНАТЬ УРОВЕНЬ" : "ДАЛЬШЕ"}<ArrowRight /></Button></div>
+      </section>}
+      {result && <section className="rounded-2xl border border-accent/40 bg-card p-6 sm:p-8"><div className="flex items-center gap-2 text-accent"><CheckCircle2 className="h-5 w-5" /><span className="text-xs font-bold uppercase">ТВОЙ УРОВЕНЬ</span></div><h2 className="mt-3 text-3xl font-bold sm:text-4xl">{result.level}</h2><p className="mt-3 text-sm text-muted-foreground">Это приблизительная оценка по твоим ответам.</p>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2"><div><h3 className="font-bold text-accent">Сильные стороны</h3><ul className="mt-3 space-y-2 text-sm text-muted-foreground">{result.strengths.map((item) => <li key={item}>• {item}</li>)}</ul></div><div><h3 className="font-bold text-accent">Области для улучшения</h3><ul className="mt-3 space-y-2 text-sm text-muted-foreground">{result.improvements.map((item) => <li key={item}>• {item}</li>)}</ul></div></div>
+        <div className="mt-7 border-t border-border pt-6"><div className="flex items-center gap-2 font-bold"><TrendingUp className="h-5 w-5 text-accent" /> Тренировочный фокус</div><p className="mt-2 text-sm text-muted-foreground">{result.focus}</p></div>
+        <div className="mt-6 flex items-center gap-2 font-bold"><Target className="h-5 w-5 text-accent" /> ТВОЯ СЛЕДУЮЩАЯ ЦЕЛЬ</div><p className="mt-2 text-lg font-semibold">{result.goal}</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row"><Button className="flex-1 rounded-full" onClick={() => void savePlan()} disabled={saving}>{saving ? "СОХРАНЯЕМ…" : "ПОЛУЧИТЬ МОЙ ПЛАН"}</Button><Button variant="outline" asChild className="flex-1 rounded-full"><Link to="/app">ОТСЛЕЖИВАТЬ ПРОГРЕСС</Link></Button></div>
+      </section>}
+    </main>
+  </SiteLayout>;
 }

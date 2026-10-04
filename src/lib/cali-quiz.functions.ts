@@ -99,7 +99,7 @@ export const submitCaliQuizAnswer = createServerFn({ method: "POST" })
       _user_id: context.userId,
       _session_id: data.sessionId,
       _question_id: data.questionId,
-      _selected_answer: data.answer,
+      _selected_answer: data.answer as string,
       _is_correct: correct,
       _xp: xp,
       _response_seconds: seconds,
