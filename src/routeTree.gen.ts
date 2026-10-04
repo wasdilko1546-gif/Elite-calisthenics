@@ -27,6 +27,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProgramsIndexRouteImport } from './routes/programs.index'
+import { Route as CaliQuizIndexRouteImport } from './routes/cali-quiz.index'
 import { Route as ProgramsSlugRouteImport } from './routes/programs.$slug'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as CaliQuizLeaderboardRouteImport } from './routes/cali-quiz.leaderboard'
@@ -131,6 +132,11 @@ const ProgramsIndexRoute = ProgramsIndexRouteImport.update({
   id: '/programs/',
   path: '/programs/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const CaliQuizIndexRoute = CaliQuizIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CaliQuizRoute,
 } as any)
 const ProgramsSlugRoute = ProgramsSlugRouteImport.update({
   id: '/programs/$slug',
@@ -239,6 +245,7 @@ export interface FileRoutesByFullPath {
   '/cali-quiz/leaderboard': typeof CaliQuizLeaderboardRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
+  '/cali-quiz/': typeof CaliQuizIndexRoute
   '/programs/': typeof ProgramsIndexRoute
   '/athletes/$id': typeof AuthenticatedAthletesIdRoute
   '/api/public/click/complete': typeof ApiPublicClickCompleteRoute
@@ -247,7 +254,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/cali-quiz': typeof CaliQuizRouteWithChildren
   '/challenges': typeof ChallengesRoute
   '/coming-soon': typeof ComingSoonRoute
   '/cookies': typeof CookiesRoute
@@ -273,6 +279,7 @@ export interface FileRoutesByTo {
   '/cali-quiz/leaderboard': typeof CaliQuizLeaderboardRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
+  '/cali-quiz': typeof CaliQuizIndexRoute
   '/programs': typeof ProgramsIndexRoute
   '/athletes/$id': typeof AuthenticatedAthletesIdRoute
   '/api/public/click/complete': typeof ApiPublicClickCompleteRoute
@@ -309,6 +316,7 @@ export interface FileRoutesById {
   '/cali-quiz/leaderboard': typeof CaliQuizLeaderboardRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/programs/$slug': typeof ProgramsSlugRoute
+  '/cali-quiz/': typeof CaliQuizIndexRoute
   '/programs/': typeof ProgramsIndexRoute
   '/_authenticated/athletes/$id': typeof AuthenticatedAthletesIdRoute
   '/api/public/click/complete': typeof ApiPublicClickCompleteRoute
@@ -345,6 +353,7 @@ export interface FileRouteTypes {
     | '/cali-quiz/leaderboard'
     | '/guides/$slug'
     | '/programs/$slug'
+    | '/cali-quiz/'
     | '/programs/'
     | '/athletes/$id'
     | '/api/public/click/complete'
@@ -353,7 +362,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
-    | '/cali-quiz'
     | '/challenges'
     | '/coming-soon'
     | '/cookies'
@@ -379,6 +387,7 @@ export interface FileRouteTypes {
     | '/cali-quiz/leaderboard'
     | '/guides/$slug'
     | '/programs/$slug'
+    | '/cali-quiz'
     | '/programs'
     | '/athletes/$id'
     | '/api/public/click/complete'
@@ -414,6 +423,7 @@ export interface FileRouteTypes {
     | '/cali-quiz/leaderboard'
     | '/guides/$slug'
     | '/programs/$slug'
+    | '/cali-quiz/'
     | '/programs/'
     | '/_authenticated/athletes/$id'
     | '/api/public/click/complete'
@@ -572,6 +582,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cali-quiz/': {
+      id: '/cali-quiz/'
+      path: '/'
+      fullPath: '/cali-quiz/'
+      preLoaderRoute: typeof CaliQuizIndexRouteImport
+      parentRoute: typeof CaliQuizRoute
+    }
     '/programs/$slug': {
       id: '/programs/$slug'
       path: '/programs/$slug'
@@ -722,10 +739,12 @@ const AuthenticatedRouteRouteWithChildren =
 
 interface CaliQuizRouteChildren {
   CaliQuizLeaderboardRoute: typeof CaliQuizLeaderboardRoute
+  CaliQuizIndexRoute: typeof CaliQuizIndexRoute
 }
 
 const CaliQuizRouteChildren: CaliQuizRouteChildren = {
   CaliQuizLeaderboardRoute: CaliQuizLeaderboardRoute,
+  CaliQuizIndexRoute: CaliQuizIndexRoute,
 }
 
 const CaliQuizRouteWithChildren = CaliQuizRoute._addFileChildren(
