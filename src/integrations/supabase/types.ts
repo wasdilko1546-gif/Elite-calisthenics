@@ -359,6 +359,7 @@ export type Database = {
           calists_balance: number
           created_at: string
           display_name: string | null
+          equipment: string | null
           goal: string | null
           goal_progress: number
           height_cm: number | null
@@ -366,9 +367,12 @@ export type Database = {
           max_dips: number | null
           max_pullups: number | null
           max_pushups: number | null
+          max_squats: number | null
           onboarded: boolean
+          other_exercises: string | null
           plan: string
           plan_expires_at: string | null
+          training_days_per_week: number | null
           trial_ends_at: string | null
           trial_used: boolean
           updated_at: string
@@ -384,6 +388,7 @@ export type Database = {
           calists_balance?: number
           created_at?: string
           display_name?: string | null
+          equipment?: string | null
           goal?: string | null
           goal_progress?: number
           height_cm?: number | null
@@ -391,9 +396,12 @@ export type Database = {
           max_dips?: number | null
           max_pullups?: number | null
           max_pushups?: number | null
+          max_squats?: number | null
           onboarded?: boolean
+          other_exercises?: string | null
           plan?: string
           plan_expires_at?: string | null
+          training_days_per_week?: number | null
           trial_ends_at?: string | null
           trial_used?: boolean
           updated_at?: string
@@ -409,6 +417,7 @@ export type Database = {
           calists_balance?: number
           created_at?: string
           display_name?: string | null
+          equipment?: string | null
           goal?: string | null
           goal_progress?: number
           height_cm?: number | null
@@ -416,9 +425,12 @@ export type Database = {
           max_dips?: number | null
           max_pullups?: number | null
           max_pushups?: number | null
+          max_squats?: number | null
           onboarded?: boolean
+          other_exercises?: string | null
           plan?: string
           plan_expires_at?: string | null
+          training_days_per_week?: number | null
           trial_ends_at?: string | null
           trial_used?: boolean
           updated_at?: string
@@ -821,6 +833,7 @@ export type Database = {
           calists_balance: number
           created_at: string
           display_name: string | null
+          equipment: string | null
           goal: string | null
           goal_progress: number
           height_cm: number | null
@@ -828,9 +841,12 @@ export type Database = {
           max_dips: number | null
           max_pullups: number | null
           max_pushups: number | null
+          max_squats: number | null
           onboarded: boolean
+          other_exercises: string | null
           plan: string
           plan_expires_at: string | null
+          training_days_per_week: number | null
           trial_ends_at: string | null
           trial_used: boolean
           updated_at: string
@@ -868,6 +884,7 @@ export type Database = {
           calists_balance: number
           created_at: string
           display_name: string | null
+          equipment: string | null
           goal: string | null
           goal_progress: number
           height_cm: number | null
@@ -875,9 +892,12 @@ export type Database = {
           max_dips: number | null
           max_pullups: number | null
           max_pushups: number | null
+          max_squats: number | null
           onboarded: boolean
+          other_exercises: string | null
           plan: string
           plan_expires_at: string | null
+          training_days_per_week: number | null
           trial_ends_at: string | null
           trial_used: boolean
           updated_at: string
@@ -909,6 +929,7 @@ export type Database = {
           calists_balance: number
           created_at: string
           display_name: string | null
+          equipment: string | null
           goal: string | null
           goal_progress: number
           height_cm: number | null
@@ -916,9 +937,12 @@ export type Database = {
           max_dips: number | null
           max_pullups: number | null
           max_pushups: number | null
+          max_squats: number | null
           onboarded: boolean
+          other_exercises: string | null
           plan: string
           plan_expires_at: string | null
+          training_days_per_week: number | null
           trial_ends_at: string | null
           trial_used: boolean
           updated_at: string

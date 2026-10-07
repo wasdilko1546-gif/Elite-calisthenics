@@ -8,6 +8,13 @@
       "when": 1791008226635,
       "tag": "0000_stage2_cali_quiz",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791388492782,
+      "tag": "0001_coach_athlete_profile",
+      "breakpoints": true
     }
   ]
 }
