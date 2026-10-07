@@ -7,6 +7,7 @@ import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { startCaliQuiz, submitCaliQuizAnswer } from "@/lib/cali-quiz.functions";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/cali-quiz/")({
   head: () => ({
@@ -55,6 +56,8 @@ function CaliQuizPage() {
       setFeedback(null);
       setTimeLeft(20);
       sentRef.current = false;
+    } catch {
+      toast.error("Не удалось запустить Cali Quiz. Попробуй ещё раз.");
     } finally {
       setBusy(false);
     }
@@ -80,6 +83,7 @@ function CaliQuizPage() {
       }
     } catch {
       sentRef.current = false;
+      toast.error("Ответ не принят. Попробуй ещё раз.");
     } finally {
       setBusy(false);
     }

@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Cali Quiz scoring and answer validation stay in authenticated server functions, while the browser receives questions without answer keys, to prevent client-side XP manipulation.

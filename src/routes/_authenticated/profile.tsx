@@ -10,7 +10,12 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({
     meta: [
-      { title: "Profile — Elite Calisthenics" },
+      { title: "Профиль — Elite Calisthenics" },
+      { name: "description", content: "Профиль атлета, статистика тренировок и результаты Cali Quiz." },
+      { property: "og:title", content: "Профиль — Elite Calisthenics" },
+      { property: "og:description", content: "Профиль атлета, статистика тренировок и результаты Cali Quiz." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -141,11 +146,11 @@ function ProfilePage() {
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
             {[
               { label: "XP", value: quizStats?.total_xp ?? 0 },
-              { label: "Quiz completed", value: quizStats?.quiz_completed ?? 0 },
-              { label: "Correct answers", value: quizStats?.correct_answers ?? 0 },
-              { label: "Quiz accuracy", value: quizStats?.total_answers ? `${Math.round(quizStats.correct_answers / quizStats.total_answers * 100)}%` : "0%" },
-              { label: "Quiz rank", value: quizStats?.quiz_rank ? `#${quizStats.quiz_rank}` : "—" },
-            ].map((item) => <div key={item.label} className="rounded-lg border border-border bg-card p-3 text-center"><div className="text-xl font-bold text-accent">{item.value}</div><div className="mt-1 text-[11px] text-muted-foreground">{item.label === "Quiz completed" ? "Пройдено Quiz" : item.label === "Correct answers" ? "Верных ответов" : item.label === "Quiz accuracy" ? "Точность" : item.label === "Quiz rank" ? "Место" : item.label}</div></div>)}
+              { label: "Пройдено Quiz", value: quizStats?.quiz_completed ?? 0 },
+              { label: "Верных ответов", value: quizStats?.correct_answers ?? 0 },
+              { label: "Точность", value: quizStats?.total_answers ? `${Math.round(quizStats.correct_answers / quizStats.total_answers * 100)}%` : "0%" },
+              { label: "Место", value: quizStats?.quiz_rank ? `#${quizStats.quiz_rank}` : "—" },
+            ].map((item) => <div key={item.label} className="rounded-lg border border-border bg-card p-3 text-center"><div className="text-xl font-bold text-accent">{item.value}</div><div className="mt-1 text-[11px] text-muted-foreground">{item.label}</div></div>)}
           </div>
         </section>
 
