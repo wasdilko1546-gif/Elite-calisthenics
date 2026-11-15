@@ -8,10 +8,10 @@ import {
   type ReactNode,
 } from "react";
 
-export type Lang = "en" | "ru";
+export type Lang = "en" | "ru" | "uz";
 
 type Dict = Record<string, string>;
-type Dictionaries = Record<Lang, Dict>;
+type Dictionaries = Record<"en" | "ru", Dict> & { uz?: Dict };
 
 const dictionaries: Dictionaries = {
   en: {
@@ -354,7 +354,7 @@ const STORAGE_KEY = "cali.lang";
 function getInitial(): Lang {
   if (typeof window === "undefined") return "ru";
   const stored = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
-  if (stored === "en" || stored === "ru") return stored;
+  if (stored === "en" || stored === "ru" || stored === "uz") return stored;
   const nav = window.navigator?.language?.toLowerCase() ?? "";
   return nav.startsWith("en") ? "en" : "ru";
 }
@@ -380,7 +380,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggle = useCallback(() => {
-    setLang(lang === "en" ? "ru" : "en");
+    setLang(lang === "ru" ? "en" : lang === "en" ? "uz" : "ru");
   }, [lang, setLang]);
 
   const t = useCallback(
@@ -422,14 +422,14 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      aria-label={lang === "en" ? "Переключить на русский" : "Switch to English"}
+      aria-label={lang === "ru" ? "Switch to English" : lang === "en" ? "O‘zbek tiliga o‘tish" : "Переключить на русский"}
       className={
         "inline-flex h-9 items-center gap-1 rounded-full border border-border px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:border-accent hover:text-accent " +
         className
       }
     >
       <span aria-hidden>🌐</span>
-      <span>{lang === "en" ? "RU" : "EN"}</span>
+      <span>{lang === "ru" ? "EN" : lang === "en" ? "UZ" : "RU"}</span>
     </button>
   );
 }
