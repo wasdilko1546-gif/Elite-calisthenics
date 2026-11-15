@@ -225,6 +225,63 @@ export type Database = {
         }
         Relationships: []
       }
+      challenge30_entries: {
+        Row: {
+          activities: string
+          day: number
+          energy: number | null
+          id: string
+          notes: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          activities?: string
+          day: number
+          energy?: number | null
+          id?: string
+          notes?: string
+          status: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          activities?: string
+          day?: number
+          energy?: number | null
+          id?: string
+          notes?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      challenge30_reflections: {
+        Row: {
+          content: string
+          id: string
+          updated_at: string
+          user_id: string
+          week: number
+        }
+        Insert: {
+          content?: string
+          id?: string
+          updated_at?: string
+          user_id: string
+          week: number
+        }
+        Update: {
+          content?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+          week?: number
+        }
+        Relationships: []
+      }
       duels: {
         Row: {
           accepted_at: string | null
