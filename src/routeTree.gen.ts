@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CaliQuizRouteImport } from './routes/cali-quiz'
+import { Route as Challenge30RouteImport } from './routes/challenge-30'
+import { Route as Challenge30PdfRouteImport } from './routes/challenge-30-pdf'
 import { Route as ChallengesRouteImport } from './routes/challenges'
 import { Route as ComingSoonRouteImport } from './routes/coming-soon'
 import { Route as CookiesRouteImport } from './routes/cookies'
@@ -61,6 +63,16 @@ const AuthRoute = AuthRouteImport.update({
 const CaliQuizRoute = CaliQuizRouteImport.update({
   id: '/cali-quiz',
   path: '/cali-quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Challenge30Route = Challenge30RouteImport.update({
+  id: '/challenge-30',
+  path: '/challenge-30',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Challenge30PdfRoute = Challenge30PdfRouteImport.update({
+  id: '/challenge-30-pdf',
+  path: '/challenge-30-pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChallengesRoute = ChallengesRouteImport.update({
@@ -220,6 +232,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/cali-quiz': typeof CaliQuizRouteWithChildren
+  '/challenge-30': typeof Challenge30Route
+  '/challenge-30-pdf': typeof Challenge30PdfRoute
   '/challenges': typeof ChallengesRoute
   '/coming-soon': typeof ComingSoonRoute
   '/cookies': typeof CookiesRoute
@@ -254,6 +268,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/challenge-30': typeof Challenge30Route
+  '/challenge-30-pdf': typeof Challenge30PdfRoute
   '/challenges': typeof ChallengesRoute
   '/coming-soon': typeof ComingSoonRoute
   '/cookies': typeof CookiesRoute
@@ -291,6 +307,8 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/cali-quiz': typeof CaliQuizRouteWithChildren
+  '/challenge-30': typeof Challenge30Route
+  '/challenge-30-pdf': typeof Challenge30PdfRoute
   '/challenges': typeof ChallengesRoute
   '/coming-soon': typeof ComingSoonRoute
   '/cookies': typeof CookiesRoute
@@ -328,6 +346,8 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/cali-quiz'
+    | '/challenge-30'
+    | '/challenge-30-pdf'
     | '/challenges'
     | '/coming-soon'
     | '/cookies'
@@ -362,6 +382,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/challenge-30'
+    | '/challenge-30-pdf'
     | '/challenges'
     | '/coming-soon'
     | '/cookies'
@@ -398,6 +420,8 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/cali-quiz'
+    | '/challenge-30'
+    | '/challenge-30-pdf'
     | '/challenges'
     | '/coming-soon'
     | '/cookies'
@@ -435,6 +459,8 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   CaliQuizRoute: typeof CaliQuizRouteWithChildren
+  Challenge30Route: typeof Challenge30Route
+  Challenge30PdfRoute: typeof Challenge30PdfRoute
   ChallengesRoute: typeof ChallengesRoute
   ComingSoonRoute: typeof ComingSoonRoute
   CookiesRoute: typeof CookiesRoute
@@ -482,6 +508,20 @@ declare module '@tanstack/react-router' {
       path: '/cali-quiz'
       fullPath: '/cali-quiz'
       preLoaderRoute: typeof CaliQuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/challenge-30': {
+      id: '/challenge-30'
+      path: '/challenge-30'
+      fullPath: '/challenge-30'
+      preLoaderRoute: typeof Challenge30RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/challenge-30-pdf': {
+      id: '/challenge-30-pdf'
+      path: '/challenge-30-pdf'
+      fullPath: '/challenge-30-pdf'
+      preLoaderRoute: typeof Challenge30PdfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/challenges': {
@@ -767,6 +807,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   CaliQuizRoute: CaliQuizRouteWithChildren,
+  Challenge30Route: Challenge30Route,
+  Challenge30PdfRoute: Challenge30PdfRoute,
   ChallengesRoute: ChallengesRoute,
   ComingSoonRoute: ComingSoonRoute,
   CookiesRoute: CookiesRoute,

@@ -8,10 +8,12 @@ import {
   type ReactNode,
 } from "react";
 
-export type Lang = "en" | "ru" | "uz";
+export type Lang = "en" | "ru";
+/** Uzbek is supported by selected features; elsewhere the site falls back to English. */
+export type FullLang = Lang | "uz";
 
 type Dict = Record<string, string>;
-type Dictionaries = Record<"en" | "ru", Dict> & { uz?: Dict };
+type Dictionaries = Record<Lang, Dict>;
 
 const dictionaries: Dictionaries = {
   en: {
@@ -342,7 +344,8 @@ const dictionaries: Dictionaries = {
 
 type Ctx = {
   lang: Lang;
-  setLang: (l: Lang) => void;
+  fullLang: FullLang;
+  setLang: (l: FullLang) => void;
   toggle: () => void;
   t: (key: string, vars?: Record<string, string | number>) => string;
 };
@@ -351,16 +354,17 @@ const LanguageContext = createContext<Ctx | null>(null);
 
 const STORAGE_KEY = "cali.lang";
 
-function getInitial(): Lang {
+function getInitial(): FullLang {
   if (typeof window === "undefined") return "ru";
-  const stored = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
+  const stored = window.localStorage.getItem(STORAGE_KEY) as FullLang | null;
   if (stored === "en" || stored === "ru" || stored === "uz") return stored;
   const nav = window.navigator?.language?.toLowerCase() ?? "";
   return nav.startsWith("en") ? "en" : "ru";
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("ru");
+  const [fullLang, setLangState] = useState<FullLang>("ru");
+  const lang: Lang = fullLang === "uz" ? "en" : fullLang;
 
   useEffect(() => {
     setLangState(getInitial());
@@ -368,11 +372,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (typeof document !== "undefined") {
-      document.documentElement.lang = lang;
+      document.documentElement.lang = fullLang;
     }
-  }, [lang]);
+  }, [fullLang]);
 
-  const setLang = useCallback((l: Lang) => {
+  const setLang = useCallback((l: FullLang) => {
     setLangState(l);
     if (typeof window !== "undefined") {
       window.localStorage.setItem(STORAGE_KEY, l);
@@ -380,8 +384,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggle = useCallback(() => {
-    setLang(lang === "ru" ? "en" : lang === "en" ? "uz" : "ru");
-  }, [lang, setLang]);
+    setLang(fullLang === "ru" ? "en" : fullLang === "en" ? "uz" : "ru");
+  }, [fullLang, setLang]);
 
   const t = useCallback(
     (key: string, vars?: Record<string, string | number>) => {
@@ -397,7 +401,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     [lang],
   );
 
-  const value = useMemo(() => ({ lang, setLang, toggle, t }), [lang, setLang, toggle, t]);
+  const value = useMemo(() => ({ lang, fullLang, setLang, toggle, t }), [lang, fullLang, setLang, toggle, t]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
@@ -408,6 +412,7 @@ export function useI18n() {
     // Fallback so non-wrapped trees don't crash; returns english.
     return {
       lang: "en" as Lang,
+      fullLang: "en" as FullLang,
       setLang: () => {},
       toggle: () => {},
       t: (k: string) => dictionaries.en[k] ?? k,
@@ -417,7 +422,7 @@ export function useI18n() {
 }
 
 export function LanguageToggle({ className = "" }: { className?: string }) {
-  const { lang, toggle } = useI18n();
+  const { fullLang: lang, toggle } = useI18n();
   return (
     <button
       type="button"

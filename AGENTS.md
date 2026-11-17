@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Cali Quiz scoring and answer validation stay in authenticated server functions, while the browser receives questions without answer keys, to prevent client-side XP manipulation.
+- Language context exposes `lang` (en|ru, used site-wide) and `fullLang` (en|ru|uz); only features with full Uzbek copy read `fullLang`, so Uzbek falls back to English elsewhere without breaking existing en/ru lookups.
+- 30-Day Challenge progress lives in the database for signed-in users and in browser storage for guests; the PDF purchase button stays disabled until a real payment provider is wired at the `PAYMENTS_ENABLED` integration point.

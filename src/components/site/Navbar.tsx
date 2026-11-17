@@ -10,7 +10,7 @@ import { ThemeToggle } from "@/components/site/ThemeToggle";
 import logoAsset from "@/assets/logo.png.asset.json";
 
 export function Navbar() {
-  const { t, lang } = useI18n();
+  const { t, lang, fullLang } = useI18n();
   const L = (en: string, ru: string) => (lang === "ru" ? ru : en);
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
@@ -22,6 +22,7 @@ export function Navbar() {
     { to: "/exercises", label: t("nav.exercises") },
     { to: "/guides", label: L("Guides", "Гайды") },
     { to: "/level-test", label: L("Level test", "Тест уровня") },
+    { to: "/challenge-30", label: fullLang === "uz" ? "30 kunlik chellenj" : L("30-Day Challenge", "Челлендж 30 дней") },
     { to: "/challenges", label: L("Challenges", "Вызовы") },
     { to: "/app", label: L("Training", "Тренировка") },
     { to: "/calendar", label: L("Calendar", "Календарь") },

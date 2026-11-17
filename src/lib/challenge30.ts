@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n/i18n";
+import type { FullLang as Lang } from "@/i18n/i18n";
 
 export const TOTAL_DAYS = 30;
 export type DayStatus = "done" | "recovery";
