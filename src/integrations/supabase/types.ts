@@ -282,6 +282,36 @@ export type Database = {
         }
         Relationships: []
       }
+      daily_challenge_completions: {
+        Row: {
+          challenge_id: string
+          completed_at: string
+          day: string
+          difficulty: string
+          id: string
+          user_id: string
+          xp: number
+        }
+        Insert: {
+          challenge_id: string
+          completed_at?: string
+          day: string
+          difficulty: string
+          id?: string
+          user_id: string
+          xp: number
+        }
+        Update: {
+          challenge_id?: string
+          completed_at?: string
+          day?: string
+          difficulty?: string
+          id?: string
+          user_id?: string
+          xp?: number
+        }
+        Relationships: []
+      }
       duels: {
         Row: {
           accepted_at: string | null
@@ -653,6 +683,27 @@ export type Database = {
         }
         Relationships: []
       }
+      skill_progress: {
+        Row: {
+          completed_at: string
+          id: string
+          step_id: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string
+          id?: string
+          step_id: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string
+          id?: string
+          step_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_achievements: {
         Row: {
           achievement_id: string
@@ -819,6 +870,33 @@ export type Database = {
         }
         Relationships: []
       }
+      xp_events: {
+        Row: {
+          created_at: string
+          id: string
+          source: string
+          source_key: string
+          user_id: string
+          xp: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          source: string
+          source_key: string
+          user_id: string
+          xp: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          source?: string
+          source_key?: string
+          user_id?: string
+          xp?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -843,6 +921,10 @@ export type Database = {
           new_balance: number
         }[]
       }
+      complete_daily_challenge: {
+        Args: { _difficulty: string }
+        Returns: number
+      }
       complete_workout: { Args: { _workout_id: string }; Returns: number }
       current_effective_plan: { Args: never; Returns: string }
       duel_scores: {
@@ -862,6 +944,16 @@ export type Database = {
           quiz_completed: number
           total_xp: number
           user_id: string
+        }[]
+      }
+      get_my_athlete_xp: {
+        Args: never
+        Returns: {
+          achievements_xp: number
+          events_xp: number
+          streak_xp: number
+          total_xp: number
+          workouts_xp: number
         }[]
       }
       get_my_cali_quiz_stats: {
@@ -977,6 +1069,7 @@ export type Database = {
           season_id: string
         }[]
       }
+      toggle_skill_step: { Args: { _step_id: string }; Returns: boolean }
       upgrade_plan_with_calists: {
         Args: { _cost: number; _days: number; _plan: string }
         Returns: {

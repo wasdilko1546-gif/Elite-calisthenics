@@ -22,6 +22,13 @@
       "when": 1794731450731,
       "tag": "0002_elite_30_day_challenge",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795010788362,
+      "tag": "0003_athlete_xp_skills_daily",
+      "breakpoints": true
     }
   ]
 }
