@@ -18,12 +18,12 @@
 Уже частично есть: dashboard, records, achievements, leaderboard, recovery, exercises, coach, calendar.
 - [ ] 1. Athlete Dashboard только для Pro (серверная проверка) + экран блокировки
 - [ ] 2. Workout Builder (группы мышц, подходы, отдых, сохранение, старт)
-- [ ] 3. Skills Roadmap (8 навыков, 3 уровня, отметки прогресса)
+- [x] 3. Skills Roadmap (8 навыков, 3 уровня, отметки прогресса)
 - [ ] 4. Progress Analytics (реальные данные, графики)
-- [ ] 5. Achievements (автоматическая разблокировка, новые бейджи)
-- [ ] 6. XP и 7 рангов, защита от повторного начисления
+- [x] 5. Achievements (автоматическая разблокировка, новые бейджи)
+- [x] 6. XP и 7 рангов, защита от повторного начисления
 - [ ] 7. Глобальный leaderboard по категориям + приватность профиля
-- [ ] 8. Daily Challenges с ротацией и историей
+- [x] 8. Daily Challenges с ротацией и историей
 - [ ] 9. AI Form Checker (загрузка видео)
 - [ ] 10. Recovery Tracker с рекомендациями
 - [ ] 11. Exercise Library: поиск, фильтры, ошибки, вариации
