@@ -36,6 +36,7 @@ import { Route as AuthenticatedCoachRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
 import { Route as AuthenticatedMenuRouteImport } from './routes/_authenticated/menu'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
 import { Route as AuthenticatedRecordsRouteImport } from './routes/_authenticated/records'
 import { Route as CaliQuizIndexRouteImport } from './routes/cali-quiz.index'
 import { Route as CaliQuizLeaderboardRouteImport } from './routes/cali-quiz.leaderboard'
@@ -182,6 +183,11 @@ const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedProgressRoute = AuthenticatedProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRecordsRoute = AuthenticatedRecordsRouteImport.update({
   id: '/records',
   path: '/records',
@@ -255,6 +261,7 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/menu': typeof AuthenticatedMenuRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/progress': typeof AuthenticatedProgressRoute
   '/records': typeof AuthenticatedRecordsRoute
   '/cali-quiz/leaderboard': typeof CaliQuizLeaderboardRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -291,6 +298,7 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/menu': typeof AuthenticatedMenuRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/progress': typeof AuthenticatedProgressRoute
   '/records': typeof AuthenticatedRecordsRoute
   '/cali-quiz/leaderboard': typeof CaliQuizLeaderboardRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -330,6 +338,7 @@ export interface FileRoutesById {
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/_authenticated/menu': typeof AuthenticatedMenuRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/progress': typeof AuthenticatedProgressRoute
   '/_authenticated/records': typeof AuthenticatedRecordsRoute
   '/cali-quiz/leaderboard': typeof CaliQuizLeaderboardRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -369,6 +378,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/menu'
     | '/profile'
+    | '/progress'
     | '/records'
     | '/cali-quiz/leaderboard'
     | '/guides/$slug'
@@ -405,6 +415,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/menu'
     | '/profile'
+    | '/progress'
     | '/records'
     | '/cali-quiz/leaderboard'
     | '/guides/$slug'
@@ -443,6 +454,7 @@ export interface FileRouteTypes {
     | '/_authenticated/leaderboard'
     | '/_authenticated/menu'
     | '/_authenticated/profile'
+    | '/_authenticated/progress'
     | '/_authenticated/records'
     | '/cali-quiz/leaderboard'
     | '/guides/$slug'
@@ -671,6 +683,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfileRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/progress': {
+      id: '/_authenticated/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof AuthenticatedProgressRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/records': {
       id: '/_authenticated/records'
       path: '/records'
@@ -759,6 +778,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
   AuthenticatedMenuRoute: typeof AuthenticatedMenuRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedProgressRoute: typeof AuthenticatedProgressRoute
   AuthenticatedRecordsRoute: typeof AuthenticatedRecordsRoute
 }
 
@@ -771,6 +791,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
   AuthenticatedMenuRoute: AuthenticatedMenuRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedProgressRoute: AuthenticatedProgressRoute,
   AuthenticatedRecordsRoute: AuthenticatedRecordsRoute,
 }
 

@@ -21,6 +21,7 @@ export function Footer() {
       links: [
         { label: L("Leaderboard", "Лидерборд"), href: "/leaderboard" },
         { label: L("Achievements", "Достижения"), href: "/achievements" },
+        { label: L("Athlete progress", "Прогресс атлета"), href: "/progress" },
         { label: L("Recovery guide", "Восстановление"), href: "/recovery" },
         { label: L("Contact", "Контакты"), href: "mailto:hello@calisthenicspro.app" },
       ],
