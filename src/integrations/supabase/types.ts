@@ -27,6 +27,7 @@ export type Database = {
           name_en: string
           name_ru: string
         }
+        ComputedFields: never
         Insert: {
           calists_reward?: number
           condition_type: string
@@ -61,6 +62,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -86,6 +88,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chat_id?: string | null
           content: string
@@ -124,6 +127,7 @@ export type Database = {
           user_id: string
           xp_awarded: number
         }
+        ComputedFields: never
         Insert: {
           answered_at?: string
           id?: string
@@ -169,6 +173,7 @@ export type Database = {
           total_xp: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           correct_answers?: number
@@ -205,6 +210,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           achieved_at?: string
           correct_answers?: number
@@ -236,6 +242,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activities?: string
           day: number
@@ -266,6 +273,7 @@ export type Database = {
           user_id: string
           week: number
         }
+        ComputedFields: never
         Insert: {
           content?: string
           id?: string
@@ -292,6 +300,7 @@ export type Database = {
           user_id: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           challenge_id: string
           completed_at?: string
@@ -327,6 +336,7 @@ export type Database = {
           target_reps: number
           winner_id: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           challenger_id: string
@@ -366,6 +376,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           addressee_id: string
           created_at?: string
@@ -402,6 +413,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_usd: number
           amount_uzs: number
@@ -468,6 +480,7 @@ export type Database = {
           user_level: string | null
           weight_kg: number | null
         }
+        ComputedFields: never
         Insert: {
           active_program_name?: string | null
           active_program_text?: string | null
@@ -540,6 +553,7 @@ export type Database = {
           user_id: string
           wellbeing: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -573,6 +587,7 @@ export type Database = {
           rating: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -600,6 +615,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           points?: number
@@ -639,6 +655,7 @@ export type Database = {
           reward_calists: number
           starts_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -671,6 +688,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           awarded_at?: string
           id?: string
@@ -690,6 +708,7 @@ export type Database = {
           step_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
@@ -711,6 +730,7 @@ export type Database = {
           unlocked_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           achievement_id: string
           id?: string
@@ -739,6 +759,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -765,6 +786,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           done?: boolean
@@ -805,6 +827,7 @@ export type Database = {
           weight: number | null
           workout_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exercise_slug: string
@@ -848,6 +871,7 @@ export type Database = {
           started_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ended_at?: string | null
@@ -879,6 +903,7 @@ export type Database = {
           user_id: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -907,7 +932,7 @@ export type Database = {
         Returns: undefined
       }
       check_and_unlock_achievements: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           achievement_id: string
           calists_awarded: number
@@ -915,7 +940,7 @@ export type Database = {
       }
       claim_season_reward: { Args: { _season_id: string }; Returns: number }
       claim_share_reward: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           awarded: number
           new_balance: number
@@ -926,7 +951,10 @@ export type Database = {
         Returns: number
       }
       complete_workout: { Args: { _workout_id: string }; Returns: number }
-      current_effective_plan: { Args: never; Returns: string }
+      current_effective_plan: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       duel_scores: {
         Args: { _duel_id: string }
         Returns: {
@@ -936,7 +964,7 @@ export type Database = {
       }
       finish_duel: { Args: { _duel_id: string }; Returns: string }
       get_cali_quiz_leaderboard: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           correct_answers: number
           display_name: string
@@ -947,7 +975,7 @@ export type Database = {
         }[]
       }
       get_my_athlete_xp: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           achievements_xp: number
           events_xp: number
@@ -957,7 +985,7 @@ export type Database = {
         }[]
       }
       get_my_cali_quiz_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           correct_answers: number
           quiz_completed: number
@@ -1023,9 +1051,12 @@ export type Database = {
         }
         Returns: Json
       }
-      reset_achievements_cycle: { Args: never; Returns: number }
+      reset_achievements_cycle: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       start_trial: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_program_name: string | null
           active_program_text: string | null
@@ -1063,7 +1094,7 @@ export type Database = {
         }
       }
       sync_season_progress: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           points: number
           season_id: string
