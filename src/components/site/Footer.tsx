@@ -11,7 +11,7 @@ export function Footer() {
       links: [
         { label: t("nav.programs"), href: "/programs" },
         { label: t("nav.exercises"), href: "/exercises" },
-        { label: t("nav.dashboard"), href: "/dashboard" },
+        { label: L("Athlete overview · Pro", "Обзор атлета · Pro"), href: "/dashboard" },
         { label: L("App", "Приложение"), href: "/app" },
         { label: t("nav.pricing"), href: "/#pricing" },
       ],

@@ -26,7 +26,7 @@ export function Navbar() {
     { to: "/challenges", label: L("Challenges", "Вызовы") },
     { to: "/app", label: L("Training", "Тренировка") },
     { to: "/calendar", label: L("Calendar", "Календарь") },
-    { to: "/dashboard", label: L("Dashboard", "Дашборд") },
+    { to: "/dashboard", label: L("Athlete overview · Pro", "Обзор атлета · Pro") },
     { to: "/how-to-use", label: L("How to use the site", "Как пользоваться сайтом") },
 
 

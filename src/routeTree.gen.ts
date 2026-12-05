@@ -18,7 +18,6 @@ import { Route as Challenge30PdfRouteImport } from './routes/challenge-30-pdf'
 import { Route as ChallengesRouteImport } from './routes/challenges'
 import { Route as ComingSoonRouteImport } from './routes/coming-soon'
 import { Route as CookiesRouteImport } from './routes/cookies'
-import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ExercisesRouteImport } from './routes/exercises'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as HowToUseRouteImport } from './routes/how-to-use'
@@ -33,6 +32,7 @@ import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/ap
 import { Route as AuthenticatedAthletesRouteImport } from './routes/_authenticated/athletes'
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
 import { Route as AuthenticatedCoachRouteImport } from './routes/_authenticated/coach'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
 import { Route as AuthenticatedMenuRouteImport } from './routes/_authenticated/menu'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
@@ -89,11 +89,6 @@ const ComingSoonRoute = ComingSoonRouteImport.update({
 const CookiesRoute = CookiesRouteImport.update({
   id: '/cookies',
   path: '/cookies',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExercisesRoute = ExercisesRouteImport.update({
@@ -165,6 +160,11 @@ const AuthenticatedCalendarRoute = AuthenticatedCalendarRouteImport.update({
 const AuthenticatedCoachRoute = AuthenticatedCoachRouteImport.update({
   id: '/coach',
   path: '/coach',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedLeaderboardRoute =
@@ -243,7 +243,6 @@ export interface FileRoutesByFullPath {
   '/challenges': typeof ChallengesRoute
   '/coming-soon': typeof ComingSoonRoute
   '/cookies': typeof CookiesRoute
-  '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
   '/guides': typeof GuidesRouteWithChildren
   '/how-to-use': typeof HowToUseRoute
@@ -258,6 +257,7 @@ export interface FileRoutesByFullPath {
   '/athletes': typeof AuthenticatedAthletesRouteWithChildren
   '/calendar': typeof AuthenticatedCalendarRoute
   '/coach': typeof AuthenticatedCoachRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/menu': typeof AuthenticatedMenuRoute
   '/profile': typeof AuthenticatedProfileRoute
@@ -280,7 +280,6 @@ export interface FileRoutesByTo {
   '/challenges': typeof ChallengesRoute
   '/coming-soon': typeof ComingSoonRoute
   '/cookies': typeof CookiesRoute
-  '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
   '/guides': typeof GuidesRouteWithChildren
   '/how-to-use': typeof HowToUseRoute
@@ -295,6 +294,7 @@ export interface FileRoutesByTo {
   '/athletes': typeof AuthenticatedAthletesRouteWithChildren
   '/calendar': typeof AuthenticatedCalendarRoute
   '/coach': typeof AuthenticatedCoachRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/menu': typeof AuthenticatedMenuRoute
   '/profile': typeof AuthenticatedProfileRoute
@@ -320,7 +320,6 @@ export interface FileRoutesById {
   '/challenges': typeof ChallengesRoute
   '/coming-soon': typeof ComingSoonRoute
   '/cookies': typeof CookiesRoute
-  '/dashboard': typeof DashboardRoute
   '/exercises': typeof ExercisesRoute
   '/guides': typeof GuidesRouteWithChildren
   '/how-to-use': typeof HowToUseRoute
@@ -335,6 +334,7 @@ export interface FileRoutesById {
   '/_authenticated/athletes': typeof AuthenticatedAthletesRouteWithChildren
   '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
   '/_authenticated/coach': typeof AuthenticatedCoachRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/_authenticated/menu': typeof AuthenticatedMenuRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
@@ -360,7 +360,6 @@ export interface FileRouteTypes {
     | '/challenges'
     | '/coming-soon'
     | '/cookies'
-    | '/dashboard'
     | '/exercises'
     | '/guides'
     | '/how-to-use'
@@ -375,6 +374,7 @@ export interface FileRouteTypes {
     | '/athletes'
     | '/calendar'
     | '/coach'
+    | '/dashboard'
     | '/leaderboard'
     | '/menu'
     | '/profile'
@@ -397,7 +397,6 @@ export interface FileRouteTypes {
     | '/challenges'
     | '/coming-soon'
     | '/cookies'
-    | '/dashboard'
     | '/exercises'
     | '/guides'
     | '/how-to-use'
@@ -412,6 +411,7 @@ export interface FileRouteTypes {
     | '/athletes'
     | '/calendar'
     | '/coach'
+    | '/dashboard'
     | '/leaderboard'
     | '/menu'
     | '/profile'
@@ -436,7 +436,6 @@ export interface FileRouteTypes {
     | '/challenges'
     | '/coming-soon'
     | '/cookies'
-    | '/dashboard'
     | '/exercises'
     | '/guides'
     | '/how-to-use'
@@ -451,6 +450,7 @@ export interface FileRouteTypes {
     | '/_authenticated/athletes'
     | '/_authenticated/calendar'
     | '/_authenticated/coach'
+    | '/_authenticated/dashboard'
     | '/_authenticated/leaderboard'
     | '/_authenticated/menu'
     | '/_authenticated/profile'
@@ -476,7 +476,6 @@ export interface RootRouteChildren {
   ChallengesRoute: typeof ChallengesRoute
   ComingSoonRoute: typeof ComingSoonRoute
   CookiesRoute: typeof CookiesRoute
-  DashboardRoute: typeof DashboardRoute
   ExercisesRoute: typeof ExercisesRoute
   GuidesRoute: typeof GuidesRouteWithChildren
   HowToUseRoute: typeof HowToUseRoute
@@ -555,13 +554,6 @@ declare module '@tanstack/react-router' {
       path: '/cookies'
       fullPath: '/cookies'
       preLoaderRoute: typeof CookiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exercises': {
@@ -660,6 +652,13 @@ declare module '@tanstack/react-router' {
       path: '/coach'
       fullPath: '/coach'
       preLoaderRoute: typeof AuthenticatedCoachRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/leaderboard': {
@@ -775,6 +774,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAthletesRoute: typeof AuthenticatedAthletesRouteWithChildren
   AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
   AuthenticatedCoachRoute: typeof AuthenticatedCoachRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
   AuthenticatedMenuRoute: typeof AuthenticatedMenuRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
@@ -788,6 +788,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAthletesRoute: AuthenticatedAthletesRouteWithChildren,
   AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
   AuthenticatedCoachRoute: AuthenticatedCoachRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
   AuthenticatedMenuRoute: AuthenticatedMenuRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
@@ -833,7 +834,6 @@ const rootRouteChildren: RootRouteChildren = {
   ChallengesRoute: ChallengesRoute,
   ComingSoonRoute: ComingSoonRoute,
   CookiesRoute: CookiesRoute,
-  DashboardRoute: DashboardRoute,
   ExercisesRoute: ExercisesRoute,
   GuidesRoute: GuidesRouteWithChildren,
   HowToUseRoute: HowToUseRoute,

@@ -16,7 +16,7 @@
 
 # Complete Platform Upgrade (20 пунктов, по этапам)
 Уже частично есть: dashboard, records, achievements, leaderboard, recovery, exercises, coach, calendar.
-- [ ] 1. Athlete Dashboard только для Pro (серверная проверка) + экран блокировки
+- [ ] 1. Athlete Dashboard только для действующего Pro/Elite (серверная проверка) + экран блокировки — текущий этап: общий обзор тренировок, прогресса, восстановления и ближайших целей
 - [ ] 2. Workout Builder (группы мышц, подходы, отдых, сохранение, старт)
 - [x] 3. Skills Roadmap (8 навыков, 3 уровня, отметки прогресса)
 - [ ] 4. Progress Analytics (реальные данные, графики)
