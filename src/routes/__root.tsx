@@ -11,66 +11,62 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { LanguageProvider } from "../i18n/i18n";
+import { LanguageProvider, useI18n } from "../i18n/i18n";
 import { Toaster } from "../components/ui/sonner";
+import { Button } from "../components/ui/button";
 
 function NotFoundComponent() {
+  const { lang } = useI18n();
+  const ru = lang === "ru";
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Страница не найдена</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Такой страницы нет или она была перемещена.
+    <main className="flex min-h-screen items-center justify-center bg-background px-5 py-16">
+      <div className="w-full max-w-lg border-t border-border pt-8 text-center">
+        <p className="eyebrow-label">Elite Calisthenics</p>
+        <p aria-hidden="true" className="heading-display numbers-tabular mt-5 text-8xl text-accent">404</p>
+        <h1 className="heading-display mt-5 text-3xl text-foreground">{ru ? "Страница не найдена" : "Page not found"}</h1>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          {ru ? "Такой страницы нет или она была перемещена." : "This page doesn't exist or has been moved."}
         </p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            На главную
-          </Link>
+          <Button asChild size="lg"><Link to="/">{ru ? "На главную" : "Back to home"}</Link></Button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  const { lang } = useI18n();
+  const ru = lang === "ru";
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Страница не загрузилась
+    <main className="flex min-h-screen items-center justify-center bg-background px-5 py-16">
+      <div className="w-full max-w-lg border-t border-border pt-8 text-center">
+        <p className="eyebrow-label">Elite Calisthenics</p>
+        <h1 className="heading-display mt-5 text-3xl text-foreground">
+          {ru ? "Страница не загрузилась" : "Page couldn't load"}
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Произошла ошибка. Попробуйте ещё раз или вернитесь на главную.
+        <p role="alert" className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          {ru ? "Произошла ошибка. Попробуйте ещё раз или вернитесь на главную." : "Something went wrong. Try again or return to the home page."}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
+          <Button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Попробовать снова
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            На главную
-          </a>
+            {ru ? "Попробовать снова" : "Try again"}
+          </Button>
+          <Button asChild variant="outline"><a href="/">{ru ? "На главную" : "Back to home"}</a></Button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -85,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "The premium calisthenics platform for pull-up bars and parallel bars.",
       },
-      { name: "theme-color", content: "#0a0f1a" },
+      { name: "theme-color", content: "#101010" },
       { property: "og:site_name", content: "Elite Calisthenics" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -108,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
       },
     ],
     scripts: [
@@ -142,8 +138,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  return <LanguageProvider><LocalizedShell>{children}</LocalizedShell></LanguageProvider>;
+}
+
+function LocalizedShell({ children }: { children: ReactNode }) {
+  const { fullLang } = useI18n();
   return (
-    <html lang="en">
+    <html lang={fullLang}>
       <head>
         <HeadContent />
       </head>
@@ -160,11 +161,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LanguageProvider>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-        <Toaster />
-      </LanguageProvider>
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <Outlet />
+      <Toaster />
     </QueryClientProvider>
   );
 }

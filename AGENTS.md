@@ -15,3 +15,5 @@
 - Athlete XP, skill steps and daily challenges are granted only by security-definer SQL functions with unique keys, and client-side lists in src/lib/athlete.ts must mirror their ids and XP values, so rewards cannot be forged or farmed.
 - Athlete Dashboard stays at /dashboard under the authenticated layout; its server function checks current_effective_plan before any dashboard reads, uses the caller's RLS client, paginates history, and returns no data for locked plans. This keeps premium access authoritative and avoids truncated statistics.
 - Dashboard volume and records use completed workouts only; legacy hold values remain explicitly unverified units and are excluded from repetition volume, because the original workout log has no duration field.
+- Presentation primitives live as standalone typed UI modules and remain opt-in; compatibility color/gradient tokens stay in global CSS so theme evolution does not require page/API refactors.
+- The root shell owns LanguageProvider with its stable SSR default; this gives document language and root error/404 presentation the same language context without reading browser storage during rendering.

@@ -33,3 +33,10 @@
 - [ ] 15. Community (посты, комментарии, лайки, жалобы, модерация)
 - [ ] 16. Offline mode
 - [ ] 17. Free/Pro доступ на сервере
+
+# STAGE 2 — Design System Foundation (styling only)
+- [ ] Charcoal + electric-lime semantic tokens; preserve token names and light theme
+- [ ] Display typography, 300–500ms entrance motion, markdown marker fix, mobile hit targets
+- [ ] Localized root shell / 404 / error presentation and typed reusable primitives
+- [ ] Verify home, /auth, /dashboard, /exercises, light/dark, RU/EN, reduced motion and mobile layout
+Previous functional stages are paused while this styling-only stage is active.
